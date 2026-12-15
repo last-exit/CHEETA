@@ -54,7 +54,7 @@
 .masq-ring-shade {
   position: absolute;
   inset: 0;
-  background: #0a0605;
+  background: var(--album-night);
   opacity: 0;
   pointer-events: none;
   will-change: opacity;
@@ -66,7 +66,7 @@
   z-index: 2;
   inset: 0;
   overflow: hidden;
-  background: #0f0a09;
+  background: var(--album-night);
   will-change: clip-path, opacity, filter;
 }
 .masq-ring-hero img {
@@ -83,15 +83,15 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: auto 1fr auto;
-  padding: clamp(84px, 8cqi, 116px) var(--house-gutter) clamp(36px, 4.5cqi, 64px);
-  color: #f7eee4;
+  padding: clamp(84px, 8cqi, 116px) var(--album-gutter) clamp(36px, 4.5cqi, 64px);
+  color: var(--album-paper);
   pointer-events: none;
 }
 /* The name is cut from the light: where it crosses the face it turns dark. */
 .masq-ring-mark {
   grid-column: 1 / -1;
   margin-left: -0.05em;
-  color: #f7eee4;
+  color: var(--album-paper);
   font: 400 clamp(64px, 15cqi, 240px) / 0.84 var(--font-serif);
   letter-spacing: -0.055em;
   mix-blend-mode: difference;
@@ -101,7 +101,7 @@
   align-self: end;
   max-width: 29ch;
   margin: 0;
-  color: rgb(247 238 228 / 0.86);
+  color: color-mix(in srgb, var(--album-paper) 86%, transparent);
   font: 400 clamp(15px, 1.15cqi, 17px) / 1.5 var(--font-sans);
   text-wrap: pretty;
 }
@@ -128,19 +128,19 @@
 }
 .masq-ring-centre h2 {
   margin: 0;
-  color: var(--house-accent);
+  color: var(--album-maroon);
   font: 400 clamp(26px, 3.4cqi, 50px) / 1 var(--font-serif);
   letter-spacing: -0.04em;
 }
 .masq-ring-verse {
   display: grid;
   margin: 0;
-  color: var(--house-ink);
+  color: var(--album-ink);
   font: 400 clamp(22px, 2.6cqi, 38px) / 1.08 var(--font-serif);
   letter-spacing: -0.035em;
 }
 .masq-ring-verse-quiet {
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
 }
 .masq-ring-word {
   display: inline-block;

@@ -16,7 +16,7 @@
   max-width: 30ch;
   font-size: 16px;
   line-height: 1.65;
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
 }
 .gun-frame-detail {
   display: grid;
@@ -24,13 +24,13 @@
   align-items: center;
   gap: 22px clamp(28px, 5vw, 72px);
   max-width: 840px;
-  padding-block: var(--house-section) clamp(12px, 3vw, 40px);
+  padding-block: var(--album-section) clamp(12px, 3vw, 40px);
 }
 .gun-frame-detail-image {
   position: relative;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  background: #a5aaab;
+  background: color-mix(in srgb, var(--album-paper) 70%, var(--album-night));
 }
 .gun-frame-detail-image img {
   position: absolute;
@@ -46,7 +46,7 @@
 }
 .gun-frame-detail figcaption p {
   margin-top: 10px;
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
   font-size: 15px;
   line-height: 1.5;
 }
@@ -81,7 +81,7 @@
 .gun-design-references > p {
   max-width: 48ch;
   margin: 6px 0 20px;
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
   font-size: 15px;
   line-height: 1.5;
 }

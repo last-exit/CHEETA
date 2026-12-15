@@ -1,6 +1,6 @@
 /* The house niche: a cusped arch with a gilt edge. */
 .arch-niche {
-  --niche-gilt: rgb(184 146 79 / 0.75);
+  --niche-gilt: color-mix(in srgb, var(--album-gold) 75%, transparent);
   --niche-ease: cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
   display: block;
@@ -17,14 +17,14 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: #efe6d6;
+  background: var(--album-paper);
 }
 /* A little shade under the crown of the arch, as in a real recess. */
 .arch-niche-opening::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgb(42 29 22 / 0.22), transparent 30%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--album-ink) 22%, transparent), transparent 30%);
   pointer-events: none;
 }
 .arch-niche-opening img {
@@ -57,7 +57,7 @@
   height: calc(100% + 40px);
 }
 .arch-niche-gilt-outer path {
-  stroke: rgb(184 146 79 / 0.42);
+  stroke: color-mix(in srgb, var(--album-gold) 42%, transparent);
 }
 /* The finial: a small gold bud on the crown of the outer arch. */
 .arch-niche-finial {
@@ -67,7 +67,7 @@
   width: 14px;
   height: 30px;
   translate: -50% 0;
-  fill: #b8924f;
+  fill: var(--album-gold);
   pointer-events: none;
 }
 @media (hover: hover) {

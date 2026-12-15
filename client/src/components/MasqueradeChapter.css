@@ -15,7 +15,7 @@
   top: 0;
   height: 100svh;
   overflow: clip;
-  background: var(--house-paper);
+  background: var(--album-ground);
 }
 .masquerade-seen,
 .masquerade-unseen {
@@ -27,12 +27,12 @@
 }
 .masquerade-seen {
   top: 12%;
-  left: var(--house-gutter);
+  left: var(--album-gutter);
   color: var(--campaign-accent);
   opacity: var(--seen-opacity);
 }
 .masquerade-unseen {
-  right: var(--house-gutter);
+  right: var(--album-gutter);
   bottom: 6%;
   font-style: italic;
   color: var(--campaign-accent);
@@ -69,7 +69,7 @@
   display: grid;
   justify-items: center;
   gap: 32px;
-  padding-block: var(--house-section);
+  padding-block: var(--album-section);
 }
 .masquerade-static h2 {
   font: 400 var(--campaign-heading) / 1.1 var(--font-serif);

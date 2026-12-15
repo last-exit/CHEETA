@@ -2,7 +2,7 @@
   position: relative;
   padding-top: var(--masquerade-chapter-space);
   isolation: isolate;
-  color: var(--house-ink);
+  color: var(--album-ink);
 }
 .masquerade-sculpture-heading {
   display: flex;
@@ -28,8 +28,8 @@
 .masquerade-sculpture-stage {
   position: relative;
   width: min(
-    var(--house-content, 1120px),
-    calc(100% - 2 * var(--house-gutter))
+    var(--album-content, 1120px),
+    calc(100% - 2 * var(--album-gutter))
   );
   height: clamp(280px, min(34vw, 58svh), 490px);
   margin: 16px auto 0;
@@ -42,7 +42,7 @@
   cursor: grabbing;
 }
 .masquerade-sculpture-stage:focus-visible {
-  outline: 1px solid #baa9a5;
+  outline: 1px solid color-mix(in srgb, var(--album-paper) 50%, var(--album-ink-muted));
   outline-offset: -16px;
   border-radius: 3px;
 }
@@ -59,8 +59,8 @@
   inset: 0;
   background: radial-gradient(
     ellipse at 52% 44%,
-    #653443 0%,
-    #2f1925 38%,
+    color-mix(in srgb, var(--album-ink-muted) 40%, var(--album-maroon)) 0%,
+    color-mix(in srgb, var(--album-maroon) 25%, var(--album-night)) 38%,
     transparent 73%
   );
   opacity: 0.16;
@@ -84,13 +84,13 @@
 }
 .masquerade-sculpture-retry {
   min-height: 44px;
-  font-size: var(--house-label-size);
+  font-size: var(--album-label);
 }
 .masquerade-sculpture-retry button {
   min-height: 44px;
   background: transparent;
   cursor: pointer;
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
 }
 @media (max-width: 767px) {
   .masquerade-sculpture-heading {
@@ -124,8 +124,8 @@
   mask-image: linear-gradient(
     to bottom,
     transparent,
-    #000 26%,
-    #000 68%,
+    var(--album-night) 26%,
+    var(--album-night) 68%,
     transparent
   );
 }

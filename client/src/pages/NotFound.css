@@ -2,8 +2,8 @@
   display: flex;
   flex-direction: column;
   min-height: 100svh;
-  background: var(--house-night);
-  color: var(--house-on-inverse);
+  background: var(--album-night);
+  color: var(--album-paper);
 }
 .not-found-room {
   position: relative;
@@ -13,7 +13,7 @@
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(60% 70% at 35% 50%, rgb(42 11 9 / 0.7), rgb(8 5 4 / 0.96) 100%),
+    radial-gradient(60% 70% at 35% 50%, color-mix(in srgb, color-mix(in srgb, var(--album-maroon) 35%, var(--album-night)) 70%, transparent), color-mix(in srgb, var(--album-night) 96%, transparent) 100%),
     url("/mughal/velvet-rows.webp") 50% 0 / max(100%, 900px) auto repeat-y;
 }
 .not-found-inner {
@@ -24,7 +24,7 @@
   align-items: center;
   justify-content: center;
   gap: clamp(40px, 7vw, 112px);
-  padding-block: var(--house-page-top) var(--house-section);
+  padding-block: var(--album-page-top) var(--album-section);
 }
 .not-found-guest {
   width: clamp(200px, 22vw, 300px);
@@ -34,7 +34,7 @@
   filter: brightness(0.62) contrast(1.08) saturate(0.85);
 }
 .not-found-guest .arch-niche-gilt path {
-  stroke: rgb(201 162 94 / 0.7);
+  stroke: color-mix(in srgb, var(--album-gold) 70%, transparent);
 }
 .not-found-text {
   display: grid;
@@ -42,7 +42,7 @@
   gap: 26px;
 }
 .not-found-text .house-kicker {
-  color: #c9a25e;
+  color: var(--album-gold);
 }
 .not-found-text h1 {
   margin: 0;
@@ -56,16 +56,16 @@
 .not-found-return {
   padding-bottom: 4px;
   border-bottom: 1px solid currentColor;
-  color: rgb(246 238 227 / 0.86);
+  color: color-mix(in srgb, var(--album-paper) 86%, transparent);
   font: italic 400 20px / 1.2 var(--font-serif);
   text-decoration: none;
   transition: color 320ms ease;
 }
 .not-found-return:hover {
-  color: #c9a25e;
+  color: var(--album-gold);
 }
 .not-found-return:focus-visible {
-  outline: 1px solid #c9a25e;
+  outline: 1px solid var(--album-gold);
   outline-offset: 6px;
 }
 @media (max-width: 767px) {

@@ -36,11 +36,11 @@ export default function PalaceRule() {
       <svg viewBox="0 0 24 24" focusable="false">
         <defs>
           <linearGradient id={`rule-foil-${id}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#f7e4a8" />
-            <stop offset="0.3" stopColor="#c99b4f" />
-            <stop offset="0.55" stopColor="#f1d896" />
-            <stop offset="0.82" stopColor="#94702f" />
-            <stop offset="1" stopColor="#d8b46a" />
+            <stop offset="0" style={{ stopColor: "color-mix(in srgb, var(--album-paper) 45%, var(--album-gold))" }} />
+            <stop offset="0.3" style={{ stopColor: "var(--album-gold)" }} />
+            <stop offset="0.55" style={{ stopColor: "color-mix(in srgb, var(--album-paper) 30%, var(--album-gold))" }} />
+            <stop offset="0.82" style={{ stopColor: "color-mix(in srgb, var(--album-gold) 40%, var(--album-gold-deep))" }} />
+            <stop offset="1" style={{ stopColor: "var(--album-gold)" }} />
           </linearGradient>
         </defs>
         <path

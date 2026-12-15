@@ -1,7 +1,7 @@
 /* A palace window cut into a marble panel. Shared by the home page and the collections. */
 :root {
-  --palace-gilt: #b0905a;
-  --palace-marble: #f1ece3;
+  --palace-gilt: color-mix(in srgb, var(--album-ink-muted) 25%, var(--album-gold));
+  --palace-marble: var(--album-paper);
 }
 .jharokha {
   --pad: clamp(12px, 2.4vw, 30px);
@@ -32,7 +32,7 @@
   position: relative;
   aspect-ratio: var(--jharokha-aspect);
   overflow: hidden;
-  background: #fff;
+  background: var(--album-paper);
 }
 .jharokha-window > :is(img, video, canvas) {
   position: absolute;
@@ -85,7 +85,7 @@
   padding: 0 4px;
   border: 0;
   background: transparent;
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
   cursor: pointer;
   font: 400 20px / 1 var(--font-serif);
   transition: color 200ms var(--ease-editorial);
@@ -97,15 +97,15 @@
   left: 50%;
   width: 14px;
   height: 1px;
-  background: var(--house-accent);
+  background: var(--album-maroon);
   transform: translateX(-50%) scaleX(0);
   transition: transform 240ms var(--ease-editorial);
 }
 .palace-choices button:hover {
-  color: var(--house-ink);
+  color: var(--album-ink);
 }
 .palace-choices button[aria-pressed="true"] {
-  color: var(--house-accent);
+  color: var(--album-maroon);
 }
 .palace-choices button[aria-pressed="true"]::after {
   transform: translateX(-50%) scaleX(1);
@@ -115,19 +115,19 @@
 .palace-rule {
   --rule-foil: linear-gradient(
     90deg,
-    #8f6a2f 0%,
-    #d8b46a 18%,
-    #fff1c4 30%,
-    #b88f47 44%,
-    #8a652b 56%,
-    #e9cf8c 70%,
-    #b48a43 84%,
-    #8f6a2f 100%
+    color-mix(in srgb, var(--album-gold) 30%, var(--album-gold-deep)) 0%,
+    var(--album-gold) 18%,
+    color-mix(in srgb, var(--album-paper) 65%, var(--album-gold)) 30%,
+    var(--album-gold) 44%,
+    color-mix(in srgb, var(--album-gold) 15%, var(--album-gold-deep)) 56%,
+    color-mix(in srgb, var(--album-paper) 25%, var(--album-gold)) 70%,
+    color-mix(in srgb, var(--album-gold) 75%, var(--album-gold-deep)) 84%,
+    color-mix(in srgb, var(--album-gold) 30%, var(--album-gold-deep)) 100%
   );
   display: flex;
   align-items: center;
   gap: 16px;
-  width: min(1000px, calc(100% - 2 * var(--house-gutter)));
+  width: min(1000px, calc(100% - 2 * var(--album-gutter)));
   margin-inline: auto;
 }
 .palace-rule span {
@@ -137,17 +137,17 @@
   background-size: 300% 100%;
   background-position: 100% 0;
   transition: background-position 2400ms var(--ease-editorial, cubic-bezier(0.22, 1, 0.36, 1));
-  filter: drop-shadow(0 0.5px 0 rgb(255 255 255 / 0.8))
-    drop-shadow(0 0.6px 0.5px rgb(74 52 26 / 0.3));
+  filter: drop-shadow(0 0.5px 0 color-mix(in srgb, var(--album-paper) 80%, transparent))
+    drop-shadow(0 0.6px 0.5px color-mix(in srgb, color-mix(in srgb, var(--album-gold-deep) 55%, var(--album-night)) 30%, transparent));
 }
 /* The rule tapers to nothing at its outer ends, like a burnished line. */
 .palace-rule span:first-child {
-  -webkit-mask: linear-gradient(90deg, transparent, #000 38%);
-  mask: linear-gradient(90deg, transparent, #000 38%);
+  -webkit-mask: linear-gradient(90deg, transparent, var(--album-night) 38%);
+  mask: linear-gradient(90deg, transparent, var(--album-night) 38%);
 }
 .palace-rule span:last-child {
-  -webkit-mask: linear-gradient(270deg, transparent, #000 38%);
-  mask: linear-gradient(270deg, transparent, #000 38%);
+  -webkit-mask: linear-gradient(270deg, transparent, var(--album-night) 38%);
+  mask: linear-gradient(270deg, transparent, var(--album-night) 38%);
 }
 .palace-rule[data-lit="true"] span {
   background-position: 0 0;
@@ -156,13 +156,13 @@
   width: 22px;
   height: 22px;
   overflow: visible;
-  filter: drop-shadow(0 -0.6px 0 rgb(255 255 255 / 0.85))
-    drop-shadow(0 0.8px 0.8px rgb(74 52 26 / 0.45));
+  filter: drop-shadow(0 -0.6px 0 color-mix(in srgb, var(--album-paper) 85%, transparent))
+    drop-shadow(0 0.8px 0.8px color-mix(in srgb, color-mix(in srgb, var(--album-gold-deep) 55%, var(--album-night)) 45%, transparent));
 }
 
 @media (max-width: 767px) {
   .palace-rule {
-    width: calc(100% - 2 * var(--house-gutter));
+    width: calc(100% - 2 * var(--album-gutter));
   }
   .palace-choices {
     gap: 0;

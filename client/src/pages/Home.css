@@ -1,13 +1,13 @@
 .home-editorial {
-  background: var(--house-paper);
-  color: var(--house-ink);
+  background: var(--album-ground);
+  color: var(--album-ink);
   overflow: clip;
 }
 .home-opening {
   position: relative;
   height: 100svh;
   min-height: 480px;
-  background: #171512;
+  background: var(--album-night);
   display: grid;
   place-items: center;
   isolation: isolate;
@@ -57,12 +57,12 @@
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: var(--house-ink);
+  color: var(--album-ink);
   cursor: pointer;
   touch-action: pan-y pinch-zoom;
 }
 .home-opening[data-home-dark="true"] .home-cinema-switch {
-  color: var(--house-paper);
+  color: var(--album-ground);
 }
 .home-opening[data-pending="true"] .home-cinema-switch {
   cursor: progress;
@@ -73,8 +73,8 @@
 
 /* Campaign pictures are complete compositions. Type and controls sit outside them. */
 .home-art-direction {
-  --home-paper: var(--house-paper);
-  --home-ink: var(--house-ink);
+  --home-paper: var(--album-ground);
+  --home-ink: var(--album-ink);
   background: var(--home-paper);
   color: var(--home-ink);
 }
@@ -94,9 +94,9 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
   gap: 28px 24px;
-  width: min(1000px, calc(100% - 2 * var(--house-gutter)));
+  width: min(1000px, calc(100% - 2 * var(--album-gutter)));
   margin-inline: auto;
-  padding-top: var(--house-section);
+  padding-top: var(--album-section);
 }
 
 .home-gun-heading {
@@ -105,7 +105,7 @@
 
 .home-gun-heading h2 {
   margin: 0;
-  font: 400 var(--house-heading) / 1.02 var(--font-serif);
+  font: 400 var(--album-heading) / 1.02 var(--font-serif);
   letter-spacing: -0.045em;
 }
 
@@ -124,7 +124,7 @@
 
 .home-object-stage .maharajah-reference-object {
   overflow: hidden;
-  background: var(--house-surface);
+  background: var(--album-paper);
 }
 
 .home-object-study[data-static="false"] .maharajah-reference-stack {
@@ -199,8 +199,8 @@
   left: 50%;
   z-index: 100;
   padding: 10px 18px;
-  background: #1a1410;
-  color: #f4f1e8;
+  background: var(--album-night);
+  color: var(--album-paper);
   font: 400 15px / 1.2 var(--font-serif);
   transform: translate(-50%, -160%);
   transition: transform 200ms ease;

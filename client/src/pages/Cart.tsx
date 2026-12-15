@@ -37,10 +37,10 @@ export default function Cart() {
       <HeaderWordmark />
       <div className="cart-shell relative z-10">
         {/* Back Link */}
-        <div className="mb-6 font-sans text-[length:var(--house-label-size)]">
+        <div className="mb-6 font-sans text-[length:var(--album-label)]">
           <Link
             href="/retail"
-            className="group inline-flex min-h-11 items-center gap-2 text-(--house-muted) hover:text-(--house-accent) transition-colors"
+            className="group inline-flex min-h-11 items-center gap-2 text-(--album-ink-muted) hover:text-(--album-maroon) transition-colors"
           >
             <ArrowLeft
               size={13}
@@ -53,23 +53,23 @@ export default function Cart() {
         {/* Header */}
         <Ornament className="page-ornament mb-5" />
         <header className="mb-8 flex items-baseline justify-between">
-          <h1 className="font-serif text-[length:var(--house-heading)] font-normal leading-none tracking-[-0.052em]">
+          <h1 className="font-serif text-[length:var(--album-heading)] font-normal leading-none tracking-[-0.052em]">
             Bag
           </h1>
-          <span className="font-sans text-[length:var(--house-label-size)] text-(--house-muted)">
+          <span className="font-sans text-[length:var(--album-label)] text-(--album-ink-muted)">
             {totalCount} {totalCount === 1 ? "piece" : "pieces"}
           </span>
         </header>
 
         {cart.length === 0 ? (
           <div className="py-10 text-center md:py-14">
-            <p className="font-serif text-2xl text-(--house-muted) font-normal">
+            <p className="font-serif text-2xl text-(--album-ink-muted) font-normal">
               Your bag is empty.
             </p>
             <div className="pt-3">
               <Link
                 href="/retail"
-                className="inline-flex min-h-11 items-center font-sans text-[length:var(--house-label-size)] hover:text-(--house-accent) transition-colors font-medium"
+                className="inline-flex min-h-11 items-center font-sans text-[length:var(--album-label)] hover:text-(--album-maroon) transition-colors font-medium"
               >
                 Browse the Treasury
               </Link>
@@ -85,7 +85,7 @@ export default function Cart() {
                   className="bag-item flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 pb-6"
                 >
                   <div className="bag-item-description flex items-center gap-6">
-                    <div className="h-20 w-20 flex items-center justify-center shrink-0 bg-(--house-surface) p-2">
+                    <div className="h-20 w-20 flex items-center justify-center shrink-0 bg-(--album-paper) p-2">
                       <img
                         src={item.image}
                         alt={collectionHeading(item.name)}
@@ -96,7 +96,7 @@ export default function Cart() {
                       <h3 className="font-serif text-2xl font-normal">
                         {collectionHeading(item.name)}
                       </h3>
-                      <p className="font-sans text-[length:var(--house-label-size)] lowercase text-(--house-muted) mt-1">
+                      <p className="font-sans text-[length:var(--album-label)] lowercase text-(--album-ink-muted) mt-1">
                         {item.frame}
                       </p>
                     </div>
@@ -104,10 +104,10 @@ export default function Cart() {
 
                   <div className="bag-item-actions flex items-center justify-between sm:justify-end w-full sm:w-auto gap-8">
                     {/* Quantity Controls */}
-                    <div className="bag-quantity flex items-center gap-2 font-sans text-[length:var(--house-label-size)]">
+                    <div className="bag-quantity flex items-center gap-2 font-sans text-[length:var(--album-label)]">
                       <button
                         onClick={() => updateQuantity(item.id, -1)}
-                        className="p-1 text-(--house-muted) hover:text-(--house-ink) transition-colors cursor-pointer"
+                        className="p-1 text-(--album-ink-muted) hover:text-(--album-ink) transition-colors cursor-pointer"
                         aria-label="Decrease"
                       >
                         <Minus size={15} />
@@ -117,7 +117,7 @@ export default function Cart() {
                       </span>
                       <button
                         onClick={() => updateQuantity(item.id, 1)}
-                        className="p-1 text-(--house-muted) hover:text-(--house-ink) transition-colors cursor-pointer"
+                        className="p-1 text-(--album-ink-muted) hover:text-(--album-ink) transition-colors cursor-pointer"
                         aria-label="Increase"
                       >
                         <Plus size={15} />
@@ -135,7 +135,7 @@ export default function Cart() {
 
                     <button
                       onClick={() => removeFromCart(item.id)}
-                      className="text-(--house-muted) hover:text-(--house-accent) transition-colors p-1 cursor-pointer"
+                      className="text-(--album-ink-muted) hover:text-(--album-maroon) transition-colors p-1 cursor-pointer"
                       aria-label="Remove"
                     >
                       <Trash2 size={15} />
@@ -147,8 +147,8 @@ export default function Cart() {
 
             {/* Summary */}
             <div className="space-y-5 max-w-md ml-auto">
-              <div className="space-y-3 font-sans text-[length:var(--house-label-size)]">
-                <div className="flex justify-between text-(--house-muted)">
+              <div className="space-y-3 font-sans text-[length:var(--album-label)]">
+                <div className="flex justify-between text-(--album-ink-muted)">
                   <span>Subtotal</span>
                   <div className="flex items-baseline gap-1">
                     <span>AED</span>
@@ -173,11 +173,11 @@ export default function Cart() {
               <div className="pt-2">
                 <a
                   href={enquiry}
-                  className="inline-flex min-h-12 w-full items-center justify-center bg-(--house-ink) px-6 text-(--house-paper) font-sans text-[length:var(--house-label-size)] tracking-wide hover:bg-(--house-accent) transition-colors duration-200"
+                  className="inline-flex min-h-12 w-full items-center justify-center bg-(--album-ink) px-6 text-(--album-paper) font-sans text-[length:var(--album-label)] tracking-wide hover:bg-(--album-maroon) transition-colors duration-200"
                 >
                   Send order request
                 </a>
-                <p className="mt-3 text-center font-sans text-[length:var(--house-label-size)] text-(--house-muted)">
+                <p className="mt-3 text-center font-sans text-[length:var(--album-label)] text-(--album-ink-muted)">
                   The house replies to confirm availability, payment and delivery.
                 </p>
               </div>

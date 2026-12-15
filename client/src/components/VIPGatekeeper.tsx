@@ -126,7 +126,7 @@ export default function VIPGatekeeper({ children }: VIPGatekeeperProps) {
           </div>
 
           {error && (
-            <p role="alert" className="text-[length:var(--house-label-size)] font-sans text-[#B22222]">
+            <p role="alert" className="text-[length:var(--album-label)] font-sans text-[#B22222]">
               Incorrect passcode. Try again.
             </p>
           )}
@@ -143,7 +143,7 @@ export default function VIPGatekeeper({ children }: VIPGatekeeperProps) {
       </main>
 
       {/* Pure Minimalist Bottom-Left Copyright */}
-      <footer className="w-full flex justify-start text-[length:var(--house-label-size)] font-sans text-[#6A635D] relative z-10">
+      <footer className="w-full flex justify-start text-[length:var(--album-label)] font-sans text-[#6A635D] relative z-10">
         <span>© 2026 Cheeta Jewels</span>
       </footer>
     </div>

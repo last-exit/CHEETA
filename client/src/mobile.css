@@ -45,16 +45,16 @@
   width: 100%;
   height: 36px;
   flex-shrink: 0;
-  background: #f4f3ee;
+  background: var(--album-paper);
   text-align: center;
-  font-size: var(--house-label-size);
+  font-size: var(--album-label);
   pointer-events: none;
 }
 
 @media (max-width: 767px) {
   :root {
     --mobile-chrome-top: calc(env(safe-area-inset-top, 0px) + 12px);
-    --mobile-content-start: var(--house-page-top);
+    --mobile-content-start: var(--album-page-top);
   }
   .house-navigation {
     top: var(--mobile-chrome-top);
@@ -80,9 +80,9 @@
   }
   .house-navigation-close {
     font-family: var(--font-sans);
-    font-size: var(--house-label-size);
+    font-size: var(--album-label);
     margin-left: 12px;
-    color: #2a241d;
+    color: var(--album-ink);
   }
   .house-navigation-backdrop {
     position: fixed;
@@ -102,7 +102,7 @@
     display: block;
     width: 100%;
     height: 100%;
-    background: var(--house-accent);
+    background: var(--album-maroon);
     mask: url("/brand/cheeta-cj-transparent.png") center / contain no-repeat;
   }
   .house-navigation-panel {
@@ -137,7 +137,7 @@
   }
   .house-navigation-chevron {
     flex: 0 0 auto;
-    color: var(--house-ink);
+    color: var(--album-ink);
     transition: transform 200ms ease;
   }
   .house-navigation-destinations
@@ -158,7 +158,7 @@
     letter-spacing: -0.025em;
   }
   .house-navigation-footer {
-    color: var(--house-ink);
+    color: var(--album-ink);
   }
   .house-navigation-footer img {
     display: block;
@@ -170,8 +170,8 @@
     display: flex;
     flex-wrap: wrap;
     column-gap: 24px;
-    font: 400 var(--house-label-size) / 1.4 var(--font-sans);
-    color: #6a635d;
+    font: 400 var(--album-label) / 1.4 var(--font-sans);
+    color: var(--album-ink-muted);
   }
   .house-navigation-information a {
     display: inline-flex;
@@ -356,10 +356,10 @@
 @media (max-width: 767px) {
   .home-editions button[aria-pressed="false"],
   .home-editions button[aria-label$="edition"] {
-    color: #6a635d;
+    color: var(--album-ink-muted);
   }
   .bag-item-actions button {
-    color: #6a635d;
+    color: var(--album-ink-muted);
   }
   .bag-item-actions svg {
     width: 15px;

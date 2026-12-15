@@ -7,10 +7,10 @@
   max-width: none;
   max-height: none;
   margin: 0;
-  padding: 24px var(--house-gutter);
+  padding: 24px var(--album-gutter);
   border: 0;
-  background: var(--house-paper);
-  color: var(--house-ink);
+  background: var(--album-ground);
+  color: var(--album-ink);
 }
 .campaign-image-dialog[open] {
   display: grid;
@@ -18,7 +18,7 @@
   gap: 24px;
 }
 .campaign-image-dialog::backdrop {
-  background: var(--house-paper);
+  background: var(--album-ground);
 }
 .campaign-image-dialog header {
   display: flex;
@@ -55,7 +55,7 @@
   border-radius: 0;
 }
 .campaign-image-dialog header button {
-  font-size: var(--house-label-size);
+  font-size: var(--album-label);
   flex-shrink: 0;
 }
 .campaign-dialog-image {
@@ -79,8 +79,8 @@
   opacity: 1;
 }
 .campaign-gallery-loading {
-  font-size: var(--house-label-size);
-  color: var(--house-muted);
+  font-size: var(--album-label);
+  color: var(--album-ink-muted);
 }
 .campaign-image-dialog footer {
   display: grid;
@@ -89,7 +89,7 @@
   justify-content: center;
   gap: 32px;
   min-height: 44px;
-  font-size: var(--house-label-size);
+  font-size: var(--album-label);
 }
 .campaign-gallery-caption {
   display: grid;
@@ -98,12 +98,12 @@
   gap: 8px;
 }
 .campaign-gallery-caption p {
-  color: var(--house-muted);
-  font-size: var(--house-label-size);
+  color: var(--album-ink-muted);
+  font-size: var(--album-label);
   text-transform: none;
 }
 .campaign-gallery-caption button {
-  font-size: var(--house-label-size);
+  font-size: var(--album-label);
 }
 @media (max-width: 767px) {
   .campaign-image-dialog {

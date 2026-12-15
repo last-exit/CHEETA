@@ -43,7 +43,7 @@ export default function HeaderWordmark({
 
   // On home, reveal when scrolling down into character select; on subpages, always present
   const isVisible = isHomePage ? scrolled : true;
-  const finalColor = dark ? "var(--house-on-inverse)" : "var(--house-accent)";
+  const finalColor = dark ? "var(--album-paper)" : "var(--album-maroon)";
 
   return (
     <header

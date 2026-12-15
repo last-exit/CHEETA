@@ -2,8 +2,8 @@
   display: flex;
   flex-direction: column;
   min-height: 100svh;
-  background: var(--house-paper);
-  color: var(--house-ink);
+  background: var(--album-ground);
+  color: var(--album-ink);
 }
 
 .contact-content {
@@ -14,12 +14,12 @@
   align-items: end;
   column-gap: clamp(24px, 6vw, 96px);
   row-gap: 26px;
-  padding-block: var(--house-page-top) var(--house-section);
+  padding-block: var(--album-page-top) var(--album-section);
 }
 
 .contact-content h1 {
   margin: 0;
-  font: 400 var(--house-display) / 1.02 var(--font-serif);
+  font: 400 var(--album-display) / 1.02 var(--font-serif);
   letter-spacing: -0.05em;
 }
 
@@ -28,13 +28,13 @@
   margin-top: 18px;
   font-size: 17px;
   line-height: 1.55;
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
 }
 
 .contact-content .house-kicker {
   max-width: none;
   margin: 0 0 22px;
-  color: #8a6a3a;
+  color: var(--album-gold-deep);
   font-size: 12px;
   line-height: 1;
 }
@@ -56,7 +56,7 @@
 }
 
 .contact-email {
-  color: var(--house-accent);
+  color: var(--album-maroon);
 }
 
 .contact-email svg {
@@ -80,15 +80,15 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
   font: inherit;
-  font-size: var(--house-label-size);
+  font-size: var(--album-label);
   cursor: pointer;
 }
 
 .contact-copy-status:not(:empty) {
-  font-size: var(--house-label-size);
-  color: var(--house-muted);
+  font-size: var(--album-label);
+  color: var(--album-ink-muted);
 }
 
 .contact-showroom-links {

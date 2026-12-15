@@ -30,7 +30,7 @@
 .exhibition-essay-copy p {
   font-size: 18px;
   line-height: 1.8;
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
   text-wrap: pretty;
 }
 .exhibition-prologue {
@@ -40,7 +40,7 @@
   font-size: 21px;
   line-height: 1.7;
   text-align: center;
-  color: var(--house-ink);
+  color: var(--album-ink);
 }
 .exhibition-essay {
   padding-block: 112px;

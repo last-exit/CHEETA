@@ -85,7 +85,7 @@ function RouteScroll() {
 
 function Router() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F4F1E8]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-(--album-paper)" />}>
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/collection/:id" component={CollectionDetail} />

@@ -25,7 +25,7 @@ export default function LegalPage({
   lastUpdated = "September 2026",
 }: LegalPageProps) {
   return (
-    <main className="legal-page relative w-full min-h-screen bg-[var(--house-paper)] text-[#2A241D] selection:bg-[#2A241D] selection:text-[#FAFAF7] pt-20 md:pt-24 overflow-hidden">
+    <main className="legal-page relative w-full min-h-screen bg-(--album-ground) text-(--album-ink) selection:bg-(--album-ink) selection:text-(--album-paper) pt-20 md:pt-24 overflow-hidden">
       {/* Floating Transparent Cheetah Bar */}
       <CheetahBar dark={false} />
 
@@ -40,7 +40,7 @@ export default function LegalPage({
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
-          className="font-serif normal-case text-4xl md:text-5xl lg:text-6xl text-[#2A241D] leading-[1.05] tracking-tight"
+          className="font-serif normal-case text-4xl md:text-5xl lg:text-6xl text-(--album-ink) leading-[1.05] tracking-tight"
         >
           {collectionHeading(title)}
         </motion.h1>
@@ -55,7 +55,7 @@ export default function LegalPage({
               ease: [0.22, 1, 0.36, 1],
               delay: 0.15,
             }}
-            className="mt-6 md:mt-8 font-serif text-lg md:text-xl text-[#2A241D]/75 leading-relaxed max-w-2xl"
+            className="mt-6 md:mt-8 font-serif text-lg md:text-xl text-(--album-ink)/75 leading-relaxed max-w-2xl"
           >
             {intro}
           </motion.p>
@@ -74,9 +74,9 @@ export default function LegalPage({
         </motion.div>
 
         {/* Footer note */}
-        <div className="legal-note mt-20 md:mt-24 pt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-[#6A635D] font-sans">
+        <div className="legal-note mt-20 md:mt-24 pt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-(--album-ink-muted) font-sans">
           <span>Last updated {lastUpdated}</span>
-          <Link href="/" className="inline-flex min-h-11 items-center hover:text-[#6B1A2C] transition-colors">
+          <Link href="/" className="inline-flex min-h-11 items-center hover:text-(--album-maroon) transition-colors">
             Return to the house
           </Link>
         </div>
@@ -102,14 +102,14 @@ export function Section({
   return (
     <section className="space-y-4">
       <header className="flex items-baseline gap-4">
-        <span className="font-serif text-[#6B1A2C] shrink-0">
+        <span className="font-serif text-(--album-maroon) shrink-0">
           {no}
         </span>
-        <h2 className="font-serif text-2xl md:text-3xl text-[#2A241D] tracking-tight leading-tight">
+        <h2 className="font-serif text-2xl md:text-3xl text-(--album-ink) tracking-tight leading-tight">
           {collectionHeading(title)}
         </h2>
       </header>
-      <div className="space-y-3 font-sans text-base leading-[1.7] text-[#2A241D]/80">
+      <div className="space-y-3 font-sans text-base leading-[1.7] text-(--album-ink)/80">
         {children}
       </div>
     </section>
@@ -121,9 +121,9 @@ export function List({ items }: { items: { lead: string; rest: string }[] }) {
     <ul className="space-y-2 pl-2">
       {items.map((it, i) => (
         <li key={i} className="flex gap-3">
-          <span className="font-serif text-[#6B1A2C] shrink-0 mt-0.5">·</span>
+          <span className="font-serif text-(--album-maroon) shrink-0 mt-0.5">·</span>
           <span>
-            <strong className="text-[#2A241D] font-medium">{it.lead}</strong>
+            <strong className="text-(--album-ink) font-medium">{it.lead}</strong>
             {it.rest && <> {it.rest}</>}
           </span>
         </li>

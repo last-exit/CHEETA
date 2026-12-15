@@ -5,21 +5,20 @@
  * their edges. Everything hangs straight: layered, never tilted or torn.
  */
 .hayrat-page {
-  --wall: #15110e;
-  --ivory: #f0e6d6;
-  --soft: rgb(240 230 214 / 0.72);
-  --card: #f4ecdc;
-  --ink: #2a1f17;
-  --ink-soft: #6b5846;
-  --gold: #cfa962;
-  --gutter: var(--house-gutter, 24px);
+  --wall: var(--album-night);
+  --ivory: var(--album-paper);
+  --soft: color-mix(in srgb, var(--album-paper) 72%, transparent);
+  --card: var(--album-paper);
+  --ink: var(--album-ink);
+  --ink-soft: color-mix(in srgb, var(--album-ink-muted) 60%, var(--album-gold-deep));
+  --gold: var(--album-gold);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   flex-direction: column;
   min-height: 100svh;
   overflow-x: clip;
   background:
-    linear-gradient(rgb(21 17 14 / 0.88), rgb(21 17 14 / 0.88)),
+    linear-gradient(color-mix(in srgb, var(--album-night) 88%, transparent), color-mix(in srgb, var(--album-night) 88%, transparent)),
     url("/hayrat/carpet.webp") 50% 0 / 1500px auto repeat fixed;
   background-color: var(--wall);
   color: var(--ivory);
@@ -41,19 +40,19 @@
 .hayrat-gilt {
   position: relative;
   padding: clamp(10px, 1.3vw, 20px);
-  background: linear-gradient(145deg, #6e4b1c 0%, #e8c97f 14%, #a77a33 30%, #f4dea0 46%, #9b6e2c 62%, #e2bf74 80%, #5f3f15 100%);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--album-gold-deep) 90%, var(--album-maroon)) 0%, color-mix(in srgb, var(--album-paper) 15%, var(--album-gold)) 14%, color-mix(in srgb, var(--album-gold) 60%, var(--album-gold-deep)) 30%, color-mix(in srgb, var(--album-paper) 40%, var(--album-gold)) 46%, color-mix(in srgb, var(--album-gold) 45%, var(--album-gold-deep)) 62%, color-mix(in srgb, var(--album-paper) 10%, var(--album-gold)) 80%, color-mix(in srgb, var(--album-gold-deep) 75%, var(--album-night)) 100%);
   box-shadow:
-    inset 0 1px 0 rgb(255 240 200 / 0.7),
-    inset 0 -2px 3px rgb(60 35 10 / 0.6),
-    0 2px 4px rgb(0 0 0 / 0.5),
-    0 34px 70px -24px rgb(0 0 0 / 0.85);
+    inset 0 1px 0 color-mix(in srgb, color-mix(in srgb, var(--album-paper) 70%, var(--album-gold)) 70%, transparent),
+    inset 0 -2px 3px color-mix(in srgb, color-mix(in srgb, var(--album-gold-deep) 40%, var(--album-night)) 60%, transparent),
+    0 2px 4px color-mix(in srgb, var(--album-night) 50%, transparent),
+    0 34px 70px -24px color-mix(in srgb, var(--album-night) 85%, transparent);
 }
 .hayrat-gilt-slip {
   padding: clamp(5px, 0.6vw, 9px);
   background:
-    radial-gradient(circle, #e7c77e 1.5px, transparent 2px) 0 0 / 6px 6px,
-    #3a2812;
-  box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.6);
+    radial-gradient(circle, color-mix(in srgb, var(--album-paper) 15%, var(--album-gold)) 1.5px, transparent 2px) 0 0 / 6px 6px,
+    color-mix(in srgb, var(--album-gold-deep) 40%, var(--album-night));
+  box-shadow: inset 0 2px 6px color-mix(in srgb, var(--album-night) 60%, transparent);
 }
 .hayrat-gilt img {
   display: block;
@@ -70,13 +69,13 @@
   position: absolute;
   inset: -5px;
   z-index: 2;
-  --boss: radial-gradient(circle at 40% 35%, #fff1c4 0 1.5px, #d9b56e 2.5px, #7a5420 6px, transparent 6.5px);
+  --boss: radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--album-paper) 65%, var(--album-gold)) 0 1.5px, var(--album-gold) 2.5px, var(--album-gold-deep) 6px, transparent 6.5px);
   background:
     var(--boss) 0 0 / 14px 14px no-repeat,
     var(--boss) 100% 0 / 14px 14px no-repeat,
     var(--boss) 0 100% / 14px 14px no-repeat,
     var(--boss) 100% 100% / 14px 14px no-repeat;
-  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.5));
+  filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--album-night) 50%, transparent));
   pointer-events: none;
 }
 
@@ -84,7 +83,7 @@
 .hayrat-ornament {
   width: clamp(180px, 17vw, 250px);
   color: var(--gold);
-  filter: drop-shadow(0 1px 6px rgb(0 0 0 / 0.5));
+  filter: drop-shadow(0 1px 6px color-mix(in srgb, var(--album-night) 50%, transparent));
 }
 .hayrat-ornament-flip {
   transform: scaleY(-1);
@@ -112,7 +111,7 @@
   position: absolute;
   width: 48px;
   height: 48px;
-  color: #a67c3c;
+  color: color-mix(in srgb, var(--album-gold) 50%, var(--album-gold-deep));
   pointer-events: none;
 }
 .hayrat-corner-tl { top: 7px; left: 7px; }
@@ -135,8 +134,8 @@
   color: var(--ink-soft);
   font: 400 13px / 1.5 var(--font-sans);
   box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.3),
-    0 24px 50px -18px rgb(0 0 0 / 0.7);
+    0 1px 2px color-mix(in srgb, var(--album-night) 30%, transparent),
+    0 24px 50px -18px color-mix(in srgb, var(--album-night) 70%, transparent);
 }
 .hayrat-card-title {
   margin: 0;
@@ -152,7 +151,7 @@
   display: block;
   cursor: zoom-in;
   touch-action: pan-y;
-  box-shadow: 0 1px 3px rgb(60 40 20 / 0.35);
+  box-shadow: 0 1px 3px color-mix(in srgb, color-mix(in srgb, var(--album-gold-deep) 40%, var(--album-night)) 35%, transparent);
 }
 .hayrat-loupe > img {
   display: block;
@@ -173,11 +172,11 @@
     calc(var(--bx, 0px) + var(--lens) / 2)
     calc(var(--by, 0px) + var(--lens) / 2);
   box-shadow:
-    0 0 0 3px #d9b56e,
-    0 0 0 5px #6d5124,
-    0 0 0 6px rgb(255 232 180 / 0.5),
-    0 18px 40px rgb(0 0 0 / 0.55),
-    inset 0 0 24px rgb(0 0 0 / 0.35);
+    0 0 0 3px var(--album-gold),
+    0 0 0 5px var(--album-gold-deep),
+    0 0 0 6px color-mix(in srgb, color-mix(in srgb, var(--album-paper) 55%, var(--album-gold)) 50%, transparent),
+    0 18px 40px color-mix(in srgb, var(--album-night) 55%, transparent),
+    inset 0 0 24px color-mix(in srgb, var(--album-night) 35%, transparent);
   opacity: 0;
   transform: translate(calc(var(--lx, 0px) - 50%), calc(var(--ly, 0px) - 50%)) scale(0.6);
   transition:
@@ -191,7 +190,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(60% 40% at 32% 22%, rgb(255 255 255 / 0.22), transparent 70%);
+  background: radial-gradient(60% 40% at 32% 22%, color-mix(in srgb, var(--album-paper) 22%, transparent), transparent 70%);
 }
 .hayrat-loupe[data-active] .hayrat-loupe-lens {
   opacity: 1;
@@ -233,7 +232,7 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(70% 60% at 50% 40%, rgb(21 17 14 / 0.3), rgb(21 17 14 / 0.78) 100%),
+    radial-gradient(70% 60% at 50% 40%, color-mix(in srgb, var(--album-night) 30%, transparent), color-mix(in srgb, var(--album-night) 78%, transparent) 100%),
     linear-gradient(transparent 60%, var(--wall));
 }
 .hayrat-hero-over {
@@ -254,7 +253,7 @@
   width: var(--logo-w);
   margin: 0;
   line-height: 0;
-  filter: drop-shadow(0 10px 40px rgb(0 0 0 / 0.55));
+  filter: drop-shadow(0 10px 40px color-mix(in srgb, var(--album-night) 55%, transparent));
   animation: hayrat-rise 1.6s 0.4s var(--ease) both;
 }
 .hayrat-hero-name img {
@@ -275,7 +274,7 @@
 }
 .hayrat-hero-aside {
   position: absolute;
-  right: var(--gutter);
+  right: var(--album-gutter);
   bottom: calc(var(--name-pad) + var(--name-size) * 1.25);
   z-index: 3;
   display: grid;
@@ -309,12 +308,12 @@
 /* ---- A painting as a world, cards and frames over its edges ---- */
 .hayrat-world {
   position: relative;
-  width: min(1180px, calc(100% - 2 * var(--gutter)));
+  width: min(var(--album-content), calc(100% - 2 * var(--album-gutter)));
   margin: clamp(180px, 18vw, 280px) auto clamp(150px, 15vw, 230px);
 }
 .hayrat-world-panel {
   overflow: hidden;
-  box-shadow: 0 40px 90px -30px rgb(0 0 0 / 0.85);
+  box-shadow: 0 40px 90px -30px color-mix(in srgb, var(--album-night) 85%, transparent);
 }
 .hayrat-world-panel img {
   display: block;
@@ -338,7 +337,7 @@
 }
 .hayrat-world-quote cite {
   margin-top: 14px;
-  color: #8a6a3a;
+  color: var(--album-gold-deep);
   font: 400 16px / 1 var(--font-serif);
   font-style: normal;
 }
@@ -378,7 +377,7 @@
 .hayrat-raga {
   display: grid;
   justify-items: center;
-  width: min(1240px, calc(100% - 2 * var(--gutter)));
+  width: min(var(--album-content), calc(100% - 2 * var(--album-gutter)));
   margin: 0 auto clamp(140px, 14vw, 220px);
   text-align: center;
 }
@@ -425,7 +424,7 @@
 /* ---- The album, opened on its spread ---- */
 .hayrat-album {
   position: relative;
-  width: min(1120px, calc(100% - 2 * var(--gutter)));
+  width: min(var(--album-content), calc(100% - 2 * var(--album-gutter)));
   margin: 0 auto clamp(120px, 12vw, 180px);
 }
 .hayrat-spread {
@@ -434,11 +433,11 @@
   gap: clamp(18px, 2.4vw, 36px);
   padding: clamp(28px, 4vw, 64px);
   background:
-    linear-gradient(90deg, transparent 47%, rgb(60 40 20 / 0.28) 50%, transparent 53%),
-    radial-gradient(120% 120% at 50% 50%, #efe3c9, #d9c7a3);
+    linear-gradient(90deg, transparent 47%, color-mix(in srgb, color-mix(in srgb, var(--album-gold-deep) 40%, var(--album-night)) 28%, transparent) 50%, transparent 53%),
+    radial-gradient(120% 120% at 50% 50%, color-mix(in srgb, var(--album-paper) 75%, var(--album-gold)), color-mix(in srgb, var(--album-paper) 50%, var(--album-gold)));
   box-shadow:
-    0 3px 6px rgb(0 0 0 / 0.4),
-    0 50px 100px -30px rgb(0 0 0 / 0.85);
+    0 3px 6px color-mix(in srgb, var(--album-night) 40%, transparent),
+    0 50px 100px -30px color-mix(in srgb, var(--album-night) 85%, transparent);
 }
 .hayrat-album-card {
   position: absolute;
@@ -468,8 +467,8 @@
   padding: 12px 12px 0;
   background: var(--card);
   box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.3),
-    0 30px 60px -20px rgb(0 0 0 / 0.75);
+    0 1px 2px color-mix(in srgb, var(--album-night) 30%, transparent),
+    0 30px 60px -20px color-mix(in srgb, var(--album-night) 75%, transparent);
   transition: transform 900ms var(--ease);
 }
 .hayrat-object:nth-child(2) {
@@ -502,7 +501,7 @@
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 0.8fr);
   align-items: center;
   gap: clamp(28px, 4vw, 64px);
-  width: min(1180px, calc(100% - 2 * var(--gutter)));
+  width: min(var(--album-content), calc(100% - 2 * var(--album-gutter)));
   margin: clamp(80px, 8vw, 130px) auto clamp(130px, 13vw, 200px);
   text-align: center;
 }
@@ -663,7 +662,7 @@
   }
   .hayrat-spread {
     grid-template-columns: 1fr;
-    background: radial-gradient(120% 120% at 50% 50%, #efe3c9, #d9c7a3);
+    background: radial-gradient(120% 120% at 50% 50%, color-mix(in srgb, var(--album-paper) 75%, var(--album-gold)), color-mix(in srgb, var(--album-paper) 50%, var(--album-gold)));
   }
   .hayrat-objects {
     width: 100%;

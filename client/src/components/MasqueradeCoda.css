@@ -1,5 +1,5 @@
 .masquerade-coda-film {
-  width: min(var(--house-content), calc(100% - 2 * var(--house-gutter)));
+  width: min(var(--album-content), calc(100% - 2 * var(--album-gutter)));
   margin: 0 auto;
 }
 .masquerade-coda-film :is(video, img) {
@@ -10,7 +10,7 @@
 }
 .masquerade-coda-credit {
   margin-block: 0 24px;
-  color: var(--house-ink);
+  color: var(--album-ink);
   font: 400 var(--campaign-heading) / 1 var(--font-serif);
   letter-spacing: -0.04em;
 }

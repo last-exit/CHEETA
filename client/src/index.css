@@ -31,43 +31,6 @@
     format("opentype");
 }
 
-/* Bodoni Moda display serif */
-@font-face {
-  font-family: "Bodoni Moda";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src:
-    url("/manus-storage/fonts/bodoni-moda-500.woff2") format("woff2"),
-    url("/manus-storage/fonts/bodoni-moda-500.ttf") format("truetype");
-}
-@font-face {
-  font-family: "Bodoni Moda";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src:
-    url("/manus-storage/fonts/bodoni-moda-500.woff2") format("woff2"),
-    url("/manus-storage/fonts/bodoni-moda-500.ttf") format("truetype");
-}
-@font-face {
-  font-family: "Bodoni Moda";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src:
-    url("/manus-storage/fonts/bodoni-moda-600.woff2") format("woff2"),
-    url("/manus-storage/fonts/bodoni-moda-600.ttf") format("truetype");
-}
-@font-face {
-  font-family: "Bodoni Moda";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src:
-    url("/manus-storage/fonts/bodoni-moda-600.woff2") format("woff2"),
-    url("/manus-storage/fonts/bodoni-moda-600.ttf") format("truetype");
-}
 /* DM Sans UI sans */
 @font-face {
   font-family: "DM Sans";
@@ -123,18 +86,15 @@
   --color-border: transparent;
   --color-input: transparent;
   --color-ring: var(--ring);
-  /* Brand tokens */
-  --color-ivory: #fafaf7;
-  --color-bone: #fafaf7;
-  --color-stone: #efefef;
-  --color-ink: #2a241d;
-  --color-ink-soft: #6a635d;
-  --color-maroon: #6b1a2c;
-  --color-maroon-deep: #4a0e16;
-  --color-gold: #b8985f;
+  /* Brand colours for Tailwind utilities: the album tokens, nothing else. */
+  --color-paper: var(--album-paper);
+  --color-ink: var(--album-ink);
+  --color-ink-soft: var(--album-ink-muted);
+  --color-maroon: var(--album-maroon);
+  --color-gold: var(--album-gold);
 
   /* Genuine GT America files have not been supplied. */
-  --font-serif: "GT Sectra Display", "Bodoni Moda", "Didot", Georgia, serif;
+  --font-serif: "GT Sectra Display", Georgia, serif;
   --font-sans:
     "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
@@ -147,26 +107,52 @@
 }
 
 :root {
+  /* The album: the one colour set for the whole site (DESIGN.md section 2).
+     Tints and hairlines are made from these with color-mix(), never new hex. */
+  --album-paper: #f7f2e9;
+  --album-ink: #2a241d;
+  --album-ink-muted: #6a635d;
+  --album-gold: #c9a25e;
+  --album-gold-deep: #7c5f33;
+  --album-maroon: #6b1a2c;
+  --album-night: #0f0a09;
+
+  /* A role, not a colour: the ground of the room. Paper by default; a night
+     room sets it to --album-night. */
+  --album-ground: var(--album-paper);
+
+  /* Measure and rhythm. */
+  --album-content: 1120px;
+  --album-gutter: 80px;
+  --album-section: 76px;
+  --album-page-top: clamp(104px, 8vw, 120px);
+
+  /* Type steps. */
+  --album-display: clamp(48px, 6.35vw, 92px);
+  --album-heading: clamp(34px, 4.6vw, 68px);
+  --album-label: 0.9375rem;
+
+  /* The shadcn roles, pointed at the album tokens. */
   --radius: 0px;
-  --background: #fafaf7;
-  --foreground: #2a241d;
-  --card: #fafaf7;
-  --card-foreground: #2a241d;
-  --popover: #ffffff;
-  --popover-foreground: #2a241d;
-  --primary: #2a241d;
-  --primary-foreground: #ffffff;
-  --secondary: #f2f2f2;
-  --secondary-foreground: #000000;
-  --muted: #f8f8f8;
-  --muted-foreground: #6a635d;
-  --accent: #000000;
-  --accent-foreground: #ffffff;
-  --destructive: #6b1a2c;
-  --destructive-foreground: #ffffff;
+  --background: var(--album-paper);
+  --foreground: var(--album-ink);
+  --card: var(--album-paper);
+  --card-foreground: var(--album-ink);
+  --popover: var(--album-paper);
+  --popover-foreground: var(--album-ink);
+  --primary: var(--album-ink);
+  --primary-foreground: var(--album-paper);
+  --secondary: var(--album-paper);
+  --secondary-foreground: var(--album-night);
+  --muted: var(--album-paper);
+  --muted-foreground: var(--album-ink-muted);
+  --accent: var(--album-night);
+  --accent-foreground: var(--album-paper);
+  --destructive: var(--album-maroon);
+  --destructive-foreground: var(--album-paper);
   --border: transparent;
   --input: transparent;
-  --ring: #000000;
+  --ring: var(--album-night);
 }
 
 @layer base {
@@ -201,8 +187,8 @@
   }
 
   ::selection {
-    background: #1a1410;
-    color: #f4f1e8;
+    background: var(--album-night);
+    color: var(--album-paper);
   }
 
   button:not(:disabled),
@@ -237,12 +223,12 @@
 }
 
 .toaster[data-sonner-toaster] [data-sonner-toast] [data-title] {
-  font-size: var(--house-label-size);
+  font-size: var(--album-label);
   line-height: 1.4;
 }
 
 .toaster[data-sonner-toaster] [data-sonner-toast] [data-description] {
-  color: #625a51;
+  color: var(--album-ink-muted);
   font-size: 14px;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -258,10 +244,10 @@
   margin: 0;
   padding: 8px 12px;
   border-radius: 2px;
-  background: #2a241d;
-  color: #f9f6f0;
+  background: var(--album-ink);
+  color: var(--album-paper);
   font-family: var(--font-sans);
-  font-size: var(--house-label-size);
+  font-size: var(--album-label);
   font-weight: 500;
   white-space: nowrap;
 }
@@ -293,20 +279,20 @@
     flex-wrap: wrap;
     gap: 8px 28px;
     font-family: var(--font-sans);
-    font-size: var(--house-label-size);
+    font-size: var(--album-label);
   }
 
   .collection-lenses button,
   .frame-study-actions button {
     min-height: 44px;
     padding: 6px 0;
-    color: #625a51;
+    color: var(--album-ink-muted);
     cursor: pointer;
     transition: color 180ms ease;
   }
 
   .collection-lenses button[aria-pressed="true"] {
-    color: #2a241d;
+    color: var(--album-ink);
     font-weight: 700;
   }
 
@@ -334,7 +320,7 @@
     background: transparent;
     color: inherit;
     font-family: var(--font-sans);
-    font-size: var(--house-label-size);
+    font-size: var(--album-label);
     font-weight: 500;
     line-height: 1.5;
     cursor: pointer;
@@ -378,7 +364,7 @@
 
   .philosophy-page {
     isolation: isolate;
-    background-color: #fafaf7;
+    background-color: var(--album-paper);
   }
 
   .font-serif,
@@ -420,20 +406,20 @@
      Skinny, gold-tinted thumb, no buttons. Hidden on touch via @media. */
   .showcase-rail {
     scrollbar-width: thin;
-    scrollbar-color: rgba(168, 138, 85, 0.45) rgba(244, 241, 232, 0.04);
+    scrollbar-color: color-mix(in srgb, color-mix(in srgb, var(--album-ink) 20%, var(--album-gold)) 45%, transparent) color-mix(in srgb, var(--album-paper) 4%, transparent);
   }
   .showcase-rail::-webkit-scrollbar {
     height: 4px;
   }
   .showcase-rail::-webkit-scrollbar-track {
-    background: rgba(244, 241, 232, 0.04);
+    background: color-mix(in srgb, var(--album-paper) 4%, transparent);
   }
   .showcase-rail::-webkit-scrollbar-thumb {
-    background: rgba(168, 138, 85, 0.45);
+    background: color-mix(in srgb, color-mix(in srgb, var(--album-ink) 20%, var(--album-gold)) 45%, transparent);
     border-radius: 2px;
   }
   .showcase-rail::-webkit-scrollbar-thumb:hover {
-    background: rgba(184, 152, 95, 0.75);
+    background: color-mix(in srgb, var(--album-gold) 75%, transparent);
   }
   @media (hover: none) {
     .showcase-rail::-webkit-scrollbar {

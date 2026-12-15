@@ -12,8 +12,8 @@
   mask-image: linear-gradient(
     90deg,
     transparent 32%,
-    rgb(0 0 0 / 20%) 55%,
-    #000 90%
+    color-mix(in srgb, var(--album-night) 20%, transparent) 55%,
+    var(--album-night) 90%
   );
 }
 .gun-architecture-light {
@@ -35,8 +35,8 @@
     mask-image: linear-gradient(
       90deg,
       transparent 18%,
-      rgb(0 0 0 / 25%) 55%,
-      #000
+      color-mix(in srgb, var(--album-night) 25%, transparent) 55%,
+      var(--album-night)
     );
   }
   .gun-architecture-light {

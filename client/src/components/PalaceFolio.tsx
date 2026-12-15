@@ -92,11 +92,11 @@ export default function PalaceFolio({
       <svg className="palace-folio-defs" aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id={`foil-${id}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#f7e4a8" />
-            <stop offset="0.28" stopColor="#c99b4f" />
-            <stop offset="0.55" stopColor="#efd590" />
-            <stop offset="0.8" stopColor="#9c7434" />
-            <stop offset="1" stopColor="#d8b46a" />
+            <stop offset="0" style={{ stopColor: "color-mix(in srgb, var(--album-paper) 45%, var(--album-gold))" }} />
+            <stop offset="0.28" style={{ stopColor: "var(--album-gold)" }} />
+            <stop offset="0.55" style={{ stopColor: "color-mix(in srgb, var(--album-paper) 30%, var(--album-gold))" }} />
+            <stop offset="0.8" style={{ stopColor: "color-mix(in srgb, var(--album-gold) 45%, var(--album-gold-deep))" }} />
+            <stop offset="1" style={{ stopColor: "var(--album-gold)" }} />
           </linearGradient>
         </defs>
       </svg>

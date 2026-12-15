@@ -1,5 +1,5 @@
 .masquerade-study {
-  padding-block: var(--house-section);
+  padding-block: var(--album-section);
 }
 .masquerade-study-header {
   display: flex;
@@ -23,8 +23,8 @@
   padding: 8px 0;
   background: none;
   border: 0;
-  color: var(--house-muted);
-  font-size: var(--house-label-size);
+  color: var(--album-ink-muted);
+  font-size: var(--album-label);
   cursor: pointer;
 }
 .masquerade-study-choices button[aria-pressed="true"] {

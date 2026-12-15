@@ -1,32 +1,35 @@
+/* A night room: the ground turns to night, and ink, muted text and the
+   accent take their night forms. */
 .collection-masquerade:has(.masquerade-cinema) {
-  --house-paper: var(--house-inverse);
-  --house-ink: var(--house-on-inverse);
-  --house-muted: var(--house-muted-inverse);
-  --campaign-accent: #bd9293;
-  --masquerade-chapter-space: var(--house-section);
+  --album-ground: var(--album-night);
+  --album-ink: var(--album-paper);
+  --album-ink-muted: color-mix(in srgb, var(--album-paper) 75%, var(--album-night));
+  --album-maroon: color-mix(in srgb, var(--album-paper) 70%, var(--album-night));
+  --campaign-accent: color-mix(in srgb, var(--album-paper) 55%, var(--album-maroon));
+  --masquerade-chapter-space: var(--album-section);
   /* The night palace: lacquer instead of marble, gilt brighter against the dark. */
-  --palace-marble: #1d1218;
-  --palace-gilt: #c4a26a;
-  --house-accent: #c9a3a4;
+  --palace-marble: var(--album-night);
+  --palace-gilt: var(--album-gold);
 }
+
 html:has(.masquerade-cinema),
 body:has(.masquerade-cinema) {
-  background: #0d0807;
+  background: var(--album-night);
 }
 /* The same night as the homepage hall: gold-flowered Mughal velvet, almost
    swallowed by the dark. */
 .collection-masquerade:has(.masquerade-cinema) {
   background:
-    linear-gradient(rgb(13 8 7 / 0.9), rgb(13 8 7 / 0.9)),
+    linear-gradient(color-mix(in srgb, var(--album-night) 90%, transparent), color-mix(in srgb, var(--album-night) 90%, transparent)),
     url("/mughal/velvet-rows.webp") 50% 0 / max(100%, 900px) auto repeat-y;
-  background-color: #0d0807;
+  background-color: var(--album-night);
 }
 html:has(.masquerade-cinema) {
-  scrollbar-color: #69575f var(--house-inverse);
+  scrollbar-color: color-mix(in srgb, var(--album-ink-muted) 80%, var(--album-maroon)) var(--album-night);
 }
 .masquerade-cinema {
-  color: var(--house-ink);
-  background: var(--house-paper);
+  color: var(--album-ink);
+  background: var(--album-ground);
 }
 .masquerade-cinema-sequence {
   --seen: 1;
@@ -43,15 +46,15 @@ html:has(.masquerade-cinema) {
   min-height: 540px;
   overflow: clip;
   isolation: isolate;
-  background: var(--house-paper);
+  background: var(--album-ground);
   touch-action: pan-y pinch-zoom;
 }
 .masquerade-cinema-stage h1 {
   position: absolute;
   z-index: 2;
   bottom: clamp(36px, 4.4vw, 64px);
-  left: var(--house-gutter);
-  right: var(--house-gutter);
+  left: var(--album-gutter);
+  right: var(--album-gutter);
   font: 400 clamp(52px, 5.55vw, 88px) / 0.96 var(--font-serif);
   letter-spacing: -0.045em;
   opacity: var(--cinema-title);
@@ -71,8 +74,8 @@ html:has(.masquerade-cinema) {
   position: absolute;
   inset: 0;
   overflow: clip;
-  background: var(--house-inverse);
-  mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+  background: var(--album-night);
+  mask-image: linear-gradient(to bottom, var(--album-night) 68%, transparent 100%);
 }
 .masquerade-cinema-poster,
 .masquerade-cinema-stage canvas {
@@ -109,7 +112,7 @@ html:has(.masquerade-cinema) {
 }
 .masquerade-cinema-cues {
   position: absolute;
-  left: var(--house-gutter);
+  left: var(--album-gutter);
   bottom: 56px;
   display: grid;
   opacity: var(--cinema-cues);
@@ -139,7 +142,7 @@ html:has(.masquerade-cinema) {
   transform: none;
 }
 .masquerade-cinema-last {
-  width: min(var(--house-content, 1120px), calc(100% - 2 * var(--house-gutter)));
+  width: min(var(--album-content, 1120px), calc(100% - 2 * var(--album-gutter)));
   margin: 24px auto 0;
 }
 .masquerade-cinema-last img {
@@ -149,9 +152,9 @@ html:has(.masquerade-cinema) {
 }
 .masquerade-cinema-preview-label {
   position: absolute;
-  left: var(--house-gutter);
+  left: var(--album-gutter);
   bottom: 4px;
-  font-size: var(--house-label-size);
+  font-size: var(--album-label);
 }
 .masquerade-cinema-retry {
   display: flex;
@@ -159,14 +162,14 @@ html:has(.masquerade-cinema) {
   flex-wrap: wrap;
   gap: 16px;
   margin-top: 12px;
-  font-size: var(--house-label-size);
-  color: var(--house-muted);
+  font-size: var(--album-label);
+  color: var(--album-ink-muted);
 }
 .masquerade-cinema-retry button {
   min-height: 44px;
   padding: 0;
   background: transparent;
-  color: var(--house-ink);
+  color: var(--album-ink);
   cursor: pointer;
 }
 @media (max-width: 767px) {

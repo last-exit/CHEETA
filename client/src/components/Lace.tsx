@@ -13,11 +13,11 @@ export default function Lace({ className = "" }: { hang: "down" | "up"; classNam
       <svg viewBox="-44 -15 88 30" focusable="false">
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#8f6a2f" />
-            <stop offset="0.3" stopColor="#d9b46a" />
-            <stop offset="0.48" stopColor="#f6e3a6" />
-            <stop offset="0.66" stopColor="#c19446" />
-            <stop offset="1" stopColor="#7d5b26" />
+            <stop offset="0" style={{ stopColor: "color-mix(in srgb, var(--album-gold) 30%, var(--album-gold-deep))" }} />
+            <stop offset="0.3" style={{ stopColor: "var(--album-gold)" }} />
+            <stop offset="0.48" style={{ stopColor: "color-mix(in srgb, var(--album-paper) 45%, var(--album-gold))" }} />
+            <stop offset="0.66" style={{ stopColor: "color-mix(in srgb, var(--album-gold) 95%, var(--album-gold-deep))" }} />
+            <stop offset="1" style={{ stopColor: "var(--album-gold-deep)" }} />
           </linearGradient>
         </defs>
         <g fill={`url(#${id})`}>
@@ -27,8 +27,8 @@ export default function Lace({ className = "" }: { hang: "down" | "up"; classNam
           <circle cx="34" r="1.7" />
           <path d="M0 -13.5L13.5 0 0 13.5-13.5 0Z" />
         </g>
-        <path d="M0 -9.5L9.5 0 0 9.5-9.5 0Z" fill="none" stroke="#6e4f1f" strokeWidth="0.7" opacity="0.7" />
-        <g fill="#6e4f1f" opacity="0.75">
+        <path d="M0 -9.5L9.5 0 0 9.5-9.5 0Z" fill="none" strokeWidth="0.7" opacity="0.7" style={{ stroke: "var(--album-gold-deep)" }} />
+        <g opacity="0.75" style={{ fill: "var(--album-gold-deep)" }}>
           <circle r="2" />
           <circle cy="-5" r="1.1" />
           <circle cy="5" r="1.1" />

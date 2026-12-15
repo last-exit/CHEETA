@@ -1,26 +1,7 @@
 /* Shared house presentation. Page compositions and product colours remain local. */
-:root {
-  --house-paper: #f7f2e9;
-  --house-ink: #2a241d;
-  --house-muted: #6a635d;
-  --house-accent: #6b1a2c;
-  --house-crimson: #7a0c14;
-  --house-night: #050303;
-  --house-surface: #f1ede6;
-  /* One night for every dark room in the house, warm rather than violet. */
-  --house-inverse: #0f0a09;
-  --house-on-inverse: #f7eee4;
-  --house-muted-inverse: #c4b8ad;
-  --house-content: 1120px;
-  --house-display: clamp(48px, 6.35vw, 92px);
-  --house-heading: clamp(34px, 4.6vw, 68px);
-  --house-page-top: clamp(104px, 8vw, 120px);
-  --house-label-size: 0.9375rem;
-  --house-gutter: 80px;
-  --house-section: 76px;
-}
+/* Tokens live in index.css (--album-*). */
 .house-container {
-  width: min(var(--house-content), calc(100% - var(--house-gutter) * 2));
+  width: min(var(--album-content), calc(100% - var(--album-gutter) * 2));
   max-width: none;
   padding-inline: 0;
   margin-inline: auto;
@@ -38,8 +19,8 @@
   .hayrat-page,
   .contact-page
 ) {
-  color: var(--house-ink);
-  background-color: var(--house-paper);
+  color: var(--album-ink);
+  background-color: var(--album-ground);
   /* Ivory album paper, its grain sprinkled with beaten gold, on every light page. */
   background-image: url("/mughal/zar-afshan.svg"), url("/brand/folio/paper.svg");
   background-size: 360px 360px, 240px 240px;
@@ -65,7 +46,7 @@
 }
 .edition-number {
   font-size: 20px;
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
   text-transform: none;
 }
 .information-links {
@@ -73,7 +54,7 @@
   flex-wrap: wrap;
   gap: 8px 32px;
   font-family: var(--font-sans);
-  font-size: var(--house-label-size);
+  font-size: var(--album-label);
 }
 .information-links a {
   display: inline-flex;
@@ -90,8 +71,8 @@
 .information-footer {
   position: relative;
   padding-block: clamp(64px, 7vw, 104px) clamp(36px, 4vw, 52px);
-  background: #0c0807;
-  color: var(--house-on-inverse);
+  background: var(--album-night);
+  color: var(--album-paper);
 }
 .house-footer-inner {
   display: grid;
@@ -115,19 +96,19 @@
 .information-footer .information-links {
   justify-content: center;
   gap: 8px 44px;
-  color: rgb(246 238 227 / 0.72);
+  color: color-mix(in srgb, var(--album-paper) 72%, transparent);
   font: 400 16px / 1.3 var(--font-serif);
   letter-spacing: 0;
   text-transform: none;
 }
 .house-footer .information-links a:hover,
 .information-footer .information-links a:hover {
-  color: #c9a25e;
+  color: var(--album-gold);
   opacity: 1;
 }
 .house-footer-fine {
   margin: 0;
-  color: rgb(246 238 227 / 0.62);
+  color: color-mix(in srgb, var(--album-paper) 62%, transparent);
   font: 400 12px / 1 var(--font-sans);
   letter-spacing: 0.04em;
 }
@@ -147,23 +128,23 @@
 }
 .house-medallion :is(ellipse, circle) {
   fill: none;
-  stroke: rgb(201 162 94 / 0.62);
+  stroke: color-mix(in srgb, var(--album-gold) 62%, transparent);
   stroke-width: 0.8;
 }
 .house-medallion circle {
-  stroke: rgb(201 162 94 / 0.4);
+  stroke: color-mix(in srgb, var(--album-gold) 40%, transparent);
 }
 .house-footer-ornament {
   width: min(220px, 60vw);
   margin-block: -6px -4px;
-  color: rgb(201 162 94 / 0.8);
+  color: color-mix(in srgb, var(--album-gold) 80%, transparent);
 }
 /* The house seal: the CJ struck in gold foil inside a foil ring. */
 .house-seal {
   position: relative;
   width: 56px;
   height: 56px;
-  --foil: linear-gradient(115deg, #7d5b26, #c9a159 20%, #f6e3a6 34%, #b88f47 50%, #e9cf8c 66%, #8f6a2f 84%, #d8b46a);
+  --foil: linear-gradient(115deg, var(--album-gold-deep), var(--album-gold) 20%, color-mix(in srgb, var(--album-paper) 45%, var(--album-gold)) 34%, var(--album-gold) 50%, color-mix(in srgb, var(--album-paper) 25%, var(--album-gold)) 66%, color-mix(in srgb, var(--album-gold) 30%, var(--album-gold-deep)) 84%, var(--album-gold));
 }
 .house-seal::before,
 .house-seal::after {
@@ -174,8 +155,8 @@
 .house-seal::before {
   inset: 0;
   border-radius: 50%;
-  -webkit-mask: radial-gradient(circle, transparent 26px, #000 26.5px 27.5px, transparent 28px);
-  mask: radial-gradient(circle, transparent 26px, #000 26.5px 27.5px, transparent 28px);
+  -webkit-mask: radial-gradient(circle, transparent 26px, var(--album-night) 26.5px 27.5px, transparent 28px);
+  mask: radial-gradient(circle, transparent 26px, var(--album-night) 26.5px 27.5px, transparent 28px);
 }
 .house-seal::after {
   inset: 11px;
@@ -194,17 +175,17 @@
   letter-spacing: normal;
 }
 .home-page #characters {
-  padding: var(--house-section) var(--house-gutter);
+  padding: var(--album-section) var(--album-gutter);
   min-height: auto;
 }
 .home-page #characters > div {
-  max-width: var(--house-content);
+  max-width: var(--album-content);
 }
 .home-page .home-presentation {
-  margin-top: var(--house-section);
+  margin-top: var(--album-section);
 }
 .home-page .home-gateways {
-  margin-top: var(--house-section);
+  margin-top: var(--album-section);
   padding-top: 0;
   gap: 24px;
 }
@@ -214,7 +195,7 @@
   align-items: center;
 }
 .home-gateways a:hover span {
-  color: var(--house-accent);
+  color: var(--album-maroon);
 }
 .home-character-info h2 {
   font-size: clamp(36px, 4vw, 48px);
@@ -233,7 +214,7 @@
   justify-content: center;
 }
 .home-editions button:not([aria-pressed="true"]) {
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
 }
 .home-character-info a {
   display: inline-flex;
@@ -241,26 +222,26 @@
   min-height: 44px;
 }
 .founder-page > section {
-  width: min(var(--house-content), calc(100% - var(--house-gutter) * 2));
+  width: min(var(--album-content), calc(100% - var(--album-gutter) * 2));
   max-width: none;
   margin-inline: auto;
-  padding: calc(var(--house-section) / 2) 0;
+  padding: calc(var(--album-section) / 2) 0;
 }
 .founder-page > section:first-of-type {
-  padding-top: var(--house-page-top);
+  padding-top: var(--album-page-top);
 }
 .concept-description {
   max-width: 54ch;
   margin: 16px 0 24px;
   font-size: 16px;
   line-height: 1.7;
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
   text-transform: none;
 }
 .cart-shell {
-  width: min(960px, calc(100% - var(--house-gutter) * 2));
+  width: min(960px, calc(100% - var(--album-gutter) * 2));
   max-width: none;
-  padding: var(--house-page-top) 0 var(--house-section);
+  padding: var(--album-page-top) 0 var(--album-section);
   margin-inline: auto;
 }
 .cart-shell .bag-total {
@@ -270,15 +251,15 @@
   padding-top: 0;
 }
 .legal-page > article {
-  width: min(768px, calc(100% - var(--house-gutter) * 2));
-  padding: var(--house-page-top) 0 var(--house-section);
+  width: min(768px, calc(100% - var(--album-gutter) * 2));
+  padding: var(--album-page-top) 0 var(--album-section);
   margin-inline: auto;
 }
 .legal-page .legal-note {
-  font-size: var(--house-label-size);
+  font-size: var(--album-label);
 }
 .legal-page section header > span {
-  font-size: var(--house-label-size);
+  font-size: var(--album-label);
 }
 .founder-page .founder-quote {
   max-width: 32ch;
@@ -288,16 +269,16 @@
   display: inline-flex;
   align-items: center;
   gap: 16px;
-  font-size: var(--house-label-size);
+  font-size: var(--album-label);
 }
 .house-page > section {
-  padding: calc(var(--house-section) / 2) var(--house-gutter);
+  padding: calc(var(--album-section) / 2) var(--album-gutter);
 }
 .house-page > section:first-of-type {
-  padding-top: var(--house-page-top);
+  padding-top: var(--album-page-top);
 }
 .house-page > section > div {
-  max-width: var(--house-content);
+  max-width: var(--album-content);
 }
 .house-page .founder-grid {
   display: grid;
@@ -320,7 +301,7 @@
   display: none;
 }
 .house-page .house-hero h1 {
-  font-size: var(--house-display);
+  font-size: var(--album-display);
   line-height: 0.94;
 }
 .house-page .chapter-row h3 {
@@ -334,16 +315,16 @@
 }
 @media (min-width: 768px) and (max-width: 1023px) {
   :root {
-    --house-gutter: 48px;
+    --album-gutter: 48px;
   }
 }
 @media (max-width: 767px) {
   :root {
-    --house-gutter: 24px;
-    --house-section: 48px;
-    --house-display: clamp(45px, 11.4vw, 64px);
-    --house-heading: clamp(32px, 8.5vw, 48px);
-    --house-page-top: calc(env(safe-area-inset-top, 0px) + 84px);
+    --album-gutter: 24px;
+    --album-section: 48px;
+    --album-display: clamp(45px, 11.4vw, 64px);
+    --album-heading: clamp(32px, 8.5vw, 48px);
+    --album-page-top: calc(env(safe-area-inset-top, 0px) + 84px);
   }
   .home-page #characters {
     padding: 56px 24px;
@@ -385,7 +366,7 @@
 }
 
 .contact-address {
-  color: var(--house-accent);
+  color: var(--album-maroon);
   overflow-wrap: anywhere;
 }
 .film-page .film-controls button {
@@ -411,8 +392,8 @@
 
 /* ---------- The house atmosphere: one layer shared by every page ---------- */
 ::selection {
-  background: var(--house-accent);
-  color: var(--house-on-inverse);
+  background: var(--album-maroon);
+  color: var(--album-paper);
 }
 /* Film grain over the whole house, shifting a few times a second like old stock. */
 body::after {
@@ -446,7 +427,7 @@ body::after {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: radial-gradient(60% 50% at 50% 60%, rgb(255 170 90 / 0.08), transparent 70%);
+  background: radial-gradient(60% 50% at 50% 60%, color-mix(in srgb, var(--album-gold) 8%, transparent), transparent 70%);
   mix-blend-mode: screen;
   pointer-events: none;
   animation: house-flicker 5.4s steps(1, end) infinite;
@@ -465,11 +446,11 @@ body::after {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 40%, rgb(3 2 2 / 0.88) 100%);
+  background: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 40%, color-mix(in srgb, var(--album-night) 88%, transparent) 100%);
   pointer-events: none;
 }
 .house-vignette[data-soft] {
-  background: radial-gradient(ellipse 85% 80% at 50% 50%, transparent 50%, rgb(3 2 2 / 0.6) 100%);
+  background: radial-gradient(ellipse 85% 80% at 50% 50%, transparent 50%, color-mix(in srgb, var(--album-night) 60%, transparent) 100%);
 }
 @media (prefers-reduced-motion: reduce) {
   body::after,
@@ -482,7 +463,7 @@ body::after {
 /* ---------- Shared house pieces ---------- */
 .house-kicker {
   margin: 0;
-  color: #8a6a3a;
+  color: var(--album-gold-deep);
   font: 400 19px / 1.2 var(--font-serif);
   letter-spacing: -0.005em;
   text-transform: none;
@@ -491,7 +472,7 @@ body::after {
   height: 0;
   margin: 0;
   border: 0;
-  border-top: 1px solid rgb(176 138 74 / 0.45);
+  border-top: 1px solid color-mix(in srgb, color-mix(in srgb, var(--album-gold) 70%, var(--album-gold-deep)) 45%, transparent);
 }
 /* A page from the album: painted flower margins down each side on wide
    screens, friezes above and below on a phone. */
@@ -508,7 +489,7 @@ body::after {
   bottom: 0;
   width: var(--margin-w);
   background: url("/mughal/album-margin-side.webp") 50% 0 / cover no-repeat;
-  box-shadow: inset -1px 0 0 rgb(176 138 74 / 0.6);
+  box-shadow: inset -1px 0 0 color-mix(in srgb, color-mix(in srgb, var(--album-gold) 70%, var(--album-gold-deep)) 60%, transparent);
   pointer-events: none;
 }
 .album-page::before {
@@ -529,7 +510,7 @@ body::after {
     width: auto;
     height: 64px;
     background: url("/mughal/album-margin-top.webp") 50% 50% / auto 100% repeat-x;
-    box-shadow: inset 0 -1px 0 rgb(176 138 74 / 0.6);
+    box-shadow: inset 0 -1px 0 color-mix(in srgb, color-mix(in srgb, var(--album-gold) 70%, var(--album-gold-deep)) 60%, transparent);
   }
   .album-page::before {
     top: 0;
@@ -560,7 +541,7 @@ body::after {
   width: 88px;
   height: 30px;
   translate: -50% -50%;
-  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.35));
+  filter: drop-shadow(0 3px 4px color-mix(in srgb, var(--album-night) 35%, transparent));
   pointer-events: none;
 }
 .lace svg {
@@ -609,7 +590,7 @@ body::after {
   width: min(240px, 62vw);
   height: auto;
   margin-inline: auto;
-  color: #b8924f;
+  color: var(--album-gold);
   overflow: visible;
 }
 
@@ -619,8 +600,8 @@ body::after {
 .folio-mount {
   outline: 0;
   box-shadow:
-    0 2px 5px rgb(42 29 22 / 0.18),
-    0 34px 60px -30px rgb(42 29 22 / 0.6);
+    0 2px 5px color-mix(in srgb, var(--album-ink) 18%, transparent),
+    0 34px 60px -30px color-mix(in srgb, var(--album-ink) 60%, transparent);
 }
 .house-heading-ornament {
   width: min(180px, 48vw);
@@ -700,7 +681,7 @@ body::after {
   margin-inline: auto;
 }
 .not-found-ornament {
-  color: #c9a25e;
+  color: var(--album-gold);
 }
 .retail-banner-ornament {
   width: min(200px, 52vw);
@@ -728,7 +709,7 @@ body::after {
   margin-bottom: 4px;
 }
 :is(.house-footer, .information-footer) .cheetah-crest-vine {
-  color: rgb(201 162 94 / 0.85);
+  color: color-mix(in srgb, var(--album-gold) 85%, transparent);
 }
 
 .retail-crest {
@@ -746,7 +727,7 @@ body::after {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--house-ink, #2a1d16);
+  color: var(--album-ink, var(--album-ink));
   font: 400 22px / 1 var(--font-serif);
   letter-spacing: -0.01em;
   text-transform: none;
@@ -760,20 +741,22 @@ body::after {
   flex: none;
   width: 22px;
   height: 22px;
-  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27-12%20-12%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23a07a3c%27%20stroke-width%3D%270.95%27%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%280%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%2845%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%2890%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%28135%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%28180%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%28225%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%28270%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%28315%29%27/%3E%3C/g%3E%3Ccircle%20r%3D%272%27%20fill%3D%27%23a07a3c%27/%3E%3C/svg%3E") center / contain no-repeat;
+  background: color-mix(in srgb, var(--album-gold) 45%, var(--album-gold-deep));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27-12%20-12%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23a07a3c%27%20stroke-width%3D%270.95%27%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%280%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%2845%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%2890%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%28135%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%28180%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%28225%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%28270%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%28315%29%27/%3E%3C/g%3E%3Ccircle%20r%3D%272%27%20fill%3D%27%23a07a3c%27/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27-12%20-12%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23a07a3c%27%20stroke-width%3D%270.95%27%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%280%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%2845%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%2890%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%28135%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%28180%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%28225%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%28270%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%28315%29%27/%3E%3C/g%3E%3Ccircle%20r%3D%272%27%20fill%3D%27%23a07a3c%27/%3E%3C/svg%3E") center / contain no-repeat;
   transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .house-cartouche[data-tone="gold"] {
-  color: #f3e7cf;
+  color: color-mix(in srgb, var(--album-paper) 80%, var(--album-gold));
 }
 .house-cartouche[data-tone="gold"]::after {
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27-12%20-12%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23c9a25e%27%20stroke-width%3D%270.95%27%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%280%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%2845%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%2890%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%28135%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%28180%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%28225%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%28270%29%27/%3E%3Cellipse%20cy%3D%27-5.4%27%20rx%3D%272.2%27%20ry%3D%275.4%27%20transform%3D%27rotate%28315%29%27/%3E%3C/g%3E%3Ccircle%20r%3D%272%27%20fill%3D%27%23c9a25e%27/%3E%3C/svg%3E");
+  background-color: var(--album-gold);
 }
 .house-cartouche:hover {
-  color: #6b1a2c;
+  color: var(--album-maroon);
 }
 .house-cartouche[data-tone="gold"]:hover {
-  color: #fff6e4;
+  color: var(--album-paper);
 }
 .house-cartouche:hover::after,
 .house-cartouche:focus-visible::after {
@@ -795,10 +778,10 @@ body::after {
 }
 .house-wordmark-link:hover .house-wordmark-symbol {
   transform: scale(1.14) rotate(-6deg);
-  background-color: #c9a25e !important;
+  background-color: var(--album-gold) !important;
 }
 .house-wordmark-link:focus-visible {
-  outline: 2px solid #c9a25e;
+  outline: 2px solid var(--album-gold);
   outline-offset: 2px;
 }
 .house-wordmark[data-veiled="true"]:not(:focus-within) .house-wordmark-link {
@@ -852,12 +835,12 @@ body::after {
   top: 50%;
   width: 7px;
   height: 7px;
-  background: #b08a4a;
+  background: color-mix(in srgb, var(--album-gold) 70%, var(--album-gold-deep));
   rotate: 45deg;
   translate: 0 -50%;
 }
 .house-navigation-information a[aria-current="page"] {
-  color: var(--house-accent);
+  color: var(--album-maroon);
 }
 }
 
@@ -867,7 +850,7 @@ body::after {
   .house-navigation-backdrop {
     background:
       url("/mughal/album-margin-top.webp") 50% 100% / auto 56px repeat-x,
-      var(--house-paper) !important;
+      var(--album-ground) !important;
   }
   .house-navigation-panel {
     padding-bottom: max(80px, calc(env(safe-area-inset-bottom) + 72px)) !important;
@@ -883,13 +866,13 @@ body::after {
   width: min(100%, 980px);
   margin-top: 12px;
   padding-top: 40px;
-  border-top: 1px solid rgb(201 162 94 / 0.35);
+  border-top: 1px solid color-mix(in srgb, var(--album-gold) 35%, transparent);
   text-align: left;
 }
 .house-footer-columns h2 {
   margin: 0 0 14px;
-  color: #c9a25e;
-  font: 500 var(--house-label-size) / 1.3 var(--font-sans);
+  color: var(--album-gold);
+  font: 500 var(--album-label) / 1.3 var(--font-sans);
   letter-spacing: 0.06em;
 }
 .house-footer-columns ul {
@@ -898,7 +881,7 @@ body::after {
   margin: 0;
   padding: 0;
   list-style: none;
-  color: rgb(246 238 227 / 0.78);
+  color: color-mix(in srgb, var(--album-paper) 78%, transparent);
   font: 400 16px / 1.4 var(--font-serif);
 }
 .house-footer-columns li {
@@ -907,13 +890,13 @@ body::after {
   align-items: center;
 }
 .house-footer-columns a {
-  color: rgb(246 238 227 / 0.9);
+  color: color-mix(in srgb, var(--album-paper) 90%, transparent);
   text-decoration: none;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
   transition: color 180ms ease, background-size 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .house-footer-columns a:hover {
-  color: #e2c68e;
+  color: color-mix(in srgb, var(--album-paper) 30%, var(--album-gold));
   background-size: 100% 1px;
 }
 .house-footer-fine {
@@ -924,7 +907,7 @@ body::after {
   gap: 8px 28px;
   width: min(100%, 980px);
   padding-top: 22px;
-  border-top: 1px solid rgb(201 162 94 / 0.18);
+  border-top: 1px solid color-mix(in srgb, var(--album-gold) 18%, transparent);
 }
 .house-footer-fine p {
   margin: 0;
@@ -942,7 +925,7 @@ body::after {
   transition: color 160ms ease;
 }
 .house-footer-fine a:hover {
-  color: #e2c68e;
+  color: color-mix(in srgb, var(--album-paper) 30%, var(--album-gold));
 }
 @media (max-width: 860px) {
   .house-footer-columns {

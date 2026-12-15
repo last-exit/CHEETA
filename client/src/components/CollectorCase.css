@@ -1,7 +1,7 @@
 .collector-case {
   position: relative;
   height: var(--case-scroll, 300svh);
-  color: var(--house-ink);
+  color: var(--album-ink);
   scroll-margin-top: 0;
 }
 .collector-case-stage {
@@ -11,7 +11,7 @@
   min-height: 560px;
   overflow: clip;
   isolation: isolate;
-  background: #ede6da;
+  background: var(--album-paper);
   touch-action: pan-y pinch-zoom;
 }
 .collector-case-world {
@@ -68,7 +68,7 @@
 }
 .collector-case[data-inspecting="true"] .collector-case-heading,
 .collector-case[data-inspecting="true"] .collector-case-selection {
-  color: #fafaf7;
+  color: var(--album-paper);
 }
 .collector-case-inspect {
   position: absolute;
@@ -101,7 +101,7 @@
 .collector-case-heading {
   position: absolute;
   top: clamp(76px, 7.5vw, 108px);
-  left: var(--house-gutter);
+  left: var(--album-gutter);
   z-index: 2;
   pointer-events: none;
 }
@@ -114,7 +114,7 @@
   align-items: center;
   gap: 8px;
   position: absolute;
-  right: var(--house-gutter);
+  right: var(--album-gutter);
   bottom: 32px;
   z-index: 3;
 }
@@ -136,7 +136,7 @@
 .collector-case-error {
   position: absolute;
   bottom: 24px;
-  left: var(--house-gutter);
+  left: var(--album-gutter);
   display: flex;
   gap: 16px;
   align-items: center;
@@ -178,7 +178,7 @@
   }
   .collector-case[data-inspecting="true"] .collector-case-heading,
   .collector-case[data-inspecting="true"] .collector-case-selection {
-    color: var(--house-ink);
+    color: var(--album-ink);
   }
 }
 @media (max-width: 767px) {
@@ -209,7 +209,7 @@
   .collector-case-inspect-icon {
     position: absolute;
     bottom: var(--case-controls-inset);
-    left: calc(var(--house-gutter) - 10px);
+    left: calc(var(--album-gutter) - 10px);
     display: grid;
     place-items: center;
     width: 44px;
@@ -225,20 +225,20 @@
   .collector-case-selection {
     top: auto;
     bottom: var(--case-controls-inset);
-    right: calc(var(--house-gutter) - 10px);
+    right: calc(var(--album-gutter) - 10px);
     gap: 0;
   }
   .collector-case-selection span {
     min-width: 84px;
     font-size: 15px;
-    text-shadow: 0 1px 8px rgb(255 248 236 / 0.85);
+    text-shadow: 0 1px 8px color-mix(in srgb, var(--album-paper) 85%, transparent);
   }
   .collector-case[data-inspecting="true"] .collector-case-selection span {
-    text-shadow: 0 1px 8px rgb(0 0 0 / 0.6);
+    text-shadow: 0 1px 8px color-mix(in srgb, var(--album-night) 60%, transparent);
   }
   .collector-case[data-inspecting="true"] .collector-case-inspect-icon,
   .collector-case[data-inspecting="true"] .collector-case-selection {
-    color: var(--house-paper);
+    color: var(--album-ground);
   }
   .collector-case-error {
     left: 24px;

@@ -167,7 +167,7 @@ export default function CharacterSelect({
   const canAcquire = !!product && ready && !state.pending && !state.error;
 
   useEffect(() => {
-    onAccentChange(lens?.colour ?? "#2a241d");
+    onAccentChange(lens?.colour ?? "var(--album-ink)");
   }, [lens?.colour, onAccentChange]);
   useEffect(() => {
     const escape = (event: globalThis.KeyboardEvent) => {
@@ -228,7 +228,7 @@ export default function CharacterSelect({
     <div
       ref={section}
       className="character-select"
-      style={{ "--fitting-accent": lens?.colour ?? "#2a241d" } as CSSProperties}
+      style={{ "--fitting-accent": lens?.colour ?? "var(--album-ink)" } as CSSProperties}
     >
       <h2 className="character-title">The Gun Collection</h2>
       <div

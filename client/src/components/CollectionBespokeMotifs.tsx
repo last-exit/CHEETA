@@ -24,7 +24,7 @@ export default function CollectionBespokeMotifs({
   const id = collectionId.toLowerCase();
 
   const hoverClass =
-    "pointer-events-auto cursor-default hover:opacity-[0.16] hover:scale-[1.03] hover:text-[#B8860B] hover:drop-shadow-[0_0_14px_rgba(184,134,11,0.25)] transition-all duration-700 ease-out";
+    "pointer-events-auto cursor-default hover:opacity-[0.16] hover:scale-[1.03] hover:text-(--album-gold) hover:drop-shadow-[0_0_14px_color-mix(in_srgb,var(--album-gold)_25%,transparent)] transition-all duration-700 ease-out";
 
   return (
     <div
@@ -39,7 +39,7 @@ export default function CollectionBespokeMotifs({
           {/* Top-Right: Firearm Rifling Spiral Grooves */}
           <svg
             aria-label="The Gun Collection · Rifling Spiral & Rosette Touchmark"
-            className={`absolute -top-16 -right-16 w-96 sm:w-[480px] h-auto opacity-[0.035] text-[#2A241D] ${hoverClass}`}
+            className={`absolute -top-16 -right-16 w-96 sm:w-[480px] h-auto opacity-[0.035] text-(--album-ink) ${hoverClass}`}
             viewBox="0 0 400 400"
             fill="none"
             stroke="currentColor"
@@ -67,7 +67,7 @@ export default function CollectionBespokeMotifs({
           {/* Mid-Left: Twin Barrel Browline Contour Lines with Rosette Flutes */}
           <svg
             aria-label="Twin Barrel Architectural Browline"
-            className={`absolute top-[35%] -left-12 sm:left-4 w-72 sm:w-96 h-auto opacity-[0.03] text-[#D4AF37] ${hoverClass}`}
+            className={`absolute top-[35%] -left-12 sm:left-4 w-72 sm:w-96 h-auto opacity-[0.03] text-(--album-gold) ${hoverClass}`}
             viewBox="0 0 360 240"
             fill="none"
             stroke="currentColor"
@@ -91,7 +91,7 @@ export default function CollectionBespokeMotifs({
           {/* Lower Ambient Technical Crosshairs & Rosette */}
           <svg
             aria-label="Cheeta Precision Reticle Mark"
-            className={`absolute bottom-28 right-[10%] w-52 sm:w-64 h-auto opacity-[0.025] text-[#2A241D] ${hoverClass}`}
+            className={`absolute bottom-28 right-[10%] w-52 sm:w-64 h-auto opacity-[0.025] text-(--album-ink) ${hoverClass}`}
             viewBox="0 0 200 200"
             fill="none"
             stroke="currentColor"
@@ -112,7 +112,7 @@ export default function CollectionBespokeMotifs({
           {/* Top-Right: Sovereign Mughal Jali Architectural Lattice */}
           <svg
             aria-label="Sovereign Mughal Jali & Emerald Facet Lattice"
-            className={`absolute -top-12 -right-12 w-88 sm:w-[460px] h-auto opacity-[0.038] text-[#0F5C43] ${hoverClass}`}
+            className={`absolute -top-12 -right-12 w-88 sm:w-[460px] h-auto opacity-[0.038] text-[color-mix(in_srgb,_var(--album-paper)_25%,_var(--album-ink))] ${hoverClass}`}
             viewBox="0 0 400 400"
             fill="none"
             stroke="currentColor"
@@ -137,7 +137,7 @@ export default function CollectionBespokeMotifs({
           {/* Mid-Left: Palace Arched Curve Silhouette */}
           <svg
             aria-label="Mughal Sovereign Arch Curve"
-            className={`absolute top-[40%] -left-8 sm:left-6 w-72 sm:w-88 h-auto opacity-[0.032] text-[#D4AF37] ${hoverClass}`}
+            className={`absolute top-[40%] -left-8 sm:left-6 w-72 sm:w-88 h-auto opacity-[0.032] text-(--album-gold) ${hoverClass}`}
             viewBox="0 0 320 320"
             fill="none"
             stroke="currentColor"
@@ -159,7 +159,7 @@ export default function CollectionBespokeMotifs({
           {/* Top-Right: Venetian Mask Flowing Browline Contours */}
           <svg
             aria-label="Venetian Masquerade Contours"
-            className={`absolute -top-12 -right-8 w-88 sm:w-[460px] h-auto opacity-[0.036] text-[#8A0E1C] ${hoverClass}`}
+            className={`absolute -top-12 -right-8 w-88 sm:w-[460px] h-auto opacity-[0.036] text-[color-mix(in_srgb,_var(--album-gold)_5%,_var(--album-maroon))] ${hoverClass}`}
             viewBox="0 0 400 320"
             fill="none"
             stroke="currentColor"
@@ -177,7 +177,7 @@ export default function CollectionBespokeMotifs({
           {/* Mid-Left: Ruby Mineral Facet Geometry */}
           <svg
             aria-label="Ruby Brilliant Facet Web"
-            className={`absolute top-[38%] -left-10 sm:left-6 w-64 sm:w-80 h-auto opacity-[0.03] text-[#8A0E1C] ${hoverClass}`}
+            className={`absolute top-[38%] -left-10 sm:left-6 w-64 sm:w-80 h-auto opacity-[0.03] text-[color-mix(in_srgb,_var(--album-gold)_5%,_var(--album-maroon))] ${hoverClass}`}
             viewBox="0 0 300 300"
             fill="none"
             stroke="currentColor"
@@ -206,7 +206,7 @@ export default function CollectionBespokeMotifs({
           {/* Mid-Left: Savannah Wind Contour Curves */}
           <svg
             aria-label="Savannah Wind & Dune Flow"
-            className={`absolute top-[42%] -left-8 sm:left-4 w-72 sm:w-96 h-auto opacity-[0.03] text-[#C97D28] ${hoverClass}`}
+            className={`absolute top-[42%] -left-8 sm:left-4 w-72 sm:w-96 h-auto opacity-[0.03] text-[color-mix(in_srgb,_var(--album-gold)_90%,_var(--album-maroon))] ${hoverClass}`}
             viewBox="0 0 360 220"
             fill="none"
             stroke="currentColor"

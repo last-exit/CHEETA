@@ -3,7 +3,7 @@
   padding-block: 72px 64px;
 }
 .collection-masquerade .collection-masthead h1 {
-  color: var(--house-ink);
+  color: var(--album-ink);
   font-size: clamp(44px, 5vw, 72px);
   font-style: normal;
   line-height: 1.1;
@@ -19,7 +19,7 @@
   letter-spacing: inherit;
 }
 .collection-masquerade .collection-portraits {
-  width: min(1040px, calc(100% - var(--house-gutter) * 2));
+  width: min(1040px, calc(100% - var(--album-gutter) * 2));
   margin-inline: auto;
   gap: 24px;
 }

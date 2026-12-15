@@ -16,7 +16,7 @@ interface HayratBespokeMotifsProps {
  */
 export default function HayratBespokeMotifs({ className = "" }: HayratBespokeMotifsProps) {
   const hoverClass =
-    "pointer-events-auto cursor-default hover:opacity-[0.16] hover:scale-[1.03] hover:text-[#D4AF37] hover:drop-shadow-[0_0_14px_rgba(212,175,55,0.25)] transition-all duration-700 ease-out";
+    "pointer-events-auto cursor-default hover:opacity-[0.16] hover:scale-[1.03] hover:text-(--album-gold) hover:drop-shadow-[0_0_14px_color-mix(in_srgb,var(--album-gold)_25%,transparent)] transition-all duration-700 ease-out";
 
   return (
     <div
@@ -26,7 +26,7 @@ export default function HayratBespokeMotifs({ className = "" }: HayratBespokeMot
       {/* Top-Right: Master Gemological Facet Grid (Emerald & Brilliant Cuts) */}
       <svg
         aria-label="Hayrat Gemological Facet Grid"
-        className={`absolute -top-16 -right-16 w-96 sm:w-[520px] h-auto opacity-[0.038] text-[#254B38] ${hoverClass}`}
+        className={`absolute -top-16 -right-16 w-96 sm:w-[520px] h-auto opacity-[0.038] text-[color-mix(in_srgb,_var(--album-paper)_10%,_var(--album-ink))] ${hoverClass}`}
         viewBox="0 0 450 450"
         fill="none"
         stroke="currentColor"
@@ -58,7 +58,7 @@ export default function HayratBespokeMotifs({ className = "" }: HayratBespokeMot
       {/* Mid-Left: Antique Art Filigree & Arabesque Scrollwork */}
       <svg
         aria-label="Hayrat Thirty-Year Antique Arabesque"
-        className={`absolute top-[36%] -left-12 sm:left-2 w-80 sm:w-[420px] h-auto opacity-[0.035] text-[#D4AF37] ${hoverClass}`}
+        className={`absolute top-[36%] -left-12 sm:left-2 w-80 sm:w-[420px] h-auto opacity-[0.035] text-(--album-gold) ${hoverClass}`}
         viewBox="0 0 380 340"
         fill="none"
         stroke="currentColor"
@@ -75,7 +75,7 @@ export default function HayratBespokeMotifs({ className = "" }: HayratBespokeMot
       {/* Lower-Right: Brilliant Diamond Facet Web & Gratitude Rosette */}
       <svg
         aria-label="Brilliant Cut Diamond & Gratitude Touchmark"
-        className={`absolute bottom-20 right-[8%] w-72 sm:w-96 h-auto opacity-[0.032] text-[#254B38] ${hoverClass}`}
+        className={`absolute bottom-20 right-[8%] w-72 sm:w-96 h-auto opacity-[0.032] text-[color-mix(in_srgb,_var(--album-paper)_10%,_var(--album-ink))] ${hoverClass}`}
         viewBox="0 0 320 320"
         fill="none"
         stroke="currentColor"

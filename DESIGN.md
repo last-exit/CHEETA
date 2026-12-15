@@ -43,6 +43,16 @@ never with a new hex value.
 Text on night uses `--album-paper`, or `--album-paper` at reduced alpha for
 secondary text (never below 4.5:1).
 
+One role sits beside the colours: `--album-ground`, the ground of the room. It
+is `--album-paper` by default; a night room sets it to `--album-night` (and sets
+`--album-ink`, `--album-ink-muted` and `--album-maroon` to their night forms).
+Use `--album-ground` for a room's background, and `--album-paper` when you mean
+the paper colour itself, such as light text on night.
+
+**Exempt from the tokens** (data, not interface): lens and finish swatches in
+`data/collections.ts` and `lib/characterFitting.ts`, the 3D diamond's lighting in
+`lib/philosophyDiamond.ts`, and the private-viewing gate `VIPGatekeeper.tsx`.
+
 Painted images (margins, flowers, paintings, product photography) keep their
 own colours. Tokens govern what the code draws.
 
@@ -50,7 +60,7 @@ own colours. Tokens govern what the code draws.
 
 | Token | Role |
 |---|---|
-| `--album-gutter` | The inset from the painted margin to the content, one value per breakpoint. |
+| `--album-gutter` | The inset from the painted margin to the content, one value per breakpoint (80, 48, 24px). |
 | `--album-content` | The maximum content width inside the leaf (1120px). |
 | `--album-section` | The vertical rhythm between rooms. No gap between rooms is ever larger than 1.5 sections of empty paper. |
 

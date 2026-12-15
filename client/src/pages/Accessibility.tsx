@@ -44,7 +44,7 @@ export default function Accessibility() {
           Email{" "}
           <a
             href="mailto:mohammadfazalhaque@gmail.com"
-            className="text-[#6B1A2C] underline-offset-4 hover:underline"
+            className="text-(--album-maroon) underline-offset-4 hover:underline"
           >
             mohammadfazalhaque@gmail.com
           </a>{" "}

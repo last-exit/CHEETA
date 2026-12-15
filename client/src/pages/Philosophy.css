@@ -1,5 +1,5 @@
 .philosophy-revival {
-  color: var(--house-ink);
+  color: var(--album-ink);
   background: transparent;
   overflow: clip;
 }
@@ -13,7 +13,7 @@
   position: absolute;
   z-index: 2;
   top: clamp(76px, 9.25vw, 144px);
-  left: max(var(--house-gutter), (100% - var(--house-content)) / 2);
+  left: max(var(--album-gutter), (100% - var(--album-content)) / 2);
   margin: 0;
   font: 400 clamp(38px, 5.15vw, 88px) / 0.94 var(--font-serif);
   letter-spacing: -0.052em;
@@ -29,7 +29,7 @@
 }
 
 .philosophy-credo em {
-  color: var(--house-accent);
+  color: var(--album-maroon);
   font-weight: 400;
 }
 
@@ -37,7 +37,7 @@
   position: relative;
   aspect-ratio: 1586 / 992;
   overflow: hidden;
-  background: var(--house-surface);
+  background: var(--album-paper);
 }
 
 .philosophy-salon,
@@ -98,7 +98,7 @@
 }
 
 .philosophy-diamond-control:focus-visible {
-  outline: 2px solid var(--house-accent);
+  outline: 2px solid var(--album-maroon);
   outline-offset: -7px;
 }
 
@@ -107,7 +107,7 @@
 }
 
 .philosophy-spread {
-  padding-block: var(--house-section) clamp(24px, 4vw, 56px);
+  padding-block: var(--album-section) clamp(24px, 4vw, 56px);
 }
 
 .philosophy-spread-opening {
@@ -120,7 +120,7 @@
 
 .philosophy-spread h2 {
   margin: 0;
-  font: 400 var(--house-heading) / 0.98 var(--font-serif);
+  font: 400 var(--album-heading) / 0.98 var(--font-serif);
   letter-spacing: -0.057em;
   text-wrap: balance;
 }
@@ -134,7 +134,7 @@
 }
 
 .philosophy-lead em {
-  color: var(--house-accent);
+  color: var(--album-maroon);
   font-weight: 400;
 }
 
@@ -143,9 +143,9 @@
 }
 
 .philosophy-credits {
-  padding-block: 12px calc(var(--house-section) / 2);
-  color: var(--house-muted);
-  font-size: var(--house-label-size);
+  padding-block: 12px calc(var(--album-section) / 2);
+  color: var(--album-ink-muted);
+  font-size: var(--album-label);
 }
 
 .philosophy-credits summary {
@@ -175,9 +175,9 @@
   .philosophy-cover .philosophy-credo {
     position: relative;
     inset: auto;
-    width: calc(100% - 2 * var(--house-gutter));
+    width: calc(100% - 2 * var(--album-gutter));
     margin-inline: auto;
-    padding-block: var(--house-page-top) clamp(22px, 6vw, 44px);
+    padding-block: var(--album-page-top) clamp(22px, 6vw, 44px);
     font-size: clamp(39px, 9.5vw, 65px);
   }
 
@@ -240,14 +240,14 @@
 .philosophy-surround {
   position: relative;
   aspect-ratio: 1536 / 1024;
-  filter: drop-shadow(0 30px 40px rgb(60 40 20 / 0.22)) drop-shadow(0 4px 6px rgb(60 40 20 / 0.18));
+  filter: drop-shadow(0 30px 40px color-mix(in srgb, color-mix(in srgb, var(--album-gold-deep) 40%, var(--album-night)) 22%, transparent)) drop-shadow(0 4px 6px color-mix(in srgb, color-mix(in srgb, var(--album-gold-deep) 40%, var(--album-night)) 18%, transparent));
 }
 /* The opening of the surround, measured from the carving, tucked under its edge. */
 .philosophy-surround-opening {
   position: absolute;
   inset: 22.6% 9.7% 5.4% 9.7%;
   overflow: hidden;
-  background: #2a2420;
+  background: var(--album-ink);
 }
 .philosophy-surround-opening img {
   display: block;
@@ -272,7 +272,7 @@
 .philosophy-campaign figcaption p {
   max-width: 40ch;
   margin: 0;
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
   font: 400 clamp(19px, 1.6vw, 23px) / 1.45 var(--font-serif);
   letter-spacing: -0.01em;
   text-wrap: balance;
@@ -294,14 +294,14 @@
   display: block;
   width: clamp(230px, 23vw, 330px);
   aspect-ratio: 1122 / 1402;
-  filter: drop-shadow(0 22px 30px rgb(60 40 20 / 0.24)) drop-shadow(0 3px 5px rgb(60 40 20 / 0.2));
+  filter: drop-shadow(0 22px 30px color-mix(in srgb, color-mix(in srgb, var(--album-gold-deep) 40%, var(--album-night)) 24%, transparent)) drop-shadow(0 3px 5px color-mix(in srgb, color-mix(in srgb, var(--album-gold-deep) 40%, var(--album-night)) 20%, transparent));
 }
 .philosophy-cameo-portrait {
   position: absolute;
   inset: 12.4% 15.6% 12.6% 13.8%;
   overflow: hidden;
   border-radius: 50%;
-  background: #1c1512;
+  background: var(--album-night);
 }
 .philosophy-cameo-portrait img {
   width: 100%;

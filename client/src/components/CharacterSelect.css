@@ -1,6 +1,6 @@
 .home-page #characters.home-character-section {
-  padding: 64px var(--house-gutter) var(--house-section);
-  background: var(--house-paper);
+  padding: 64px var(--album-gutter) var(--album-section);
+  background: var(--album-ground);
   overflow: clip;
 }
 .character-select {
@@ -10,7 +10,7 @@
   max-width: 1280px;
   height: clamp(640px, 88svh, 900px);
   margin-inline: auto;
-  color: var(--house-ink);
+  color: var(--album-ink);
 }
 .character-title {
   position: absolute;
@@ -84,7 +84,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
   cursor: pointer;
 }
 .character-roster svg {
@@ -114,7 +114,7 @@
   height: 44px;
   border: 0;
   background: none;
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
   cursor: pointer;
 }
 .character-inspect:disabled {
@@ -127,13 +127,13 @@
   right: 190px;
   text-align: center;
   font-size: 12px;
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
 }
 .character-loading button {
   min-height: 44px;
   padding: 8px;
   cursor: pointer;
-  background: var(--house-paper);
+  background: var(--album-ground);
 }
 .character-inventory {
   position: absolute;
@@ -162,7 +162,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
   cursor: pointer;
 }
 .fitting-lens-object {
@@ -217,7 +217,7 @@
   padding: 0;
 }
 .fitting-actions a {
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
 }
 .fitting-actions button:disabled {
   opacity: 0.4;
@@ -229,7 +229,7 @@
   margin: 4px auto 0;
   padding: 0 12px;
   background: none;
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
   font-size: 12px;
   cursor: pointer;
 }

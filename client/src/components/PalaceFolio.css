@@ -4,22 +4,22 @@
  * sheet rests on the white page with a real shadow.
  */
 .palace-folio {
-  --folio-paper: #f5efe3;
-  --folio-panel: #fbf8f2;
-  --folio-gold: #b48c4e;
-  --folio-carmine: #7d2430;
+  --folio-paper: var(--album-paper);
+  --folio-panel: var(--album-paper);
+  --folio-gold: color-mix(in srgb, var(--album-gold) 70%, var(--album-gold-deep));
+  --folio-carmine: var(--album-maroon);
   --folio-margin: clamp(20px, 4.8vw, 68px);
   --foil: linear-gradient(
     115deg,
-    #7d5b26 0%,
-    #c9a159 14%,
-    #f6e3a6 24%,
-    #b88f47 38%,
-    #8f6a2f 50%,
-    #e9cf8c 62%,
-    #fff1c4 68%,
-    #b48a43 80%,
-    #7d5b26 100%
+    var(--album-gold-deep) 0%,
+    var(--album-gold) 14%,
+    color-mix(in srgb, var(--album-paper) 45%, var(--album-gold)) 24%,
+    var(--album-gold) 38%,
+    color-mix(in srgb, var(--album-gold) 30%, var(--album-gold-deep)) 50%,
+    color-mix(in srgb, var(--album-paper) 25%, var(--album-gold)) 62%,
+    color-mix(in srgb, var(--album-paper) 65%, var(--album-gold)) 68%,
+    color-mix(in srgb, var(--album-gold) 75%, var(--album-gold-deep)) 80%,
+    var(--album-gold-deep) 100%
   );
   position: relative;
   isolation: isolate;
@@ -28,15 +28,15 @@
   background-image:
     url("/brand/folio/paper.svg"),
     url("/brand/folio/trellis.svg"),
-    radial-gradient(120% 90% at 50% 0%, #fbf6ec 0%, transparent 70%);
+    radial-gradient(120% 90% at 50% 0%, var(--album-paper) 0%, transparent 70%);
   background-size:
     240px 240px,
     48px 72px,
     100% 100%;
   box-shadow:
-    0 1px 2px rgb(74 52 26 / 0.12),
-    0 18px 36px -18px rgb(74 52 26 / 0.28),
-    0 48px 90px -40px rgb(74 52 26 / 0.22);
+    0 1px 2px color-mix(in srgb, color-mix(in srgb, var(--album-gold-deep) 55%, var(--album-night)) 12%, transparent),
+    0 18px 36px -18px color-mix(in srgb, color-mix(in srgb, var(--album-gold-deep) 55%, var(--album-night)) 28%, transparent),
+    0 48px 90px -40px color-mix(in srgb, color-mix(in srgb, var(--album-gold-deep) 55%, var(--album-night)) 22%, transparent);
 }
 .palace-folio-defs {
   position: absolute;
@@ -50,7 +50,7 @@
   background-color: var(--folio-panel);
   background-image: url("/brand/folio/paper.svg");
   background-size: 240px 240px;
-  box-shadow: inset 0 1px 3px rgb(74 52 26 / 0.12);
+  box-shadow: inset 0 1px 3px color-mix(in srgb, color-mix(in srgb, var(--album-gold-deep) 55%, var(--album-night)) 12%, transparent);
 }
 .palace-folio-panel::before,
 .palace-folio-panel::after {
@@ -61,14 +61,14 @@
   background-size: 260% 260%;
   background-position: 100% 100%;
   -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
+    linear-gradient(var(--album-night) 0 0) content-box,
+    linear-gradient(var(--album-night) 0 0);
   -webkit-mask-composite: xor;
   mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
+    linear-gradient(var(--album-night) 0 0) content-box exclude,
+    linear-gradient(var(--album-night) 0 0);
   transition: background-position 2600ms var(--ease-editorial, cubic-bezier(0.22, 1, 0.36, 1));
-  filter: drop-shadow(0 0.5px 0 rgb(255 255 255 / 0.7)) drop-shadow(0 0.5px 0.6px rgb(74 52 26 / 0.35));
+  filter: drop-shadow(0 0.5px 0 color-mix(in srgb, var(--album-paper) 70%, transparent)) drop-shadow(0 0.5px 0.6px color-mix(in srgb, color-mix(in srgb, var(--album-gold-deep) 55%, var(--album-night)) 35%, transparent));
 }
 /* Outer foil band. */
 .palace-folio-panel::before {
@@ -94,8 +94,8 @@
   height: auto;
   pointer-events: none;
   overflow: visible;
-  filter: drop-shadow(0 -0.6px 0 rgb(255 255 255 / 0.85))
-    drop-shadow(0 0.8px 0.8px rgb(74 52 26 / 0.45));
+  filter: drop-shadow(0 -0.6px 0 color-mix(in srgb, var(--album-paper) 85%, transparent))
+    drop-shadow(0 0.8px 0.8px color-mix(in srgb, color-mix(in srgb, var(--album-gold-deep) 55%, var(--album-night)) 45%, transparent));
 }
 .palace-folio-corner-tl {
   top: 4px;
@@ -124,8 +124,8 @@
   z-index: 1;
   color: color-mix(in srgb, var(--folio-carmine) 88%, transparent);
   text-shadow:
-    0 1px 0 rgb(255 255 255 / 0.75),
-    0 -0.5px 0 rgb(60 20 24 / 0.18);
+    0 1px 0 color-mix(in srgb, var(--album-paper) 75%, transparent),
+    0 -0.5px 0 color-mix(in srgb, color-mix(in srgb, var(--album-maroon) 50%, var(--album-night)) 18%, transparent);
 }
 .palace-folio-number {
   top: calc(var(--folio-margin) / 2);

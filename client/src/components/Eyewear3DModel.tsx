@@ -641,7 +641,7 @@ export default function Eyewear3DModel({
       <div
         className={`relative flex items-center justify-center p-6 ${className}`}
       >
-        <span className="font-sans text-sm text-[#6A635D]" role="status">
+        <span className="font-sans text-sm text-(--album-ink-muted)" role="status">
           3d study unavailable
         </span>
       </div>

@@ -147,7 +147,7 @@ export default function Film() {
   return (
     <main
       ref={page}
-      className="film-page relative w-full min-h-screen bg-[#2A241D] text-[#FAFAF7] overflow-hidden"
+      className="film-page relative w-full min-h-screen bg-(--album-ink) text-(--album-paper) overflow-hidden"
     >
       {/* Floating Transparent Cheetah Bar */}
       <CheetahBar dark />
@@ -158,7 +158,7 @@ export default function Film() {
       {/* ============================================================== */}
       {/*  HERO : video player                                              */}
       {/* ============================================================== */}
-      <section className="relative w-full h-screen min-h-[640px] overflow-hidden bg-black">
+      <section className="relative w-full h-screen min-h-[640px] overflow-hidden bg-(--album-night)">
         <video
           ref={videoRef}
           className="absolute inset-0 h-full w-full object-cover"
@@ -193,7 +193,7 @@ export default function Film() {
 
         {/* Bottom-left title block */}
         <div className="absolute bottom-24 md:bottom-28 left-8 md:left-12 z-20 max-w-2xl pointer-events-none">
-          <h1 className="font-serif text-3xl md:text-5xl text-white leading-[1.05] tracking-tight italic">
+          <h1 className="font-serif text-3xl md:text-5xl text-(--album-paper) leading-[1.05] tracking-tight italic">
             The first run
           </h1>
         </div>
@@ -212,14 +212,14 @@ export default function Film() {
               aria-label="Play film"
             >
               <span className="flex flex-col items-center gap-5">
-                <span className="w-20 h-20 md:w-24 md:h-24 rounded-full border border-white/70 group-hover:border-white group-hover:bg-white/10 transition-colors flex items-center justify-center ">
+                <span className="w-20 h-20 md:w-24 md:h-24 rounded-full border border-(--album-paper)/70 group-hover:border-(--album-paper) group-hover:bg-(--album-paper)/10 transition-colors flex items-center justify-center ">
                   <Play
                     size={28}
-                    className="text-white ml-1"
+                    className="text-(--album-paper) ml-1"
                     strokeWidth={1.4}
                   />
                 </span>
-                <span className="font-sans text-base text-white">
+                <span className="font-sans text-base text-(--album-paper)">
                   Play the film
                 </span>
               </span>
@@ -228,10 +228,10 @@ export default function Film() {
         </AnimatePresence>
 
         {/* Bottom control bar */}
-        <div className="film-controls bg-black/75 px-3 absolute bottom-6 md:bottom-8 left-8 right-8 md:left-12 md:right-12 z-20 flex items-center gap-4 md:gap-6">
+        <div className="film-controls bg-(--album-night)/75 px-3 absolute bottom-6 md:bottom-8 left-8 right-8 md:left-12 md:right-12 z-20 flex items-center gap-4 md:gap-6">
           <button
             onClick={togglePlay}
-            className="text-white/85 hover:text-white transition-colors p-1 cursor-pointer focus:outline-none"
+            className="text-(--album-paper)/85 hover:text-(--album-paper) transition-colors p-1 cursor-pointer focus:outline-none"
             aria-label={isPlaying ? "Pause" : "Play"}
           >
             {isPlaying ? <Pause size={16} /> : <Play size={16} />}
@@ -239,28 +239,28 @@ export default function Film() {
 
           <button
             onClick={toggleMute}
-            className="text-white/85 hover:text-white transition-colors p-1 cursor-pointer focus:outline-none"
+            className="text-(--album-paper)/85 hover:text-(--album-paper) transition-colors p-1 cursor-pointer focus:outline-none"
             aria-label={isMuted ? "Unmute" : "Mute"}
           >
             {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
           </button>
 
           {/* Progress bar */}
-          <div className="flex-1 h-px bg-white/20 relative">
+          <div className="flex-1 h-px bg-(--album-paper)/20 relative">
             <div
-              className="absolute top-0 left-0 h-px bg-[#B8985F]"
+              className="absolute top-0 left-0 h-px bg-(--album-gold)"
               style={{ width: `${progress * 100}%` }}
             />
           </div>
 
-          <span className="font-sans text-[length:var(--house-label-size)] tabular-nums text-white/85">
+          <span className="font-sans text-[length:var(--album-label)] tabular-nums text-(--album-paper)/85">
             {fmt(progress * duration)} / {fmt(duration)}
           </span>
 
           <button
             onClick={() => setCaptionsOn(c => !c)}
             className={`transition-colors p-1 cursor-pointer focus:outline-none ${
-              captionsOn ? "text-[#B8985F]" : "text-white/55 hover:text-white"
+              captionsOn ? "text-(--album-gold)" : "text-(--album-paper)/55 hover:text-(--album-paper)"
             }`}
             aria-label="Toggle captions"
             aria-pressed={captionsOn}
@@ -273,8 +273,8 @@ export default function Film() {
       {/* ============================================================== */}
       {/*  PLATES : gallery with lightbox                                  */}
       {/* ============================================================== */}
-      <section className="relative w-full bg-[#100C0A] py-[var(--house-section)]">
-        <h2 className="house-container mb-6 font-serif text-[clamp(28px,3.4vw,44px)] text-[#FAFAF7] tracking-tight leading-[1.05] md:mb-9">
+      <section className="relative w-full bg-(--album-night) py-[var(--album-section)]">
+        <h2 className="house-container mb-6 font-serif text-[clamp(28px,3.4vw,44px)] text-(--album-paper) tracking-tight leading-[1.05] md:mb-9">
           Campaign archive
         </h2>
 
@@ -290,7 +290,7 @@ export default function Film() {
               <button
                 key={p.no}
                 onClick={() => setLightboxIdx(i)}
-                className={`group relative ${span} ${aspect} bg-[#2A241D] overflow-hidden cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#B8985F]`}
+                className={`group relative ${span} ${aspect} bg-(--album-ink) overflow-hidden cursor-pointer focus:outline-none focus:ring-1 focus:ring-(--album-gold)`}
                 aria-label={`Open plate ${p.no} in lightbox`}
               >
                 <span className="absolute inset-0" data-editorial-camera>
@@ -303,7 +303,7 @@ export default function Film() {
 
                 {/* Plate number, top-left */}
                 <div className="absolute top-3 left-3 z-10 flex flex-col gap-0.5">
-                  <span className="font-serif text-lg text-white/95 leading-none">
+                  <span className="font-serif text-lg text-(--album-paper)/95 leading-none">
                     {p.no}
                   </span>
                 </div>
@@ -318,9 +318,9 @@ export default function Film() {
       {/* ============================================================== */}
       {/*  CREDITS                                                          */}
       {/* ============================================================== */}
-      <section className="relative w-full bg-[#0A0807] py-8 md:py-11">
+      <section className="relative w-full bg-(--album-night) py-8 md:py-11">
         <div className="house-container">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 font-sans text-[length:var(--house-label-size)] text-[#FAFAF7]/75">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 font-sans text-[length:var(--album-label)] text-(--album-paper)/75">
             <span>© 2026 Cheeta Jewels, Dubai</span>
             <InformationLinks />
           </div>
@@ -338,12 +338,12 @@ export default function Film() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[60] bg-black/95  flex items-center justify-center p-6"
+            className="fixed inset-0 z-[60] bg-(--album-night)/95  flex items-center justify-center p-6"
             onClick={() => setLightboxIdx(null)}
           >
             <button
               onClick={() => setLightboxIdx(null)}
-              className="absolute top-6 right-6 z-10 text-white/70 hover:text-white p-2 cursor-pointer focus:outline-none"
+              className="absolute top-6 right-6 z-10 text-(--album-paper)/70 hover:text-(--album-paper) p-2 cursor-pointer focus:outline-none"
               aria-label="Close lightbox"
             >
               <X size={20} />
@@ -356,7 +356,7 @@ export default function Film() {
                   i === null ? null : (i - 1 + PLATES.length) % PLATES.length
                 );
               }}
-              className="absolute left-4 md:left-8 z-10 text-white/70 hover:text-white p-3 cursor-pointer focus:outline-none"
+              className="absolute left-4 md:left-8 z-10 text-(--album-paper)/70 hover:text-(--album-paper) p-3 cursor-pointer focus:outline-none"
               aria-label="Previous plate"
             >
               <ChevronLeft size={22} />
@@ -369,7 +369,7 @@ export default function Film() {
                   i === null ? null : (i + 1) % PLATES.length
                 );
               }}
-              className="absolute right-4 md:right-8 z-10 text-white/70 hover:text-white p-3 cursor-pointer focus:outline-none"
+              className="absolute right-4 md:right-8 z-10 text-(--album-paper)/70 hover:text-(--album-paper) p-3 cursor-pointer focus:outline-none"
               aria-label="Next plate"
             >
               <ChevronRight size={22} />
@@ -390,7 +390,7 @@ export default function Film() {
                 className="max-h-[80vh] w-auto max-w-full object-contain"
               />
               <div className="text-center">
-                <span className="font-sans text-[length:var(--house-label-size)] text-white/85">
+                <span className="font-sans text-[length:var(--album-label)] text-(--album-paper)/85">
                   Plate {PLATES[lightboxIdx].no} of{" "}
                   {PLATES.length.toString().padStart(2, "0")}
                 </span>

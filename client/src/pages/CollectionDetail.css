@@ -1,12 +1,12 @@
 .collection-page {
-  --campaign-accent: #2a241d;
+  --campaign-accent: var(--album-ink);
   --campaign-heading: clamp(30px, 3.65vw, 54px);
-  background: var(--house-paper, #fafaf7);
-  color: var(--house-ink, #2a241d);
+  background: var(--album-ground);
+  color: var(--album-ink, var(--album-ink));
   overflow: clip;
 }
 .collection-masquerade {
-  --campaign-accent: #6b1a2c;
+  --campaign-accent: var(--album-maroon);
 }
 /* Light collection pages share the gold-flecked album paper. */
 .collection-page:not(:has(.masquerade-cinema)) {
@@ -18,7 +18,7 @@
   width: 100%;
   height: 100svh;
   min-height: 480px;
-  background: #171512;
+  background: var(--album-night);
 }
 .collection-film-media {
   display: block;
@@ -39,7 +39,7 @@
   text-align: left;
 }
 .collection-next {
-  padding-block: var(--house-section) clamp(28px, 4vw, 56px);
+  padding-block: var(--album-section) clamp(28px, 4vw, 56px);
 }
 .collection-next > a {
   gap: 18px;
@@ -62,7 +62,7 @@
     object-fit: contain;
   }
   .collection-next {
-    padding-block: var(--house-section) 24px;
+    padding-block: var(--album-section) 24px;
   }
 }
 .collection-masquerade:has(.masquerade-coda) {
@@ -98,7 +98,7 @@
   justify-content: start;
   column-gap: clamp(24px, 4vw, 56px);
   row-gap: 14px;
-  padding-block: var(--house-section) 24px;
+  padding-block: var(--album-section) 24px;
   text-align: left;
 }
 .collection-page[data-compact-ending="true"] .collection-showroom h2 {

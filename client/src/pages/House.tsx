@@ -33,7 +33,7 @@ export default function House() {
   return (
     <main
       ref={page}
-      className="house-page relative overflow-hidden bg-[var(--house-paper)] text-[#2A241D]"
+      className="house-page relative overflow-hidden bg-(--album-ground) text-(--album-ink)"
     >
       {/* Floating Transparent Cheetah Bar */}
       <CheetahBar dark={false} />
@@ -42,7 +42,7 @@ export default function House() {
       <HeaderWordmark dark={false} />
 
       <section className="house-hero">
-        <div className="mx-auto max-w-[var(--house-content)]">
+        <div className="mx-auto max-w-[var(--album-content)]">
           <img
             src={mark}
             alt="Cheeta Jewels CJ monogram"
@@ -56,32 +56,32 @@ export default function House() {
           >
             Dubai
             <br />
-            born<span className="text-[#6B1A2C]">.</span>
+            born<span className="text-(--album-maroon)">.</span>
           </motion.h1>
           <div className="mt-6 md:mt-8">
-            <p className="max-w-[720px] font-sans text-[clamp(0.88rem,1.35vw,1.22rem)] lowercase leading-[1.65] tracking-[0.06em] text-[#2A241D]/75">
+            <p className="max-w-[720px] font-sans text-[clamp(0.88rem,1.35vw,1.22rem)] lowercase leading-[1.65] tracking-[0.06em] text-(--album-ink)/75">
               A personal point of view, by Eisa Saidi.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="bg-[#2A241D] text-[#FAFAF7]">
-        <div className="mx-auto max-w-[var(--house-content)]">
+      <section className="bg-(--album-ink) text-(--album-paper)">
+        <div className="mx-auto max-w-[var(--album-content)]">
           <div className="founder-grid">
             <div className="flex flex-col justify-between">
               <div>
-                <h2 className="font-serif text-[length:var(--house-heading)] leading-[0.91] tracking-[-0.06em]">
+                <h2 className="font-serif text-[length:var(--album-heading)] leading-[0.91] tracking-[-0.06em]">
                   Eisa
                   <br />
                   Saidi
                 </h2>
               </div>
-              <div className="mt-5 max-w-[32ch] text-[15px] leading-[1.6] text-[#FAFAF7]/72">
+              <div className="mt-5 max-w-[32ch] text-[15px] leading-[1.6] text-(--album-paper)/72">
                 <p>Personal style, expressed through eyewear and jewellery.</p>
               </div>
             </div>
-            <figure className="founder-portrait-frame relative overflow-hidden bg-[#252a25]">
+            <figure className="founder-portrait-frame relative overflow-hidden bg-(--album-ink)">
               <img
                 data-editorial-camera
                 src={atelierImage}
@@ -101,9 +101,9 @@ export default function House() {
       </section>
 
       <section>
-        <div className="mx-auto max-w-[var(--house-content)]">
+        <div className="mx-auto max-w-[var(--album-content)]">
           <div>
-            <p className="font-serif text-[length:var(--house-heading)] leading-[0.96] tracking-[-0.05em]">
+            <p className="font-serif text-[length:var(--album-heading)] leading-[0.96] tracking-[-0.05em]">
               Jewellery and
               <br />
               eyewear.
@@ -119,7 +119,7 @@ export default function House() {
                 transition={{ duration: 0.55 }}
                 className="chapter-row"
               >
-                <span className="font-sans text-[length:var(--house-label-size)] text-[#6B1A2C]">
+                <span className="font-sans text-[length:var(--album-label)] text-(--album-maroon)">
                   {number} / 03
                 </span>
                 <h3 className="font-serif tracking-[-0.04em]">
@@ -132,14 +132,14 @@ export default function House() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-[#d8d5cb]">
+      <section className="relative overflow-hidden bg-[color-mix(in_srgb,_var(--album-paper)_85%,_var(--album-ink))]">
         <img
           src={necklaceImage}
           alt="Gold and emerald Cheeta object"
           className="absolute inset-y-0 right-0 h-full w-full object-cover opacity-30 mix-blend-multiply lg:w-1/2"
         />
-        <div className="relative mx-auto grid max-w-[var(--house-content)] gap-5 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-          <h2 className="font-serif text-[length:var(--house-display)] leading-[0.9] tracking-[-0.06em]">
+        <div className="relative mx-auto grid max-w-[var(--album-content)] gap-5 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+          <h2 className="font-serif text-[length:var(--album-display)] leading-[0.9] tracking-[-0.06em]">
             Icon
             <br />
             livin’.
@@ -152,8 +152,8 @@ export default function House() {
         </div>
       </section>
 
-      <footer className="bg-[var(--house-paper)] py-6">
-        <div className="house-container flex items-center font-sans text-[length:var(--house-label-size)] text-[#6A635D]">
+      <footer className="bg-[var(--album-ground)] py-6">
+        <div className="house-container flex items-center font-sans text-[length:var(--album-label)] text-(--album-ink-muted)">
           <Link href="/collection/barrel" className="house-cartouche">
             View the Gun Collection
           </Link>

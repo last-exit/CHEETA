@@ -14,9 +14,9 @@
   display: flex;
   align-items: center;
   min-height: var(--founder-portrait-height);
-  padding-inline: max(var(--house-gutter), calc((100% - var(--house-content)) / 2));
-  background: var(--house-inverse);
-  color: var(--house-on-inverse);
+  padding-inline: max(var(--album-gutter), calc((100% - var(--album-content)) / 2));
+  background: var(--album-night);
+  color: var(--album-paper);
 }
 
 .founder-masthead h1 {
@@ -89,7 +89,7 @@
 
 @media (min-width: 860px) and (min-aspect-ratio: 5 / 4) {
   .founder-masthead {
-    padding-inline: clamp(var(--house-gutter), 6vw, 152px);
+    padding-inline: clamp(var(--album-gutter), 6vw, 152px);
   }
 
   .founder-masthead h1 {
@@ -136,7 +136,7 @@
   grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
   align-items: end;
   gap: 24px clamp(32px, 5.5vw, 84px);
-  padding-block: var(--house-section);
+  padding-block: var(--album-section);
 }
 
 .founder-story blockquote {
@@ -153,7 +153,7 @@
 .founder-origins p {
   font-size: clamp(17px, 1.35vw, 19px);
   line-height: 1.55;
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
   text-wrap: pretty;
 }
 
@@ -162,13 +162,13 @@
 }
 
 .founder-voice {
-  width: min(800px, calc(100% - var(--house-gutter) * 2));
+  width: min(800px, calc(100% - var(--album-gutter) * 2));
   margin-block-end: clamp(36px, 5vw, 64px);
 }
 
 .founder-film-picture {
   aspect-ratio: 816 / 576;
-  background: var(--house-inverse);
+  background: var(--album-night);
 }
 
 .founder-film-picture :is(img, video) {
@@ -184,12 +184,12 @@
 }
 
 .founder-editorial .founder-action {
-  color: var(--house-ink);
+  color: var(--album-ink);
   font-size: 16px;
 }
 
 .founder-editorial .founder-action:hover {
-  color: var(--house-accent);
+  color: var(--album-maroon);
 }
 
 .founder-editorial button.founder-action {
@@ -208,8 +208,8 @@
   .founder-masthead {
     align-items: start;
     min-height: max(510px, 100svh);
-    padding-top: var(--house-page-top);
-    padding-inline: var(--house-gutter);
+    padding-top: var(--album-page-top);
+    padding-inline: var(--album-gutter);
   }
 
   .founder-masthead h1 {
@@ -265,10 +265,10 @@
 }
 .founder-editorial .founder-film .founder-action {
   margin-top: 6px;
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
 }
 .founder-editorial .founder-film .founder-action:hover {
-  color: var(--house-accent);
+  color: var(--album-maroon);
 }
 .founder-voice .founder-next {
   margin-top: clamp(28px, 4vw, 48px);

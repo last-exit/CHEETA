@@ -147,7 +147,7 @@ export default function CheetahBar({ dark = false, tone }: CheetahBarProps) {
     };
   }, [isOpen]);
 
-  // Dynamic scroll detection: fade text and paw from white into deep black (#2A241D)
+  // Dynamic scroll detection: fade text and paw from paper into ink
   // as user scrolls down from the dark hero cinema into the light character select region.
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -181,18 +181,15 @@ export default function CheetahBar({ dark = false, tone }: CheetahBarProps) {
 
   const progress = tone ? (tone === "light" ? 0 : 1) : scrollProgress;
 
-  // Calculate dynamic RGB color for text:
-  // Starts at pure white rgb(255, 255, 255) at scrollY=0
-  // Fades continuously to rich obsidian rgb(42, 36, 29) as you scroll down
-  const r = Math.round(255 - progress * (255 - 42));
-  const g = Math.round(255 - progress * (255 - 36));
-  const b = Math.round(255 - progress * (255 - 29));
-  const dynamicTextColor =
-    mobile && isOpen ? "var(--foreground)" : `rgb(${r}, ${g}, ${b})`;
+  // The link colour runs from album paper over the film to album ink as the
+  // visitor scrolls down onto the paper.
+  const inkShare = Math.round(progress * 100);
+  const scrollColor = `color-mix(in srgb, var(--album-ink) ${inkShare}%, var(--album-paper))`;
+  const dynamicTextColor = mobile && isOpen ? "var(--foreground)" : scrollColor;
   const dynamicSubTextColor =
     mobile && isOpen
       ? "var(--muted-foreground)"
-      : `rgba(${r}, ${g}, ${b}, ${0.72 - progress * 0.05})`;
+      : `color-mix(in srgb, ${scrollColor} ${Math.round((0.72 - progress * 0.05) * 100)}%, transparent)`;
 
   // Hover triggers for paw and dropdown menu
   const handleMouseEnter = () => {
@@ -402,7 +399,7 @@ export default function CheetahBar({ dark = false, tone }: CheetahBarProps) {
                                 ? dynamicTextColor
                                 : dynamicSubTextColor,
                             }}
-                            className="font-sans text-[length:var(--house-label-size)] transition-all duration-150 hover:translate-x-1 hover:opacity-100"
+                            className="font-sans text-[length:var(--album-label)] transition-all duration-150 hover:translate-x-1 hover:opacity-100"
                           >
                             <span>{col.name}</span>
                           </Link>

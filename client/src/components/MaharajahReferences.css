@@ -1,7 +1,7 @@
 .maharajah-reference-object {
   position: relative;
   aspect-ratio: 4 / 3;
-  background: var(--house-surface);
+  background: var(--album-paper);
   overflow: hidden;
 }
 
@@ -39,7 +39,7 @@
   align-items: center;
   column-gap: 16px;
   padding-top: 12px;
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
 }
 
 .maharajah-reference-choices {
@@ -57,7 +57,7 @@
   padding: 0 4px;
   border: 0;
   background: transparent;
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
   cursor: pointer;
   font: 400 20px / 1 var(--font-serif);
   transition: color 200ms var(--ease-editorial);
@@ -70,18 +70,18 @@
   left: 50%;
   width: 14px;
   height: 1px;
-  background: var(--house-accent);
+  background: var(--album-maroon);
   transform: translateX(-50%) scaleX(0);
   transition: transform 240ms var(--ease-editorial);
   pointer-events: none;
 }
 
 .maharajah-reference-choices button:hover {
-  color: var(--house-ink);
+  color: var(--album-ink);
 }
 
 .maharajah-reference-choices button[aria-pressed="true"] {
-  color: var(--house-accent);
+  color: var(--album-maroon);
 }
 
 .maharajah-reference-choices button[aria-pressed="true"]::after {
@@ -97,8 +97,8 @@
 .maharajah-reference-retry button {
   min-height: 44px;
   padding: 8px 16px;
-  background: var(--house-paper);
-  color: var(--house-ink);
+  background: var(--album-ground);
+  color: var(--album-ink);
   cursor: pointer;
 }
 

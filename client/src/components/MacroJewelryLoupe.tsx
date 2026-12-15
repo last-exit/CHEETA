@@ -107,7 +107,7 @@ export default function MacroJewelryLoupe({
               height: loupeSize,
               pointerEvents: "none",
             }}
-            className="rounded-full  overflow-hidden  bg-[#FAFAF7] z-30"
+            className="rounded-full  overflow-hidden  bg-(--album-paper) z-30"
           >
             {/* Magnified Image Background */}
             <div
@@ -123,13 +123,13 @@ export default function MacroJewelryLoupe({
             ></div>
 
             {/* Brass Outer Rim Bevel */}
-            <div className="absolute inset-0 rounded-full border border-black/20 pointer-events-none" />
+            <div className="absolute inset-0 rounded-full border border-(--album-night)/20 pointer-events-none" />
           </motion.div>
         )}
       </AnimatePresence>
 
       {/* Subtle Bottom Instruction */}
-      <div className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap font-sans text-[length:var(--house-label-size)] text-[#6A635D] pointer-events-none">
+      <div className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap font-sans text-[length:var(--album-label)] text-(--album-ink-muted) pointer-events-none">
         hover to look closer
       </div>
     </div>

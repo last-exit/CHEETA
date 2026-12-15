@@ -49,22 +49,22 @@ function Alcove() {
           <path d={ALCOVE} transform={arch} />
         </clipPath>
         <pattern id={`${id}-jali`} width={TILE} height={TILE} patternUnits="userSpaceOnUse" x={(w / 2) % TILE} y="0">
-          <g fill="none" stroke="#cbbc9f" strokeWidth="4" strokeLinejoin="miter" strokeMiterlimit="8" strokeLinecap="butt">
+          <g fill="none" strokeWidth="4" strokeLinejoin="miter" strokeMiterlimit="8" strokeLinecap="butt" style={{ stroke: "color-mix(in srgb, var(--album-paper) 60%, var(--album-gold-deep))" }}>
             <path d={STAR} />
             <path d={TIES} />
             {/* Diagonal ties to the corners, so the stars interlace as lace. */}
             <path d={`M0 0L${TILE / 2 - 10.6} ${TILE / 2 - 10.6}M${TILE} 0L${TILE / 2 + 10.6} ${TILE / 2 - 10.6}M0 ${TILE}L${TILE / 2 - 10.6} ${TILE / 2 + 10.6}M${TILE} ${TILE}L${TILE / 2 + 10.6} ${TILE / 2 + 10.6}`} strokeWidth="2.6" />
           </g>
-          <circle cx={TILE / 2} cy={TILE / 2} r="4.2" fill="none" stroke="#cbbc9f" strokeWidth="2.4" />
+          <circle cx={TILE / 2} cy={TILE / 2} r="4.2" fill="none" strokeWidth="2.4" style={{ stroke: "color-mix(in srgb, var(--album-paper) 60%, var(--album-gold-deep))" }} />
         </pattern>
         {/* Carved stone: relief from the shape's own edges, lit from the upper
             left, with a fine grain and a shadow cast onto the recess behind. */}
         <filter id={`${id}-stone`} x="-5%" y="-5%" width="110%" height="110%" colorInterpolationFilters="sRGB">
           <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="relief" />
-          <feDiffuseLighting in="relief" surfaceScale="3.2" diffuseConstant="1.15" lightingColor="#fff" result="diffuse">
+          <feDiffuseLighting in="relief" surfaceScale="3.2" diffuseConstant="1.15" result="diffuse" style={{ lightingColor: "var(--album-paper)" }}>
             <feDistantLight azimuth="235" elevation="38" />
           </feDiffuseLighting>
-          <feSpecularLighting in="relief" surfaceScale="3.2" specularConstant="0.55" specularExponent="24" lightingColor="#fff3dc" result="gloss">
+          <feSpecularLighting in="relief" surfaceScale="3.2" specularConstant="0.55" specularExponent="24" result="gloss" style={{ lightingColor: "var(--album-paper)" }}>
             <feDistantLight azimuth="235" elevation="42" />
           </feSpecularLighting>
           <feComposite in="gloss" in2="SourceAlpha" operator="in" result="glossIn" />
@@ -74,7 +74,7 @@ function Alcove() {
           <feComposite in="grainTone" in2="SourceAlpha" operator="in" result="grain" />
           <feOffset in="SourceAlpha" dx="2" dy="4" result="drop" />
           <feGaussianBlur in="drop" stdDeviation="3" result="dropSoft" />
-          <feFlood floodColor="#000" floodOpacity="0.8" />
+          <feFlood floodOpacity="0.8" style={{ floodColor: "var(--album-night)" }} />
           <feComposite in2="dropSoft" operator="in" result="shadow" />
           <feMerge>
             <feMergeNode in="shadow" />
@@ -85,13 +85,13 @@ function Alcove() {
         </filter>
         {/* Lamplight from the statue's side; the crown of the recess in shade. */}
         <radialGradient id={`${id}-lamp`} cx="0.56" cy="0.95" r="0.8">
-          <stop offset="0" stopColor="#ffd9a0" stopOpacity="0.14" />
-          <stop offset="0.42" stopColor="#000" stopOpacity="0.2" />
-          <stop offset="1" stopColor="#000" stopOpacity="0.86" />
+          <stop offset="0" stopOpacity="0.14" style={{ stopColor: "color-mix(in srgb, var(--album-paper) 35%, var(--album-gold))" }} />
+          <stop offset="0.42" stopOpacity="0.2" style={{ stopColor: "var(--album-night)" }} />
+          <stop offset="1" stopOpacity="0.86" style={{ stopColor: "var(--album-night)" }} />
         </radialGradient>
         <radialGradient id={`${id}-depth`} cx="0.5" cy="0.8" r="0.6">
-          <stop offset="0" stopColor="#4a2e1a" />
-          <stop offset="1" stopColor="#0a0605" />
+          <stop offset="0" style={{ stopColor: "color-mix(in srgb, var(--album-gold-deep) 50%, var(--album-night))" }} />
+          <stop offset="1" style={{ stopColor: "var(--album-night)" }} />
         </radialGradient>
       </defs>
 
@@ -101,16 +101,16 @@ function Alcove() {
         <rect width={w} height={h} fill={`url(#${id}-jali)`} filter={`url(#${id}-stone)`} />
         <rect width={w} height={h} fill={`url(#${id}-lamp)`} />
         {/* The stepped panel inside the arch: a cut groove catching the light. */}
-        <path d={ALCOVE} transform={panel} vectorEffect="non-scaling-stroke" fill="none" stroke="rgb(0 0 0 / 0.75)" strokeWidth="3" />
-        <path d={ALCOVE} transform={`translate(0 1.5) ${panel}`} vectorEffect="non-scaling-stroke" fill="none" stroke="rgb(236 222 196 / 0.35)" strokeWidth="1" />
+        <path d={ALCOVE} transform={panel} vectorEffect="non-scaling-stroke" fill="none" strokeWidth="3" style={{ stroke: "color-mix(in srgb, var(--album-night) 75%, transparent)" }} />
+        <path d={ALCOVE} transform={`translate(0 1.5) ${panel}`} vectorEffect="non-scaling-stroke" fill="none" strokeWidth="1" style={{ stroke: "color-mix(in srgb, color-mix(in srgb, var(--album-paper) 75%, var(--album-gold)) 35%, transparent)" }} />
       </g>
 
       {/* The moulded stone arch, with a gilt bead along its face. */}
       {/* A stepped profile: a broad outer fascia, a raised inner roll, a gilt bead. */}
       <g filter={`url(#${id}-stone)`}>
-        <path d={ALCOVE} transform={arch} vectorEffect="non-scaling-stroke" fill="none" stroke="#b9aa8e" strokeWidth={fascia} strokeLinejoin="round" />
-        <path d={ALCOVE} transform={arch} vectorEffect="non-scaling-stroke" fill="none" stroke="#d3c5aa" strokeWidth={Math.round(fascia * 0.46)} strokeLinejoin="round" />
-        <path d={ALCOVE} transform={arch} vectorEffect="non-scaling-stroke" fill="none" stroke="#b8904c" strokeWidth={fascia > 18 ? 2.4 : 1.6} strokeLinejoin="round" />
+        <path d={ALCOVE} transform={arch} vectorEffect="non-scaling-stroke" fill="none" strokeWidth={fascia} strokeLinejoin="round" style={{ stroke: "color-mix(in srgb, var(--album-paper) 50%, var(--album-gold-deep))" }} />
+        <path d={ALCOVE} transform={arch} vectorEffect="non-scaling-stroke" fill="none" strokeWidth={Math.round(fascia * 0.46)} strokeLinejoin="round" style={{ stroke: "color-mix(in srgb, var(--album-paper) 65%, var(--album-gold-deep))" }} />
+        <path d={ALCOVE} transform={arch} vectorEffect="non-scaling-stroke" fill="none" strokeWidth={fascia > 18 ? 2.4 : 1.6} strokeLinejoin="round" style={{ stroke: "var(--album-gold)" }} />
       </g>
     </svg>
   );

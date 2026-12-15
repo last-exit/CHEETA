@@ -46,14 +46,14 @@
   font-size: 17px;
   line-height: 1.75;
   text-wrap: pretty;
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
 }
 .campaign-editorial-intro p {
   padding-top: 5px;
   max-width: 46ch;
   font-size: 18px;
   line-height: 1.7;
-  color: var(--house-ink);
+  color: var(--album-ink);
 }
 .campaign-editorial-note {
   padding-block: var(--campaign-space) 72px;
@@ -92,7 +92,7 @@
   inset: 0;
   place-items: center;
   font-size: 14px;
-  color: var(--house-muted);
+  color: var(--album-ink-muted);
 }
 .campaign-editorial-spread img,
 .campaign-editorial-finale img {
