@@ -13,7 +13,6 @@ These confirmed decisions take precedence over older campaign metadata and histo
 
 ## Accepted design direction
 
-- Minimalism, GT Sectra headings, the existing body fallback and no cheetah-print backgrounds remain the direction.
 - Masquerade has its own wine-dark, eerie palace world. The current accepted structure is a scroll-controlled opening film, interactive conceptual openwork sculpture, the original campaign film, photographic frame detail and showroom invitation. Earlier white gallery proposals, photo conveyors and the shutter transition are superseded.
 - After dark uses the complete original Masquerade video with native looping, muted and paused offscreen. Reduced motion substitutes a still.
 - The current procedural 3D sculpture is a campaign interpretation, not an approved production or fit model. Generated campaign studies do not establish product specifications or prove the existence of a physical exhibition.
