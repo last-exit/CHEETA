@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "wouter";
 import { cuspedArchPath, jaliStarPath } from "@/lib/palaceGeometry";
+import { responsiveImage } from "@/lib/responsiveImage";
 
 const ALCOVE = cuspedArchPath({ aspect: 1.36, spring: 0.5, lobes: 9 });
 /** One tile of the jali: an eight-point star tied to its neighbours. */
@@ -123,7 +124,14 @@ export default function HomeColophon() {
   return (
     <section className="home-house" data-home-dark="true" aria-labelledby="home-house-title">
       <h2 id="home-house-title" className="finale-line" data-editorial-reveal>
-        Diamonds are made <em>in the rough.</em>
+        Diamonds are made{" "}
+        <em>
+          in the rough.
+          {/* One diamond catching the light at the end of the line. */}
+          <svg className="finale-glint" viewBox="-10 -10 20 20" aria-hidden="true" focusable="false">
+            <path d="M0-10 1.6-1.6 10 0 1.6 1.6 0 10-1.6 1.6-10 0-1.6-1.6Z" />
+          </svg>
+        </em>
       </h2>
       <figure className="finale-cheetah">
         <Alcove />
@@ -134,7 +142,7 @@ export default function HomeColophon() {
         </svg>
         <span className="finale-statue">
           <img
-            src="/philosophy/ivory-cheetah-v2.webp"
+            {...responsiveImage("/philosophy/ivory-cheetah-v2.webp", "(max-width: 767px) 92vw, 780px")}
             alt="An ivory cheetah at rest on a gilded, carved console."
             width="1895"
             height="830"

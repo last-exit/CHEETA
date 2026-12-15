@@ -5,7 +5,7 @@ import { Link, useSearchParams } from "wouter";
 import CheetahBar from "@/components/CheetahBar";
 import HeaderWordmark from "@/components/HeaderWordmark";
 import { InformationFooter } from "@/components/HouseFooter";
-import { productForSlug } from "@/data/retailCatalog";
+import { productForSlug, retiredSlugTarget } from "@/data/retailCatalog";
 import {
   CHEETA_EMAIL,
   CHEETA_PHONE_DISPLAY,
@@ -30,12 +30,13 @@ export default function Contact() {
   const topic = contactTopic(interest);
   const product =
     interest === "retail"
-      ? productForSlug(search.get("piece") ?? undefined)
+      ? productForSlug(
+          retiredSlugTarget(search.get("piece") ?? undefined) ??
+            search.get("piece") ??
+            undefined
+        )
       : undefined;
-  const piece =
-    product?.availability === "preview" || product?.availability === "retail"
-      ? product
-      : undefined;
+  const piece = product?.availability === "retail" ? product : undefined;
   const title = showroom?.piece ?? piece?.name ?? topic?.title ?? "Contact";
   const email = showroom
     ? cheetaEmailLink(

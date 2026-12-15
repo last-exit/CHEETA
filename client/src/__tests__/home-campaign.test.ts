@@ -58,7 +58,7 @@ describe("Campaign-led homepage", () => {
       markup.match(/aria-controls="maharajah-reference-object"/g)
     ).toHaveLength(3);
     expect(markup).toMatch(
-      /href="\/collection\/barrel"[^>]*>Explore The Gun Collection/
+      /href="\/collection\/barrel"[^>]*>Explore the Gun Collection/
     );
   });
   it("shows the cabinet and campaign links with reduced motion", () => {

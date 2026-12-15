@@ -1,3 +1,5 @@
+import { responsiveImage } from "@/lib/responsiveImage";
+
 /**
  * A border of painted flowers growing up from a lace edge: a cluster at each
  * side, of mixed heights, overlapping as they do in the margins of a Mughal
@@ -6,16 +8,45 @@
  */
 type Sprig = { flower: string; scale: number; flip?: boolean; small?: boolean };
 
-const LEFT: Sprig[] = [
-  { flower: "hyacinth", scale: 0.66 },
-  { flower: "rose", scale: 1.08 },
-  { flower: "anemone", scale: 0.72, small: true },
-];
-const RIGHT: Sprig[] = [
-  { flower: "tulip", scale: 0.86, small: true },
-  { flower: "iris", scale: 1 },
-  { flower: "hyacinth", scale: 0.58, flip: true },
-];
+/** Three plantings of the same five flowers, so no two pages share a bed. */
+const BEDS: Record<"a" | "b" | "c", { left: Sprig[]; right: Sprig[] }> = {
+  a: {
+    left: [
+      { flower: "hyacinth", scale: 0.66 },
+      { flower: "rose", scale: 1.08 },
+      { flower: "anemone", scale: 0.72, small: true },
+    ],
+    right: [
+      { flower: "tulip", scale: 0.86, small: true },
+      { flower: "iris", scale: 1 },
+      { flower: "hyacinth", scale: 0.58, flip: true },
+    ],
+  },
+  b: {
+    left: [
+      { flower: "iris", scale: 0.98, flip: true },
+      { flower: "tulip", scale: 0.78 },
+      { flower: "anemone", scale: 0.6, small: true },
+    ],
+    right: [
+      { flower: "hyacinth", scale: 0.62, small: true },
+      { flower: "rose", scale: 1.02, flip: true },
+      { flower: "tulip", scale: 0.7, flip: true },
+    ],
+  },
+  c: {
+    left: [
+      { flower: "tulip", scale: 0.88 },
+      { flower: "hyacinth", scale: 0.68, flip: true, small: true },
+      { flower: "rose", scale: 0.84 },
+    ],
+    right: [
+      { flower: "anemone", scale: 0.7, flip: true },
+      { flower: "iris", scale: 0.92, small: true },
+      { flower: "hyacinth", scale: 0.6 },
+    ],
+  },
+};
 
 /** Each plant's true size, so the bed holds its shape before the images arrive. */
 const SIZE: Record<string, [number, number]> = {
@@ -32,7 +63,7 @@ function Cluster({ sprigs, side }: { sprigs: Sprig[]; side: "left" | "right" }) 
       {sprigs.map(({ flower, scale, flip, small }, i) => (
         <img
           key={`${flower}-${i}`}
-          src={`/mughal/flower-${flower}.webp`}
+          {...responsiveImage(`/mughal/flower-${flower}.webp`, "(max-width: 767px) 80px, 170px")}
           width={SIZE[flower][0]}
           height={SIZE[flower][1]}
           alt=""
@@ -54,15 +85,19 @@ function Cluster({ sprigs, side }: { sprigs: Sprig[]; side: "left" | "right" }) 
 
 export default function FlowerBed({
   place,
+  planting = "a",
   className = "",
 }: {
   place: "above" | "inside";
+  /** Which of the three plantings to use. */
+  planting?: "a" | "b" | "c";
   className?: string;
 }) {
+  const bed = BEDS[planting];
   return (
     <span className={`flower-bed flower-bed-${place} ${className}`.trim()} aria-hidden="true">
-      <Cluster sprigs={LEFT} side="left" />
-      <Cluster sprigs={RIGHT} side="right" />
+      <Cluster sprigs={bed.left} side="left" />
+      <Cluster sprigs={bed.right} side="right" />
     </span>
   );
 }

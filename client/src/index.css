@@ -37,28 +37,36 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/manus-storage/fonts/bodoni-moda-500.ttf") format("truetype");
+  src:
+    url("/manus-storage/fonts/bodoni-moda-500.woff2") format("woff2"),
+    url("/manus-storage/fonts/bodoni-moda-500.ttf") format("truetype");
 }
 @font-face {
   font-family: "Bodoni Moda";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("/manus-storage/fonts/bodoni-moda-500.ttf") format("truetype");
+  src:
+    url("/manus-storage/fonts/bodoni-moda-500.woff2") format("woff2"),
+    url("/manus-storage/fonts/bodoni-moda-500.ttf") format("truetype");
 }
 @font-face {
   font-family: "Bodoni Moda";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("/manus-storage/fonts/bodoni-moda-600.ttf") format("truetype");
+  src:
+    url("/manus-storage/fonts/bodoni-moda-600.woff2") format("woff2"),
+    url("/manus-storage/fonts/bodoni-moda-600.ttf") format("truetype");
 }
 @font-face {
   font-family: "Bodoni Moda";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/manus-storage/fonts/bodoni-moda-600.ttf") format("truetype");
+  src:
+    url("/manus-storage/fonts/bodoni-moda-600.woff2") format("woff2"),
+    url("/manus-storage/fonts/bodoni-moda-600.ttf") format("truetype");
 }
 /* DM Sans UI sans */
 @font-face {
@@ -66,21 +74,27 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/manus-storage/fonts/dm-sans-400.ttf") format("truetype");
+  src:
+    url("/manus-storage/fonts/dm-sans-400.woff2") format("woff2"),
+    url("/manus-storage/fonts/dm-sans-400.ttf") format("truetype");
 }
 @font-face {
   font-family: "DM Sans";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("/manus-storage/fonts/dm-sans-500.ttf") format("truetype");
+  src:
+    url("/manus-storage/fonts/dm-sans-500.woff2") format("woff2"),
+    url("/manus-storage/fonts/dm-sans-500.ttf") format("truetype");
 }
 @font-face {
   font-family: "DM Sans";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("/manus-storage/fonts/dm-sans-600.ttf") format("truetype");
+  src:
+    url("/manus-storage/fonts/dm-sans-600.woff2") format("woff2"),
+    url("/manus-storage/fonts/dm-sans-600.ttf") format("truetype");
 }
 
 @custom-variant dark (&:is(.dark *));

@@ -1,7 +1,8 @@
 import { Link } from "wouter";
+import CheetahCrest from "./CheetahCrest";
 import FlowerBed from "./FlowerBed";
 import Lace from "./Lace";
-import CheetahCrest from "./CheetahCrest";
+import { responsiveImage } from "@/lib/responsiveImage";
 
 /**
  * The house's namesake, in the art of the court it borrows from: the Mughal
@@ -15,7 +16,7 @@ export default function HomeCheetahs() {
         <figure className="home-cheetahs-folio">
           <span className="folio-mount">
             <img
-              src="/mughal/akbar-cheetahs.webp"
+              {...responsiveImage("/mughal/akbar-cheetahs.webp", "(max-width: 767px) 80vw, 400px")}
               alt="A page from the Akbarnama: the emperor's hunt in the hills, with elephants above, and a cheetah springing on a deer at the left."
               width="804"
               height="1262"
@@ -27,7 +28,6 @@ export default function HomeCheetahs() {
         </figure>
         <div className="home-cheetahs-text" data-editorial-reveal>
           <CheetahCrest className="home-cheetahs-crest" />
-          <p className="panel-kicker">The cheetah</p>
           <h2 id="home-cheetahs-title" className="panel-title">
             Kept by <em>emperors.</em>
           </h2>

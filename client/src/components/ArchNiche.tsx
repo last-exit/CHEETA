@@ -11,12 +11,17 @@ const ARCH = cuspedArchPath(PORTRAIT_ARCH);
  */
 export default function ArchNiche({
   src,
+  srcSet,
+  sizes,
   alt = "",
   loading = "lazy",
   className = "",
   ornate = false,
 }: {
   src: string;
+  /** Smaller copies for phones, as made by responsiveImage(). */
+  srcSet?: string;
+  sizes?: string;
   alt?: string;
   loading?: "eager" | "lazy";
   className?: string;
@@ -32,7 +37,7 @@ export default function ArchNiche({
         </clipPath>
       </svg>
       <span className="arch-niche-opening" style={{ clipPath: `url(#${id})` }}>
-        <img src={src} alt={alt} loading={loading} decoding="async" />
+        <img src={src} srcSet={srcSet} sizes={sizes} alt={alt} loading={loading} decoding="async" />
       </span>
       <svg
         className="arch-niche-gilt"

@@ -2,6 +2,7 @@ import express from "express";
 import { createServer } from "http";
 import path from "path";
 import { fileURLToPath } from "url";
+import { isAppRoute } from "../shared/appRoutes";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -18,9 +19,12 @@ async function startServer() {
 
   app.use(express.static(staticPath));
 
-  // Handle client-side routing - serve index.html for all routes
-  app.get("*", (_req, res) => {
-    res.sendFile(path.join(staticPath, "index.html"));
+  // The app's own pages get the app with 200; any other address gets the
+  // same app (which draws its not-found page) with a real 404.
+  app.get("*", (req, res) => {
+    res
+      .status(isAppRoute(req.path) ? 200 : 404)
+      .sendFile(path.join(staticPath, "index.html"));
   });
 
   const port = process.env.PORT || 3000;

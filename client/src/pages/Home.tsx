@@ -19,6 +19,7 @@ export default function Home() {
   const [heroLight, setHeroLight] = useState(true);
   const [lightPaw, setLightPaw] = useState(true);
   const [lightMonogram, setLightMonogram] = useState(true);
+  const [veilMonogram, setVeilMonogram] = useState(false);
   useEditorialMotion(page);
 
   useEffect(() => {
@@ -37,6 +38,29 @@ export default function Home() {
       const { paw, monogram } = readBrandAnchors();
       setLightPaw(dark(paw.x, paw.y));
       setLightMonogram(dark(monogram.x, monogram.y));
+      // The floating monogram steps back while a heading or picture passes
+      // under it, so it never sits on a word or a face.
+      const mark = document
+        .querySelector(".house-wordmark-symbol")
+        ?.getBoundingClientRect();
+      const pad = 12;
+      setVeilMonogram(
+        Boolean(mark && mark.width > 0) &&
+          Array.from(
+            root?.querySelectorAll<HTMLElement>(
+              ".home-sheet :is(h2, p, a, img, figure, .home-masquerade-arcade, .home-masquerade-pendant, .home-retail-ledge)"
+            ) ?? []
+          ).some(item => {
+            const r = item.getBoundingClientRect();
+            return (
+              r.width > 0 &&
+              r.left < mark!.right + pad &&
+              r.right > mark!.left - pad &&
+              r.top < mark!.bottom + pad &&
+              r.bottom > mark!.top - pad
+            );
+          })
+      );
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(sync);
@@ -55,8 +79,11 @@ export default function Home() {
 
   return (
     <main ref={page} className="home-page home-editorial home-art-direction">
+      <a className="home-skip-link" href="#characters">
+        Skip to the collections
+      </a>
       <CheetahBar tone={lightPaw ? "light" : "dark"} />
-      <HeaderWordmark dark={lightMonogram} />
+      <HeaderWordmark dark={lightMonogram} veiled={veilMonogram} />
       <h1 className="sr-only">Cheeta Jewels</h1>
 
       <HomeCinema onTone={setHeroLight} />

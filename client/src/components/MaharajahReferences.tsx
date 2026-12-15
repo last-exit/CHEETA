@@ -1,5 +1,9 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import "./MaharajahReferences.css";
+import { responsiveImage } from "@/lib/responsiveImage";
+
+/** The still fills the sheet's column on a phone and about 1100 px on a desktop. */
+const STILL_SIZES = "(max-width: 767px) 92vw, 1100px";
 
 /** Provisional campaign still lifes, composed from the supplied gun and launch references. */
 const REFERENCES = [
@@ -99,11 +103,9 @@ export default function MaharajahReferences({ caption }: { caption?: string }) {
           {REFERENCES.map((reference, index) => (
             <img
               key={`${reference.id}-${attempts[index]}`}
-              src={
-                attempts[index]
-                  ? `${reference.src}?retry=${attempts[index]}`
-                  : reference.src
-              }
+              {...(attempts[index]
+                ? { src: `${responsiveImage(reference.src, STILL_SIZES).src}?retry=${attempts[index]}` }
+                : responsiveImage(reference.src, STILL_SIZES))}
               alt={reference.alt}
               width={reference.width}
               height={reference.height}
@@ -144,7 +146,7 @@ export default function MaharajahReferences({ caption }: { caption?: string }) {
                 buttons.current[index] = node;
               }}
               type="button"
-              aria-label={reference.label}
+              aria-label={`${reference.numeral}, ${reference.label}`}
               aria-pressed={selected === index && ready.has(index)}
               aria-controls="maharajah-reference-object"
               onClick={event => select(index, event.detail === 0)}

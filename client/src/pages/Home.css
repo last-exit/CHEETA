@@ -78,17 +78,6 @@
   background: var(--home-paper);
   color: var(--home-ink);
 }
-.home-campaign-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 24px;
-  min-height: 44px;
-  font-size: 16px;
-}
-.home-campaign-action svg {
-  flex: 0 0 auto;
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-}
 .home-editorial #characters.home-object-study {
   position: relative;
   min-height: 0;
@@ -162,16 +151,6 @@
   outline: 2px solid currentColor;
   outline-offset: 6px;
 }
-@media (hover: hover) {
-  .home-campaign-action:hover svg {
-    transform: translate(3px, -3px);
-  }
-
-
-
-
-
-}
 @media (max-width: 767px) {
   .home-opening {
     min-height: 0;
@@ -196,9 +175,6 @@
   .home-gun-entry {
     grid-area: 3 / 1;
   }
-  .home-campaign-action {
-    gap: 20px;
-  }
   .home-object-stage .maharajah-reference-caption {
     gap: 0;
     padding-block: 8px 0;
@@ -214,4 +190,21 @@
   .home-editorial *::after {
     transition: none !important;
   }
+}
+
+/* Skip link: hidden until a keyboard user tabs to it. */
+.home-skip-link {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 100;
+  padding: 10px 18px;
+  background: #1a1410;
+  color: #f4f1e8;
+  font: 400 15px / 1.2 var(--font-serif);
+  transform: translate(-50%, -160%);
+  transition: transform 200ms ease;
+}
+.home-skip-link:focus-visible {
+  transform: translate(-50%, 0);
 }

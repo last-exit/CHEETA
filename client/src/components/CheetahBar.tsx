@@ -21,6 +21,7 @@ import { ChevronDown } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { useCartCount } from "@/contexts/CartContext";
 
 interface CheetahBarProps {
   dark?: boolean;
@@ -36,6 +37,7 @@ const TRANSITION_EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function CheetahBar({ dark = false, tone }: CheetahBarProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const totalCount = useCartCount();
   const [collectionsExpanded, setCollectionsExpanded] = useState(false);
   const [location] = useLocation();
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -47,6 +49,25 @@ export default function CheetahBar({ dark = false, tone }: CheetahBarProps) {
   const canHover =
     useMediaQuery("(hover: hover) and (pointer: fine)") && !mobile;
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+
+  // On a phone the paw steps out of the way while the visitor scrolls down
+  // to read, so it never sits on a heading, and returns on any scroll up.
+  const [tucked, setTucked] = useState(false);
+  useEffect(() => {
+    if (!mobile) {
+      setTucked(false);
+      return;
+    }
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      setTucked(y > last && y > 120);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [mobile]);
 
   useEffect(
     () => () => {
@@ -234,6 +255,7 @@ export default function CheetahBar({ dark = false, tone }: CheetahBarProps) {
       role={mobile && isOpen ? "dialog" : undefined}
       aria-modal={mobile && isOpen ? true : undefined}
       aria-label={mobile && isOpen ? "Navigation" : undefined}
+      data-tucked={(mobile && tucked && !isOpen) || undefined}
       className="house-navigation fixed top-8 left-8 sm:top-9 sm:left-10 z-50 select-none bg-transparent"
     >
       {/* =================================================================== */}
@@ -291,7 +313,7 @@ export default function CheetahBar({ dark = false, tone }: CheetahBarProps) {
           />
         </div>
         {mobile && isOpen && (
-          <span className="house-navigation-close">close</span>
+          <span className="house-navigation-close">Close</span>
         )}
       </button>
 
@@ -452,22 +474,33 @@ export default function CheetahBar({ dark = false, tone }: CheetahBarProps) {
               </div>
             </nav>
             {mobile && (
-              <div className="house-navigation-footer">
-                <img
-                  src="/brand/icon-livin-black.png"
-                  alt="Icon livin’"
-                  width="1024"
-                  height="258"
-                />
-                <div className="house-navigation-information">
-                  <Link href="/contact" onClick={handleLinkClick}>
-                    contact
-                  </Link>
-                  <Link href="/privacy" onClick={handleLinkClick}>
-                    privacy policy
-                  </Link>
-                </div>
+            <div className="house-navigation-footer">
+              <img
+                src="/brand/icon-livin-black.png"
+                alt="Icon livin’"
+                width="1024"
+                height="258"
+              />
+              <div className="house-navigation-information">
+                <Link
+                  href="/contact"
+                  onClick={handleLinkClick}
+                  aria-current={isCurrentRoute("/contact") ? "page" : undefined}
+                >
+                  Contact
+                </Link>
+                <Link
+                  href="/cart"
+                  onClick={handleLinkClick}
+                  aria-current={isCurrentRoute("/cart") ? "page" : undefined}
+                >
+                  Bag{totalCount > 0 ? ` (${totalCount})` : ""}
+                </Link>
+                <Link href="/privacy" onClick={handleLinkClick}>
+                  Privacy policy
+                </Link>
               </div>
+            </div>
             )}
           </motion.div>
         )}

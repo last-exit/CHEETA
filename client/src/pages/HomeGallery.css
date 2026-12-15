@@ -76,22 +76,80 @@
   font-size: 11px;
 }
 .home-art-direction :is(.panel-button, button):focus-visible {
-  outline: 1px solid currentColor;
+  outline: 2px solid currentColor;
   outline-offset: 5px;
 }
 
-/* ---------- The Masquerade: a dark hall lit by one candle ---------- */
+/* ---------- The Masquerade: a crimson parlour lit by one candle ---------- */
 /* Breathing room between the Gun section and the hall. */
 .home-art-direction #characters {
   padding-bottom: clamp(64px, 8vw, 120px);
 }
 .home-masquerade {
+  /* Sizes of the binding's corner pieces and its pendants. */
+  --lachak: clamp(64px, 9.5vw, 148px);
+  --pendant: clamp(46px, 5vw, 74px);
   position: relative;
   color: var(--panel-ivory);
+  /* The binding's field, gold flowers on oxblood lacquer, in deep shadow. */
   background:
-    radial-gradient(70% 60% at 50% 50%, rgb(13 8 7 / 0.9) 0%, rgb(13 8 7 / 0.78) 100%),
-    url("/mughal/velvet-rows.webp") 50% 0 / max(100%, 900px) auto repeat-y;
-  background-color: var(--panel-night);
+    linear-gradient(rgb(18 2 5 / 0.8), rgb(18 2 5 / 0.8)),
+    url("/masquerade-parlour/binding-field.webp") 50% 0 / clamp(240px, 24vw, 360px) auto repeat;
+  background-color: #1d0306;
+  /* The room's edges stay in shadow, so the gold gathers at the centre. */
+  box-shadow: inset 0 0 clamp(90px, 12vw, 200px) clamp(20px, 3vw, 50px) rgb(10 1 3 / 0.7);
+}
+/* Cut from one binding: its medallion quartered into the room's corners and
+   a pendant hung at the head and foot. They stay lit while the candle moves. */
+.home-masquerade-binding {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.home-masquerade-lachak {
+  position: absolute;
+  width: var(--lachak);
+  aspect-ratio: 304 / 369;
+  background: url("/masquerade-parlour/binding-corner.webp") 0 0 / 100% 100% no-repeat;
+}
+.home-masquerade-lachak[data-corner="tl"] {
+  top: 0;
+  left: 0;
+}
+.home-masquerade-lachak[data-corner="tr"] {
+  top: 0;
+  right: 0;
+  transform: scaleX(-1);
+}
+.home-masquerade-lachak[data-corner="bl"] {
+  bottom: 0;
+  left: 0;
+  transform: scaleY(-1);
+}
+.home-masquerade-lachak[data-corner="br"] {
+  right: 0;
+  bottom: 0;
+  transform: scale(-1);
+}
+.home-masquerade-pendant {
+  position: absolute;
+  left: 50%;
+  width: var(--pendant);
+  aspect-ratio: 211 / 228;
+  background: url("/masquerade-parlour/binding-pendant.webp") 0 0 / 100% 100% no-repeat;
+  transform: translateX(-50%);
+}
+.home-masquerade-pendant[data-place="top"] {
+  top: 0;
+}
+.home-masquerade-pendant[data-place="bottom"] {
+  bottom: 0;
+  transform: translateX(-50%) scaleY(-1);
+}
+/* The clasp holds the frame at the seam. */
+.home-masquerade > .lace {
+  z-index: 3;
 }
 .home-masquerade-inner {
   display: grid;
@@ -99,11 +157,12 @@
   gap: 22px;
   width: min(var(--house-content), calc(100% - 2 * var(--house-gutter)));
   margin-inline: auto;
-  padding-top: clamp(96px, 12svh, 150px);
+  /* Clear of the pendant hanging from the clasp. */
+  padding-top: calc(var(--pendant) * 1.08 + clamp(28px, 3.4vw, 52px));
 }
 .home-masquerade-after {
   gap: 30px;
-  padding: 0 0 clamp(96px, 12svh, 150px);
+  padding: 0 0 calc(var(--pendant) * 1.08 + clamp(40px, 4.6vw, 72px));
 }
 .home-masquerade .panel-kicker {
   color: var(--panel-gold);
@@ -207,14 +266,14 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  /* Feather the dark into the velvet above and below, so the hall has no edge. */
+  /* Feather the dark into the wall above and below, so the hall has no edge. */
   -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
   mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
   background: radial-gradient(
     circle calc(var(--reach) * var(--flicker)) at var(--lx) var(--ly),
-    rgb(255 176 96 / 0.1) 0%,
-    rgb(13 8 7 / 0.18) 38%,
-    rgb(13 8 7 / 0.9) 100%
+    rgb(255 176 96 / 0.12) 0%,
+    rgb(20 3 5 / 0.14) 38%,
+    rgb(14 2 4 / 0.74) 100%
   );
 }
 .home-masquerade-hall[data-still="true"] {
@@ -261,7 +320,7 @@
 }
 .home-retail .panel-kicker {
   margin-bottom: 22px;
-  color: #8a6a3a;
+  color: #7c5f33;
 }
 /* An editorial header: the line on the left, a note and a quiet link on the
    right, ruled off from the pieces below. */
@@ -314,6 +373,8 @@
 /* Each piece is one quiet link: the object, its name, its price. */
 .home-retail-piece {
   display: grid;
+  /* Rows hug the top, so a one-line name never pushes its card down. */
+  align-content: start;
   justify-items: center;
   width: 100%;
   gap: 10px;
@@ -357,23 +418,31 @@
   margin: 12px 0 24px;
 }
 .home-retail-no {
-  color: #8a6a3a;
+  color: #7c5f33;
   font: 400 14px / 1 var(--font-serif);
 }
 .home-retail-label {
+  /* Two lines held for every name, so the prices sit level across the shelf. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.3em;
   margin-top: -2px;
   font: 400 clamp(20px, 1.7vw, 24px) / 1.15 var(--font-serif);
   letter-spacing: -0.005em;
 }
 .home-retail-meta {
+  /* What it is on one line, the price below it, on every card. */
+  display: grid;
   color: #6a5a4e;
   font: 400 13px / 1.4 var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 .home-retail-note {
   max-width: 52ch;
+  text-wrap: pretty;
   margin: 12px 0 0;
-  color: rgb(122 106 94 / 0.8);
+  color: #6a5a4e;
   font: 400 11px / 1.7 var(--font-sans);
   letter-spacing: 0.02em;
   text-align: center;
@@ -460,8 +529,8 @@
 .finale-statue-shade {
   position: absolute;
   inset: 0;
-  -webkit-mask: url("/philosophy/ivory-cheetah-v2.webp") 0 0 / 100% 100% no-repeat;
-  mask: url("/philosophy/ivory-cheetah-v2.webp") 0 0 / 100% 100% no-repeat;
+  -webkit-mask: url("/philosophy/ivory-cheetah-v2-1000.webp") 0 0 / 100% 100% no-repeat;
+  mask: url("/philosophy/ivory-cheetah-v2-1000.webp") 0 0 / 100% 100% no-repeat;
   background:
     radial-gradient(60% 70% at 52% 18%, transparent 40%, rgb(14 8 5 / 0.35) 100%),
     linear-gradient(180deg, rgb(255 214 150 / 0.08) 0%, transparent 40%, rgb(14 8 5 / 0.18) 62%, rgb(14 8 5 / 0.55) 100%);
@@ -521,7 +590,7 @@
     color: var(--panel-ivory);
   }
   .home-retail-all:hover {
-    color: #8a6a3a;
+    color: #7c5f33;
   }
   .home-retail-piece:hover .home-retail-discover::after {
     transform: scaleX(1);
@@ -542,14 +611,15 @@
     --reach: 46vw;
     cursor: auto;
   }
+  /* Narrow enough that the side arches stand clear of the corners' edge. */
   .home-masquerade-arcade {
-    gap: 12px;
+    gap: 10px;
   }
   .home-masquerade-niche {
-    width: 24vw;
+    width: 22vw;
   }
   .home-masquerade-niche[data-place="centre"] {
-    width: 37vw;
+    width: 34vw;
   }
   .home-masquerade-gilt {
     inset: -5px;
@@ -579,8 +649,9 @@
   .home-masquerade-hall {
     padding-block: 64px 8px;
   }
-  .home-masquerade-inner {
-    padding-top: 80px;
+  .home-masquerade {
+    --lachak: 58px;
+    --pendant: 42px;
   }
   .home-masquerade-after {
     gap: 26px;
@@ -664,6 +735,12 @@
   /* The sheet runs straight on from the film above and into the close below. */
   padding-block: 0;
   background: #1a120d url("/mughal/garden.webp") 50% 0 / cover no-repeat fixed;
+}
+@media (max-width: 767px) {
+  /* A phone shows only a sliver of the garden, so it gets the small copy. */
+  .home-sheet-stage {
+    background-image: url("/mughal/garden-900.webp");
+  }
 }
 .home-sheet-stage::before {
   content: "";
@@ -769,15 +846,16 @@
   margin: 0 0 4px;
 }
 .home-cheetahs .panel-kicker {
-  color: #8a6a3a;
+  color: #7c5f33;
 }
 .home-cheetahs .panel-title {
-  max-width: 9ch;
+  max-width: 13ch;
   text-align: left;
 }
 .home-cheetahs-copy {
   max-width: 40ch;
   margin: 0;
+  text-wrap: pretty;
   color: #5e4f44;
   font: 400 16px / 1.75 var(--font-sans);
 }
@@ -825,4 +903,175 @@
 .home-cheetahs-crest {
   --crest: clamp(140px, 13vw, 190px);
   margin-bottom: 6px;
+}
+
+/* ---------- The homepage type scale ----------
+   One statement (the Masquerade line, set by .panel-title) and one quieter
+   size for every other section head, so the page has a rank instead of five
+   equal shouts. */
+.home-art-direction {
+  --home-section-head: clamp(30px, 3.1vw, 48px);
+}
+.home-art-direction .home-gun-heading h2,
+.home-art-direction .home-retail-head .panel-title,
+.home-art-direction .home-cheetahs .panel-title,
+.home-art-direction .finale-line {
+  font-size: var(--home-section-head);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.home-art-direction .home-retail-head .panel-title {
+  max-width: 16ch;
+}
+.home-art-direction .home-cheetahs .panel-title {
+  max-width: 16ch;
+}
+@media (max-width: 767px) {
+  .home-art-direction {
+    --home-section-head: clamp(28px, 8vw, 36px);
+  }
+}
+
+/* ---------- The Treasury layout ---------- */
+/* The heading on top, the line and the link beneath it, all centred over
+   the pieces. */
+.home-retail .home-retail-head {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 14px;
+  padding-bottom: 0;
+  text-align: center;
+}
+.home-retail .home-retail-head .panel-title {
+  max-width: none;
+  text-align: center;
+}
+.home-retail-lede {
+  margin: 0 0 4px;
+  color: #4a3a30;
+  font: 400 15px / 1.7 var(--font-sans);
+}
+/* Every card shares the same rows (niche, name, description and price,
+   link), so the names, prices and links sit level whatever wraps. */
+.home-retail .home-retail-ledge {
+  row-gap: 10px;
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.home-retail .home-retail-ledge li {
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+}
+.home-retail .home-retail-piece {
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  align-content: normal;
+}
+.home-retail .home-retail-label {
+  min-height: 0;
+  align-items: end;
+}
+.home-retail .home-retail-meta {
+  min-height: 0;
+  align-content: start;
+  color: #4a3a30;
+}
+.home-retail .home-retail-discover {
+  align-self: start;
+  white-space: nowrap;
+}
+.home-retail .home-retail-note {
+  color: #4a3a30;
+}
+@media (max-width: 767px) {
+  .home-retail .home-retail-ledge li:nth-child(n + 3) {
+    margin-top: 36px;
+  }
+}
+
+/* The cheetah keeps its embroidered look on its own, without the vine. */
+.home-cheetahs-crest .cheetah-crest-vine {
+  display: none;
+}
+
+/* ---------- Flowers: every album page ends in a bed of painted plants ----------
+   The Gun page, the Treasury (between its painted margins) and the cheetah
+   folio each close with flowers growing up from their foot, at one size, each
+   with its own planting, and each page keeps room for them so they stand on
+   clear paper rather than beside the words. */
+.home-sheet .flower-bed {
+  --bed: clamp(58px, 5.4vw, 86px);
+}
+.home-gun-bed {
+  --bed-inset: 2.5%;
+}
+.home-cheetahs-bed {
+  --bed-inset: 2.5%;
+}
+.home-retail-bed {
+  --bed-inset: calc(var(--margin-w) + 2%);
+}
+.home-editorial #characters.home-object-study {
+  padding-bottom: clamp(112px, 10.5vw, 168px);
+}
+.home-retail .home-retail-inner {
+  padding-bottom: clamp(150px, 13vw, 210px);
+}
+@media (max-width: 767px) {
+  .home-sheet .flower-bed {
+    --bed: 46px;
+  }
+  .home-editorial #characters.home-object-study {
+    padding-bottom: 92px;
+  }
+  .home-retail .home-retail-inner {
+    padding-bottom: 150px;
+  }
+  /* No painted side margins on a phone, so the bed reaches the edges. */
+  .home-retail-bed {
+    --bed-inset: 3%;
+  }
+}
+
+/* ---------- The close: "Diamonds are made in the rough." ----------
+   The second statement of the page, set at the same size as the Masquerade
+   line so the two bookend the house; its turn in gold, and one diamond
+   catching the light at the end of it. */
+.home-art-direction .finale-line {
+  max-width: 13ch;
+  font-size: clamp(42px, 5.6vw, 88px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.finale-line em {
+  position: relative;
+  color: #dcb86e;
+}
+.finale-glint {
+  position: absolute;
+  top: -0.12em;
+  right: -0.5em;
+  width: 0.42em;
+  height: 0.42em;
+  fill: #fbeccb;
+  filter: drop-shadow(0 0 6px rgb(251 236 203 / 0.65));
+  opacity: 0;
+  transform: scale(0.3) rotate(0deg);
+  animation: finale-glint 7s cubic-bezier(0.22, 1, 0.36, 1) 1.5s infinite;
+}
+@keyframes finale-glint {
+  0%, 78% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  86% { opacity: 1; transform: scale(1) rotate(45deg); }
+  96%, 100% { opacity: 0; transform: scale(0.4) rotate(90deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finale-glint {
+    animation: none;
+    opacity: 0.85;
+    transform: scale(0.7);
+  }
+}
+@media (max-width: 767px) {
+  .home-art-direction .finale-line {
+    font-size: clamp(36px, 10.4vw, 46px);
+  }
 }

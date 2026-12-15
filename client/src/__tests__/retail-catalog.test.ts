@@ -7,6 +7,7 @@ import {
   PRODUCTS,
   RETAIL_PRODUCTS,
   productForSlug,
+  retiredSlugTarget,
 } from "../data/retailCatalog";
 import Retail from "../pages/Retail";
 
@@ -22,12 +23,17 @@ describe("Retail availability", () => {
     );
   });
 
+  it("sends retired preview addresses to the live pieces", () => {
+    expect(retiredSlugTarget("preview-amber-round")).toBe("savanah");
+    expect(retiredSlugTarget("darbar")).toBeUndefined();
+  });
+
   it("leaves unknown product URLs unresolved", () => {
     expect(productForSlug("unknown-piece")).toBeUndefined();
     expect(productForSlug(undefined)).toBeUndefined();
   });
 
-  it("shows a labelled catalogue preview while there are no approved online items", () => {
+  it("sells the four Treasury pieces online", () => {
     const html = renderToStaticMarkup(
       createElement(
         Router,
@@ -35,12 +41,12 @@ describe("Retail availability", () => {
         createElement(CartProvider, { children: createElement(Retail) })
       )
     );
-    expect(html).toContain('href="/contact?interest=retail"');
-    expect(html).toContain('href="/product/preview-amber-round"');
-    expect(html).toContain(">Green signet ring</h2>");
-    expect(html).toContain('href="/product/preview-drop-necklace"');
-    expect(html).toContain("Pieces and prices are illustrative.");
-    expect(html).not.toMatch(/add to bag|href="\/cart"/i);
+    expect(html).toContain('href="/product/savanah"');
+    expect(html).toContain(">Zumurrud</h2>");
+    expect(html).toContain('href="/product/atrium"');
+    expect(html).toMatch(/add to bag/i);
+    expect(html).toContain('href="/cart"');
+    expect(html).not.toMatch(/catalogue preview|illustrative|preview-amber/i);
     expect(html).not.toMatch(/double-barrel-01|emerald-signet-ring|15,000/);
   });
 

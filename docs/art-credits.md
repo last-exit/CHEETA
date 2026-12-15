@@ -19,3 +19,12 @@ All homepage art below is in the public domain (CC0), photographed by The Metrop
 ## Hayrat page
 
 Photographs in `client/public/hayrat/` (carpet, folios, glass, silver, carpet piece, ivory wordmark) are Hayrat Fine Arts' own images from https://fine-arts.hayratdubai.com/, used with the family's permission for this tribute. Titles and attributions on the page follow Hayrat's own catalogue text.
+
+## The Masquerade room (homepage)
+The whole room is dressed from a single object, laid out as its own cover is: corner quarter-medallions, pendants and field. The medallion pieces are colour-graded from the original orange toward antique gold.
+
+| File | Work | Source | Licence |
+|---|---|---|---|
+| masquerade-parlour/binding-field.webp | Same binding: a clean stretch of its gold-flowered oxblood field, mirrored into a repeating tile and shaded almost to black on the page | https://www.metmuseum.org/art/collection/search/455074 | CC0 (Met Open Access) |
+| masquerade-parlour/binding-corner.webp | Same binding: a quarter of its central medallion, cut out along the gold rim | https://www.metmuseum.org/art/collection/search/455074 | CC0 (Met Open Access) |
+| masquerade-parlour/binding-pendant.webp | Same binding: its upper pendant medallion, cut out along the gold rim | https://www.metmuseum.org/art/collection/search/455074 | CC0 (Met Open Access) |

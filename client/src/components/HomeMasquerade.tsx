@@ -1,9 +1,9 @@
 import { useEffect, useRef } from "react";
-import Ornament from "./Ornament";
 import { Link } from "wouter";
+import { cuspedArchPath, PORTRAIT_ARCH } from "@/lib/palaceGeometry";
+import { responsiveImage } from "@/lib/responsiveImage";
 import FlowerBed from "./FlowerBed";
 import Lace from "./Lace";
-import { cuspedArchPath, PORTRAIT_ARCH } from "@/lib/palaceGeometry";
 
 /** Placeholder campaign portraits until the commissioned photographs arrive. */
 const FIGURES = [
@@ -15,9 +15,9 @@ const FIGURES = [
 const ARCH = cuspedArchPath(PORTRAIT_ARCH);
 
 /**
- * The Masquerade as a dark palace hall. Three masked guests stand in its
- * arches and the visitor carries the only candle: the light follows the
- * pointer, so a face is seen only where one looks. Without a pointer the
+ * The Masquerade as a dark palace hall dressed like a Persian lacquer book
+ * cover. Three masked guests stand in its arches and the visitor carries the
+ * only candle: the light follows the pointer, so a face is seen only where one looks. Without a pointer the
  * candle drifts along the arcade by itself; with reduced motion it stays still.
  */
 export default function HomeMasquerade() {
@@ -83,15 +83,25 @@ export default function HomeMasquerade() {
 
   return (
     <section id="masquerade" className="home-masquerade" data-home-dark="true" aria-labelledby="home-masquerade-title">
-      <Lace hang="down" />
-      <FlowerBed place="above" className="home-gun-bed" />
       <svg width="0" height="0" aria-hidden="true" focusable="false" className="home-defs">
         <clipPath id="masquerade-arch" clipPathUnits="objectBoundingBox">
           <path d={ARCH} />
         </clipPath>
       </svg>
+      <Lace hang="down" />
+      <FlowerBed place="above" planting="b" className="home-gun-bed" />
+      {/* The room is laid out like the cover of a Persian lacquer binding:
+          quarter medallions in the corners and a pendant at the head and
+          foot, all cut from one binding. */}
+      <span className="home-masquerade-binding" aria-hidden="true">
+        <span className="home-masquerade-lachak" data-corner="tl" />
+        <span className="home-masquerade-lachak" data-corner="tr" />
+        <span className="home-masquerade-lachak" data-corner="bl" />
+        <span className="home-masquerade-lachak" data-corner="br" />
+        <span className="home-masquerade-pendant" data-place="top" />
+        <span className="home-masquerade-pendant" data-place="bottom" />
+      </span>
       <div className="home-masquerade-inner" data-editorial-reveal>
-        <Ornament className="room-ornament room-ornament-dark" />
         <h2 id="home-masquerade-title" className="panel-title">
           To see, <em>and not be seen.</em>
         </h2>
@@ -102,7 +112,7 @@ export default function HomeMasquerade() {
           {FIGURES.map(figure => (
             <li key={figure.src} className="home-masquerade-niche" data-place={figure.place}>
               <span className="home-masquerade-opening">
-                <img src={figure.src} alt={figure.alt} loading="lazy" decoding="async" />
+                <img {...responsiveImage(figure.src, "(max-width: 767px) 34vw, 340px")} alt={figure.alt} loading="lazy" decoding="async" />
               </span>
               <svg className="home-masquerade-gilt" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                 <path d={ARCH} vectorEffect="non-scaling-stroke" />

@@ -254,6 +254,10 @@
 }
 
 .product-display-info .retail-product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
   margin-top: 24px;
 }
 

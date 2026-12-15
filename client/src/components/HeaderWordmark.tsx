@@ -4,11 +4,14 @@ import { playMetallicClick } from "@/lib/soundEffects";
 
 interface HeaderWordmarkProps {
   dark?: boolean;
+  /** Fade the mark while a heading or picture sits under it (it returns on keyboard focus). */
+  veiled?: boolean;
   className?: string;
 }
 
 export default function HeaderWordmark({
   dark = false,
+  veiled = false,
   className = "",
 }: HeaderWordmarkProps) {
   const [location] = useLocation();
@@ -45,6 +48,7 @@ export default function HeaderWordmark({
   return (
     <header
       data-visible={isVisible}
+      data-veiled={veiled || undefined}
       aria-hidden={!isVisible}
       className={`house-wordmark fixed top-0 left-0 right-0 z-40 px-6 py-3 sm:py-4 flex items-center justify-center pointer-events-none select-none transition-all duration-500 ease-out ${
         isVisible
@@ -55,7 +59,7 @@ export default function HeaderWordmark({
       <Link
         href="/"
         onClick={handleClick}
-        className="house-wordmark-link pointer-events-auto flex items-center justify-center p-2 rounded-full transition-all duration-500 hover:scale-105 active:scale-95 cursor-pointer focus:outline-none bg-transparent"
+        className="house-wordmark-link pointer-events-auto flex items-center justify-center p-2 rounded-full transition-all duration-500 active:scale-95 cursor-pointer bg-transparent"
         tabIndex={isVisible ? 0 : -1}
         style={{ pointerEvents: isVisible ? "auto" : "none" }}
         aria-label="Cheeta Jewels home"

@@ -13,13 +13,21 @@ export default function Cart() {
   const { cart, updateQuantity, removeFromCart, totalPrice, totalCount } =
     useCart();
   const enquiry = cheetaEmailLink(
-    "Retail enquiry",
+    "Order request",
     [
       "Hello Cheeta Jewels,",
       "",
-      "I’d like to enquire about these Retail pieces:",
+      "I’d like to order these pieces:",
       "",
-      ...cart.map(item => `${item.quantity} × ${item.name} (${item.id})`),
+      ...cart.map(
+        item => `${item.quantity} × ${item.name}, ${item.priceDisplay} each`
+      ),
+      "",
+      `Total: AED ${totalPrice.toLocaleString("en-US")}`,
+      "",
+      "Name:",
+      "Delivery address:",
+      "Phone:",
     ].join("\n")
   );
 
@@ -29,7 +37,7 @@ export default function Cart() {
       <HeaderWordmark />
       <div className="cart-shell relative z-10">
         {/* Back Link */}
-        <div className="mb-6 font-sans lowercase text-[length:var(--house-label-size)]">
+        <div className="mb-6 font-sans text-[length:var(--house-label-size)]">
           <Link
             href="/retail"
             className="group inline-flex min-h-11 items-center gap-2 text-(--house-muted) hover:text-(--house-accent) transition-colors"
@@ -38,13 +46,12 @@ export default function Cart() {
               size={13}
               className="transition-transform group-hover:-translate-x-1"
             />
-            <span>retail</span>
+            <span>Back to retail</span>
           </Link>
         </div>
 
         {/* Header */}
         <Ornament className="page-ornament mb-5" />
-        <p className="house-kicker mb-5">The house</p>
         <header className="mb-8 flex items-baseline justify-between">
           <h1 className="font-serif text-[length:var(--house-heading)] font-normal leading-none tracking-[-0.052em]">
             Bag
@@ -64,7 +71,7 @@ export default function Cart() {
                 href="/retail"
                 className="inline-flex min-h-11 items-center font-sans text-[length:var(--house-label-size)] hover:text-(--house-accent) transition-colors font-medium"
               >
-                Back to Retail →
+                Browse the Treasury
               </Link>
             </div>
           </div>
@@ -168,8 +175,11 @@ export default function Cart() {
                   href={enquiry}
                   className="inline-flex min-h-12 w-full items-center justify-center bg-(--house-ink) px-6 text-(--house-paper) font-sans text-[length:var(--house-label-size)] tracking-wide hover:bg-(--house-accent) transition-colors duration-200"
                 >
-                  Email about these pieces
+                  Send order request
                 </a>
+                <p className="mt-3 text-center font-sans text-[length:var(--house-label-size)] text-(--house-muted)">
+                  The house replies to confirm availability, payment and delivery.
+                </p>
               </div>
             </div>
           </div>

@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import { Link } from "wouter";
-import { ArrowUpRight } from "lucide-react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import MaharajahReferences from "@/components/MaharajahReferences";
 
@@ -73,16 +72,15 @@ export default function HomeObjectStudy() {
       <div className="home-object-stage">
         <header className="home-gun-heading" data-editorial-reveal>
           <h2 id="home-maharajah-title">
-            The Gun <em>Collection</em>
+            The Gun Collection
           </h2>
         </header>
         <MaharajahReferences caption="Maharajah" />
         <Link
           href="/collection/barrel"
-          className="home-campaign-action home-gun-entry"
+          className="house-cartouche home-gun-entry"
         >
-          Explore The Gun Collection
-          <ArrowUpRight size={18} strokeWidth={1.2} aria-hidden="true" />
+          Explore the Gun Collection
         </Link>
       </div>
     </section>

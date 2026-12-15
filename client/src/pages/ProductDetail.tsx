@@ -2,7 +2,6 @@ import { ArrowLeft } from "lucide-react";
 import Ornament from "@/components/Ornament";
 import { Link, Redirect, useParams } from "wouter";
 import { useHistoryState } from "wouter/use-browser-location";
-import AcquisitionButton from "@/components/AcquisitionButton";
 import CheetahBar from "@/components/CheetahBar";
 import HeaderWordmark from "@/components/HeaderWordmark";
 import { InformationFooter } from "@/components/HouseFooter";
@@ -13,7 +12,7 @@ import { useBagConfirmation } from "@/hooks/useBagConfirmation";
 import { playVaultAcquisition } from "@/lib/soundEffects";
 import {
   productForSlug,
-  RETAIL_PREVIEW_PRODUCTS,
+  retiredSlugTarget,
   RETAIL_PRODUCTS,
   type ProductItem,
 } from "@/data/retailCatalog";
@@ -22,6 +21,8 @@ import "./Retail.css";
 
 export default function ProductDetail() {
   const { slug } = useParams<{ slug: string }>();
+  const moved = retiredSlugTarget(slug);
+  if (moved) return <Redirect to={`/product/${moved}`} replace />;
   const product = productForSlug(slug);
   if (!product) return <NotFound />;
   if (product.availability === "showroom")
@@ -34,12 +35,11 @@ export default function ProductDetail() {
 function RetailProduct({ product }: { product: ProductItem }) {
   const { addToCart, totalCount } = useCart();
   const confirmAddedToBag = useBagConfirmation();
-  const preview = product.availability === "preview";
   const state = useHistoryState<{ retailSearch?: string } | null>();
   const retailSearch = new URLSearchParams(state?.retailSearch);
   retailSearch.delete("view");
   retailSearch.set("piece", product.slug);
-  const related = (preview ? RETAIL_PREVIEW_PRODUCTS : RETAIL_PRODUCTS)
+  const related = RETAIL_PRODUCTS
     .filter(item => item.id !== product.id)
     .sort(
       (a, b) =>
@@ -71,11 +71,9 @@ function RetailProduct({ product }: { product: ProductItem }) {
             <ArrowLeft size={17} aria-hidden="true" />
             Back to retail
           </Link>
-          {!preview && (
-            <Link href="/cart" className="retail-contact">
-              Bag ({totalCount})
-            </Link>
-          )}
+          <Link href="/cart" className="retail-contact">
+            Bag ({totalCount})
+          </Link>
         </nav>
 
         <section className="product-display" aria-label="Piece details">
@@ -96,20 +94,14 @@ function RetailProduct({ product }: { product: ProductItem }) {
                 <dd>{product.lens}</dd>
               </div>
             </dl>
-            {preview ? (
-              <>
-                <p className="retail-preview-note">
-                  Catalogue preview. Price is illustrative.
-                </p>
-                <Link href={enquiry} className="house-cartouche">
-                  Enquire about this piece
-                </Link>
-              </>
-            ) : (
-              <div className="retail-product-actions">
-                <AcquisitionButton onClick={handleAdd}>Add to bag</AcquisitionButton>
-              </div>
-            )}
+            <div className="retail-product-actions">
+              <button type="button" className="house-cartouche" onClick={handleAdd}>
+                Add to bag
+              </button>
+              <Link href={enquiry} className="retail-detail-link">
+                Ask about this piece
+              </Link>
+            </div>
           </div>
         </section>
         {related.length > 0 && (

@@ -11,11 +11,7 @@ import RetailGalleryImage from "@/components/RetailGalleryImage";
 import { useCart } from "@/contexts/CartContext";
 import { useBagConfirmation } from "@/hooks/useBagConfirmation";
 import { playVaultAcquisition } from "@/lib/soundEffects";
-import {
-  RETAIL_PREVIEW_PRODUCTS,
-  RETAIL_PRODUCTS,
-  type ProductItem,
-} from "@/data/retailCatalog";
+import { RETAIL_PRODUCTS, type ProductItem } from "@/data/retailCatalog";
 import "./Retail.css";
 
 const categories = [
@@ -24,8 +20,7 @@ const categories = [
   { id: "jewelry", label: "Jewellery" },
 ] as const;
 
-const showingPreview = RETAIL_PRODUCTS.length === 0;
-const catalogue = showingPreview ? RETAIL_PREVIEW_PRODUCTS : RETAIL_PRODUCTS;
+const catalogue = RETAIL_PRODUCTS;
 
 export default function Retail() {
   const { addToCart, totalCount } = useCart();
@@ -123,20 +118,9 @@ export default function Retail() {
       <div className="catalogue-shell house-container">
         <div className="retail-preview-banner">
           <CheetahCrest className="retail-crest" />
-          {showingPreview && (
-            <p className="retail-preview-note">
-              Catalogue preview. Pieces and prices are illustrative.
-            </p>
-          )}
-          {showingPreview ? (
-            <Link href="/contact?interest=retail" className="retail-contact">
-              Retail enquiries
-            </Link>
-          ) : (
-            <Link href="/cart" className="retail-contact">
-              Bag ({totalCount})
-            </Link>
-          )}
+          <Link href="/cart" className="retail-contact">
+            Bag ({totalCount})
+          </Link>
         </div>
         <section className="retail-gallery" id="retail-pieces" aria-label="Retail pieces">
           {filtered.map((product, index) => (
@@ -161,11 +145,9 @@ export default function Retail() {
                   <span className="retail-piece-discover" aria-hidden="true">Discover</span>
                 </div>
               </Link>
-              {!showingPreview && (
-                <AcquisitionButton onClick={() => acquire(product)}>
-                  Add to bag
-                </AcquisitionButton>
-              )}
+              <AcquisitionButton onClick={() => acquire(product)}>
+                Add to bag
+              </AcquisitionButton>
             </article>
           ))}
           {filtered.length === 0 && (

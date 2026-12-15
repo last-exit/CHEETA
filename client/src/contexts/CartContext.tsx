@@ -158,3 +158,8 @@ export function useCart() {
   }
   return context;
 }
+
+/** The bag's piece count for chrome that may render outside a CartProvider. */
+export function useCartCount() {
+  return useContext(CartContext)?.totalCount ?? 0;
+}
