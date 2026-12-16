@@ -133,3 +133,13 @@
     transition: none;
   }
 }
+
+/* "Next" above the link to the other collection. */
+.collection-next-label {
+  margin: 0;
+  font: 400 13px / 1.4 var(--font-sans);
+  color: var(--album-ink-muted);
+}
+.collection-masquerade .collection-next-label {
+  color: color-mix(in srgb, var(--album-paper) 72%, transparent);
+}

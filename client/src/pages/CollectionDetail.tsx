@@ -9,7 +9,6 @@ import MasqueradeCoda from "@/components/MasqueradeCoda";
 import CollectionShowroom from "@/components/CollectionShowroom";
 import { MASQUERADE_CINEMA, cinemaPreview } from "@/lib/masqueradeCinema";
 import GunCampaign from "@/components/GunCampaign";
-import GunArchitecture from "@/components/GunArchitecture";
 import CollectionCampaign from "@/components/CollectionCampaign";
 import { HouseFooter } from "@/components/HouseFooter";
 import CheetahBar from "@/components/CheetahBar";
@@ -137,9 +136,7 @@ function ActiveCollection({ id }: { id: "barrel" | "masquerade" }) {
     <main
       ref={page}
       className={`collection-page collection-${collection.id}`}
-      data-compact-ending={collection.id === "barrel"}
     >
-      {collection.id === "barrel" && <GunArchitecture />}
       <CheetahBar tone={cinematic || lightPaw ? "light" : "dark"} />
       <HeaderWordmark dark={cinematic || lightMonogram} />
       {!cinematic && (
@@ -174,6 +171,7 @@ function ActiveCollection({ id }: { id: "barrel" | "masquerade" }) {
         className="collection-next house-container"
         aria-label="Next collection"
       >
+        <p className="collection-next-label">Next</p>
         <Link
           href={`/collection/${collection.nextId}`}
           className="house-cartouche"

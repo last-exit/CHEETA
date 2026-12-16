@@ -28,3 +28,17 @@ The whole room is dressed from a single object, laid out as its own cover is: co
 | masquerade-parlour/binding-field.webp | Same binding: a clean stretch of its gold-flowered oxblood field, mirrored into a repeating tile and shaded almost to black on the page | https://www.metmuseum.org/art/collection/search/455074 | CC0 (Met Open Access) |
 | masquerade-parlour/binding-corner.webp | Same binding: a quarter of its central medallion, cut out along the gold rim | https://www.metmuseum.org/art/collection/search/455074 | CC0 (Met Open Access) |
 | masquerade-parlour/binding-pendant.webp | Same binding: its upper pendant medallion, cut out along the gold rim | https://www.metmuseum.org/art/collection/search/455074 | CC0 (Met Open Access) |
+
+## Gun Collection page
+
+Real pieces shown beside Maharajah on `/collection/barrel`. All are public domain (CC0) under The Metropolitan Museum of Art's Open Access policy, downloaded from the Met's collection API and resized to WebP. `matchlock-lock.webp` is a crop of the first gun.
+
+| File | Work | Met record | Credit line | Licence |
+|---|---|---|---|---|
+| gun/lineage/matchlock-lahore*.webp, matchlock-lock.webp | *Matchlock Gun*, Indian, Rajasthan or Lahore, late 18th–early 19th century. 36.25.2153 | https://www.metmuseum.org/art/collection/search/30594 | Bequest of George C. Stone, 1935 | CC0 |
+| gun/lineage/matchlock-gwalior*.webp | *Matchlock Gun*, Indian, Rajasthan, possibly Gwalior, late 18th–19th century. 33.28.2 | https://www.metmuseum.org/art/collection/search/32138 | Rogers Fund, 1933 | CC0 |
+| gun/lineage/shah-jahan-cheetahs*.webp | *Shah Jahan Hunting Blackbuck with Trained Cheetahs*, Rajasthan, Udaipur, 1710–15. 2019.445.2 | https://www.metmuseum.org/art/collection/search/38048 | Gift of Cynthia Hazen Polsky, in celebration of the Museum’s 150th Anniversary, 2019 | CC0 |
+| gun/lineage/amar-singh-riding*.webp | *Maharana Amar Singh II Riding a Jodhpur Horse*, Rajasthan, Udaipur, about 1700–1710. 2002.177 | https://www.metmuseum.org/art/collection/search/64891 | Cynthia Hazen Polsky and Leon B. Polsky Fund, 2002 | CC0 |
+| gun/lineage/powder-flask-deccan*.webp | *Powder Flask*, Indian, possibly Deccan, 17th century. 2009.469 | https://www.metmuseum.org/art/collection/search/35674 | Purchase, Arthur Ochs Sulzberger Gift, 2009 | CC0 |
+| gun/lineage/primer-rajasthan*.webp | *Primer*, Indian, Rajasthan, 18th century. 36.25.2375 | https://www.metmuseum.org/art/collection/search/30471 | Bequest of George C. Stone, 1935 | CC0 |
+| gun/lineage/shield-hunting*.webp | *Shield with Hunting and Landscape Vignettes*, India, second half 17th century. 1976.176.3 | https://www.metmuseum.org/art/collection/search/452815 | Fletcher Fund, 1976 | CC0 |

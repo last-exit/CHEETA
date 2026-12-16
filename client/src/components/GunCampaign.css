@@ -1,58 +1,206 @@
+/*
+ * The Gun Collection: Maharajah beside the real pieces it descends from.
+ * Museum photographs are shown as they were taken, with museum labels; the
+ * guns lie full width in vitrines; each pairing sets an old piece against
+ * Maharajah on an uneven grid, never as two equal boxes.
+ */
 .gun-exhibition {
+  --gun-rhythm: clamp(72px, 8vw, 128px);
   background: transparent;
+  padding-bottom: var(--gun-rhythm);
 }
+
+/* ---------- The title ---------- */
 .gun-introduction {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 20px 48px;
-  padding-block: 42px;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  align-items: end;
+  gap: 24px clamp(32px, 6vw, 96px);
+  padding-block: clamp(56px, 7vw, 112px) clamp(40px, 5vw, 72px);
 }
 .gun-introduction h1 {
-  font: 400 clamp(30px, 2.8vw, 40px) / 1.12 var(--font-serif);
-  letter-spacing: -0.035em;
+  margin: 0;
+  font: 400 clamp(64px, 9.4vw, 150px) / 0.86 var(--font-serif);
+  letter-spacing: -0.05em;
+  color: var(--album-ink);
+  text-wrap: balance;
+}
+.gun-introduction h1 span {
+  display: block;
+  padding-left: 0.9em;
+  color: var(--album-maroon);
 }
 .gun-introduction p {
-  max-width: 30ch;
-  font-size: 16px;
-  line-height: 1.65;
+  max-width: 34ch;
+  margin: 0 0 0.6em;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--album-ink-muted);
+  text-wrap: pretty;
+}
+
+/* ---------- Museum labels ---------- */
+.gun-label {
+  display: grid;
+  gap: 2px;
+  margin-top: 14px;
+  font: 400 13px / 1.45 var(--font-sans);
   color: var(--album-ink-muted);
 }
-.gun-frame-detail {
-  display: grid;
-  grid-template-columns: minmax(0, 406px) minmax(0, 1fr);
-  align-items: center;
-  gap: 22px clamp(28px, 5vw, 72px);
-  max-width: 840px;
-  padding-block: var(--album-section) clamp(12px, 3vw, 40px);
+.gun-label-title {
+  font: 400 17px / 1.25 var(--font-serif);
+  letter-spacing: -0.01em;
+  color: var(--album-ink);
 }
-.gun-frame-detail-image {
-  position: relative;
-  aspect-ratio: 3 / 2;
+.gun-label a {
+  width: fit-content;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--album-ink-muted) 45%, transparent);
+  text-underline-offset: 3px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+.gun-label a:hover {
+  color: var(--album-maroon);
+  text-decoration-color: currentColor;
+}
+
+/* ---------- The vitrines: a gun the full width of the screen ---------- */
+.gun-vitrine {
+  margin: 0 0 var(--gun-rhythm);
+}
+.gun-vitrine-case {
+  height: clamp(220px, 30vw, 520px);
   overflow: hidden;
-  background: color-mix(in srgb, var(--album-paper) 70%, var(--album-night));
+  outline-offset: -4px;
 }
-.gun-frame-detail-image img {
-  position: absolute;
-  top: -30%;
-  left: -88%;
-  width: 312%;
+.gun-vitrine-case img {
+  display: block;
+  width: 100%;
+  height: 100%;
   max-width: none;
+  object-fit: cover;
+  object-position: 50% 52%;
+}
+.gun-vitrine-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+.gun-vitrine-hint {
+  display: none;
+}
+/* The gun slides into its case as the band comes into view. */
+@supports (animation-timeline: view()) {
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .gun-vitrine-case img {
+      animation: gun-into-case linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@keyframes gun-into-case {
+  from {
+    translate: 16% 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+/* ---------- Pairings ---------- */
+.gun-pair {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  gap: 28px clamp(20px, 3vw, 44px);
+  margin-bottom: var(--gun-rhythm);
+}
+.gun-pair-title {
+  grid-column: 1 / -1;
+  margin: 0 0 clamp(4px, 1vw, 16px);
+  font: 400 clamp(36px, 4.4vw, 68px) / 1 var(--font-serif);
+  letter-spacing: -0.04em;
+  color: var(--album-ink);
+}
+.gun-pair figure,
+.gun-kit figure {
+  margin: 0;
+}
+.gun-pair img,
+.gun-kit img {
+  display: block;
+  width: 100%;
   height: auto;
 }
-.gun-frame-detail h2 {
-  font: 400 clamp(26px, 3vw, 38px) / 1.12 var(--font-serif);
-  letter-spacing: -0.035em;
+
+/* Two barrels: the matchlock's gilt lock, and Maharajah's barrel hinges. */
+.gun-pair-barrels .gun-detail:first-of-type {
+  grid-column: 1 / span 8;
 }
-.gun-frame-detail figcaption p {
-  margin-top: 10px;
-  color: var(--album-ink-muted);
-  font-size: 15px;
-  line-height: 1.5;
+.gun-pair-barrels .gun-detail-frame {
+  grid-column: 9 / -1;
+  align-self: end;
 }
+/* Close on the frame: the octagons and the two small barrels at each temple. */
+.gun-detail-crop {
+  aspect-ratio: 5 / 3;
+  overflow: hidden;
+}
+.gun-detail-crop img {
+  height: 100% !important;
+  object-fit: cover;
+  object-position: 50% 82%;
+  scale: 1.9;
+  transform-origin: 50% 80%;
+}
+
+/* The hunt: the painting large, Maharajah beside it, lower. */
+.gun-pair-hunt .gun-plate-painting {
+  grid-column: 1 / span 8;
+}
+.gun-pair-hunt .gun-portrait {
+  grid-column: 9 / -1;
+  margin-bottom: clamp(0px, 6vw, 96px);
+}
+.gun-pair-hunt .gun-portrait img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 62% 30%;
+}
+
+/* The ride: the Rajput rider upright, the horseback film wide beside him. */
+.gun-pair-ride .gun-plate-painting {
+  grid-column: 1 / span 4;
+}
+.gun-pair-ride .gun-portrait-wide {
+  grid-column: 6 / -1;
+  align-self: center;
+}
+
+/* ---------- The hunting kit ---------- */
+.gun-kit {
+  display: grid;
+  grid-template-columns: 5fr 3fr 4fr;
+  align-items: end;
+  gap: 28px clamp(20px, 3vw, 44px);
+  margin-bottom: var(--gun-rhythm);
+}
+.gun-kit .gun-pair-title {
+  grid-column: 1 / -1;
+}
+
+/* ---------- The collector's case keeps its own room ---------- */
+.gun-case-room {
+  margin-bottom: var(--gun-rhythm);
+}
+
+/* ---------- Design references ---------- */
 .gun-design-references {
-  max-width: 840px;
-  padding-block: clamp(8px, 3vw, 36px) 0;
+  padding-block: 0;
+  margin-bottom: var(--gun-rhythm);
 }
 .gun-design-references summary {
   display: flex;
@@ -74,6 +222,7 @@
 }
 .gun-design-references summary svg {
   flex: 0 0 auto;
+  transition: transform 200ms ease;
 }
 .gun-design-references[open] summary svg {
   transform: rotate(180deg);
@@ -85,24 +234,95 @@
   font-size: 15px;
   line-height: 1.5;
 }
+
+/* ---------- The close: one invitation, then the next collection ---------- */
+.gun-exhibition .collection-showroom {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding-block: clamp(32px, 5vw, 72px) clamp(16px, 2vw, 24px);
+  text-align: center;
+}
+.gun-exhibition .collection-showroom h2 {
+  margin: 0;
+  font: 400 clamp(44px, 6vw, 96px) / 0.95 var(--font-serif);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.gun-exhibition .collection-showroom p {
+  margin: 0;
+  color: var(--album-ink-muted);
+}
+.gun-exhibition .collection-showroom-link {
+  margin-top: 10px;
+}
+.collection-page.collection-barrel .collection-next {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding-block: 0 clamp(32px, 4vw, 56px);
+  text-align: center;
+}
+.collection-page.collection-barrel .collection-next h2 {
+  margin: 0;
+}
+
+/* ---------- Phones ---------- */
 @media (max-width: 767px) {
   .gun-introduction {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    padding-block: 26px 28px;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 40px 32px;
   }
   .gun-introduction h1 {
-    font-size: clamp(28px, 6.3vw, 38px);
-    line-height: 1.05;
+    font-size: clamp(52px, 17vw, 76px);
+  }
+  .gun-introduction h1 span {
+    padding-left: 0.6em;
   }
   .gun-introduction p {
-    max-width: 36ch;
+    font-size: 16px;
   }
-  .gun-frame-detail {
+  /* Run a thumb along the barrel. */
+  .gun-vitrine-case {
+    height: 64vw;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .gun-vitrine-case::-webkit-scrollbar {
+    display: none;
+  }
+  .gun-vitrine-case img {
+    width: 280vw;
+    object-fit: cover;
+  }
+  .gun-vitrine-hint {
+    display: block;
+    flex: none;
+    margin-top: 14px;
+    font: 400 13px / 1.45 var(--font-sans);
+    color: var(--album-ink-muted);
+  }
+  .gun-pair,
+  .gun-kit {
     grid-template-columns: minmax(0, 1fr);
   }
-  .gun-frame-detail-image {
-    width: min(100%, 406px);
+  .gun-pair > *,
+  .gun-pair-hunt .gun-portrait {
+    grid-column: 1 / -1 !important;
+    margin-bottom: 0;
+  }
+  .gun-pair-hunt .gun-portrait,
+  .gun-pair-barrels .gun-detail-frame {
+    width: 72%;
+    justify-self: end;
+  }
+  .gun-pair-ride .gun-plate-painting {
+    width: 78%;
+  }
+  .gun-kit .gun-plate:nth-of-type(2) {
+    width: 60%;
+    justify-self: end;
   }
 }

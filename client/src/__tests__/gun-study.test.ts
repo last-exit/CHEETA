@@ -26,26 +26,28 @@ const campaign = () =>
   );
 
 describe("Gun campaign", () => {
-  it("offers optional design references after the collector’s case and before the showroom", () => {
+  it("sets Maharajah beside its real lineage, then the case, the references and the showroom", () => {
     const markup = campaign();
     expect(markup.match(/<video\b/g)).toHaveLength(2);
     expect(markup.match(/class="collection-film"/g)).toHaveLength(1);
     expect(markup).not.toContain('class="campaign-motion-chapter"');
     const film = markup.indexOf('class="collection-film"');
+    const barrel = markup.indexOf('data-campaign-chapter="the-barrel"');
     const study = markup.indexOf('id="collectors-case"');
     const detail = markup.indexOf('data-campaign-chapter="frame-detail"');
     const references = markup.indexOf(
       'data-campaign-chapter="design-references"'
     );
     const closing = markup.indexOf('data-campaign-chapter="the-showroom"');
-    expect(film).toBeLessThan(study);
+    expect(film).toBeLessThan(barrel);
+    expect(barrel).toBeLessThan(study);
     expect(study).toBeLessThan(detail);
     expect(detail).toBeLessThan(references);
     expect(references).toBeLessThan(closing);
     expect(markup).toMatch(
       /<details\b[^>]*data-campaign-chapter="design-references"[^>]*>/
     );
-    expect(markup).not.toMatch(/<details\b[^>]*\sopen(?=[\s=>])/);
+    expect(markup).toMatch(/<details\b[^>]*\sopen(?=[\s=>])/);
     expect(markup).toMatch(/<summary\b[^>]*>Design references/);
     expect(markup).toContain("Maharajah");
     expect(markup).not.toContain("Eisa Saidi");
@@ -53,7 +55,7 @@ describe("Gun campaign", () => {
     expect(closing).toBeLessThan(markup.indexOf('id="collection-next"'));
     expect(markup).toContain("See Maharajah in person");
     expect(markup).toMatch(
-      /href="\/contact\?collection=barrel"[^>]*>Arrange a showroom visit/
+      /href="\/contact\?collection=barrel"[^>]*>Book a visit/
     );
     expect(markup).not.toContain("maharajah-front-v2.webp");
     expect(markup).toContain("/stills/barrel-founder-portrait-2.jpg");
@@ -67,6 +69,10 @@ describe("Gun campaign", () => {
     expect(markup).not.toContain("acquire");
     expect(markup).not.toContain("15,000");
     expect(markup).toContain("/collection/masquerade");
+    // The lineage is real: museum photographs with their museum records.
+    expect(markup).toContain("/gun/lineage/matchlock-lahore.webp");
+    expect(markup).toContain("Shah Jahan Hunting Blackbuck with Trained Cheetahs");
+    expect(markup).toContain("https://www.metmuseum.org/art/collection/search/30594");
   });
 
   it("keeps the open case and showroom invitation available with reduced motion", () => {
