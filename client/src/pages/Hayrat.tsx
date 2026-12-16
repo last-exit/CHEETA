@@ -1,4 +1,5 @@
 import { useRef, type ReactNode } from "react";
+import { AlbumPage, AlbumRoom } from "@/components/AlbumPage";
 import { Link } from "wouter";
 import { InformationFooter } from "@/components/HouseFooter";
 import CheetahBar from "@/components/CheetahBar";
@@ -95,6 +96,8 @@ export default function Hayrat() {
       </section>
 
       {/* A whole painting as the world, the gallery's words floating on it. */}
+      <AlbumPage seam>
+      <AlbumRoom variant="night" className="hayrat-wall" aria-label="The gallery">
       <section className="hayrat-world" aria-labelledby="hayrat-world-title">
         <div className="hayrat-world-panel">
           <img
@@ -230,8 +233,10 @@ export default function Hayrat() {
           </a>
         </div>
       </section>
+      </AlbumRoom>
+      </AlbumPage>
 
-      <InformationFooter lace={false} />
+      <InformationFooter />
     </main>
   );
 }

@@ -103,10 +103,11 @@ export default function Home() {
           <HomeCheetahs />
 
           <HomeColophon />
+          <div className="album-page-end" aria-hidden="true" />
         </div>
       </div>
 
-      <HouseFooter lace={false} />
+      <HouseFooter />
     </main>
   );
 }

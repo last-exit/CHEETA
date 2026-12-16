@@ -1,4 +1,5 @@
 import { ArrowLeft } from "lucide-react";
+import { AlbumPage } from "@/components/AlbumPage";
 import Ornament from "@/components/Ornament";
 import { Link, Redirect, useParams } from "wouter";
 import { useHistoryState } from "wouter/use-browser-location";
@@ -60,7 +61,7 @@ function RetailProduct({ product }: { product: ProductItem }) {
       <CheetahBar />
       <HeaderWordmark />
 
-      <div className="album-page">
+      <AlbumPage>
         <img className="house-flower product-flower-iris" src="/mughal/flower-iris.webp" alt="" decoding="async" />
       <div className="catalogue-shell house-container">
         <nav className="product-breadcrumb" aria-label="Retail navigation">
@@ -127,7 +128,7 @@ function RetailProduct({ product }: { product: ProductItem }) {
           </section>
         )}
       </div>
-      </div>
+      </AlbumPage>
       <InformationFooter />
     </main>
   );

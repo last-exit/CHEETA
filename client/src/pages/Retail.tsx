@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { AlbumPage } from "@/components/AlbumPage";
 import ArcText from "@/components/ArcText";
 import CheetahCrest from "@/components/CheetahCrest";
 import { Link, useSearchParams } from "wouter";
-import Lace from "@/components/Lace";
 import AcquisitionButton from "@/components/AcquisitionButton";
 import CheetahBar from "@/components/CheetahBar";
 import HeaderWordmark from "@/components/HeaderWordmark";
@@ -113,8 +113,7 @@ export default function Retail() {
         </span>
       </header>
 
-      <div className="album-page">
-        <Lace hang="up" />
+      <AlbumPage seam>
       <div className="catalogue-shell house-container">
         <div className="retail-preview-banner">
           <CheetahCrest className="retail-crest" />
@@ -155,7 +154,7 @@ export default function Retail() {
           )}
         </section>
       </div>
-      </div>
+      </AlbumPage>
       <InformationFooter />
     </main>
   );

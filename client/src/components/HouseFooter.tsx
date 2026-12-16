@@ -42,8 +42,8 @@ export function InformationLinks() {
   );
 }
 
-export function InformationFooter({ lace = true }: { lace?: boolean }) {
-  return <HouseFooter compact lace={lace} />;
+export function InformationFooter() {
+  return <HouseFooter compact />;
 }
 
 /**
@@ -53,22 +53,15 @@ export function InformationFooter({ lace = true }: { lace?: boolean }) {
  */
 export function HouseFooter({
   compact = false,
-  lace = true,
 }: {
-  /** The paper's lace edge and a fallen rose over the join; off after a dark room. */
-  lace?: boolean;
   /** Kept for existing callers; the footer is always the dark close now. */
   inverse?: boolean;
   compact?: boolean;
 }) {
   return (
-    <footer className={compact ? "information-footer" : "house-footer"} data-lace={lace}>
-      {lace && (
-        <>
-          <Lace hang="down" />
-          <FlowerBed place="above" />
-        </>
-      )}
+    <footer className={compact ? "information-footer" : "house-footer"} data-lace="true">
+      <Lace hang="down" />
+      <FlowerBed place="above" />
       <div className="house-container house-footer-inner">
         <CheetahCrest />
         <Link href="/" className="house-footer-signature" aria-label="Cheeta Jewels home">

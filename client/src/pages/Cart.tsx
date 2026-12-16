@@ -1,4 +1,5 @@
 import NumberFlow from "@number-flow/react";
+import { AlbumPage } from "@/components/AlbumPage";
 import Ornament from "@/components/Ornament";
 import { ArrowLeft, Minus, Plus, Trash2 } from "lucide-react";
 import { Link } from "wouter";
@@ -35,6 +36,7 @@ export default function Cart() {
     <main className="cart-page relative min-h-screen w-full overflow-hidden">
       <CheetahBar />
       <HeaderWordmark />
+      <AlbumPage>
       <div className="cart-shell relative z-10">
         {/* Back Link */}
         <div className="mb-6 font-sans text-[length:var(--album-label)]">
@@ -185,6 +187,7 @@ export default function Cart() {
           </div>
         )}
       </div>
+      </AlbumPage>
       <InformationFooter />
     </main>
   );

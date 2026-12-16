@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { AlbumPage, AlbumRoom } from "@/components/AlbumPage";
 import { Link, Redirect, useParams } from "wouter";
 import CampaignImageDialog from "@/components/CampaignImageDialog";
 import MasqueradeCampaign from "@/components/MasqueradeCampaign";
@@ -133,6 +134,22 @@ function ActiveCollection({ id }: { id: "barrel" | "masquerade" }) {
     };
   }, [collection.id, cinematic]);
 
+  const nextCollection = (
+    <nav
+      id="collection-next"
+      className="collection-next house-container"
+      aria-label="Next collection"
+    >
+      <Link
+        href={`/collection/${collection.nextId}`}
+        className="house-cartouche"
+        data-tone={collection.id === "masquerade" ? "gold" : undefined}
+      >
+        <h2>{collectionTitle(next?.title ?? collection.nextName)}</h2>
+      </Link>
+    </nav>
+  );
+
   return (
     <main
       ref={page}
@@ -148,41 +165,33 @@ function ActiveCollection({ id }: { id: "barrel" | "masquerade" }) {
         </div>
       )}
 
-      {cinematic ? (
-        <MasqueradeCinema key={`${collection.id}-cinema`} />
-      ) : collection.id === "masquerade" ? (
-        <MasqueradeCampaign
-          key={collection.id}
-          collection={collection}
-          inspect={setActivePhotograph}
-        />
-      ) : (
-        <GunCampaign key={collection.id} />
-      )}
+      {cinematic && <MasqueradeCinema key={`${collection.id}-cinema`} />}
 
-      {cinematic && (
-        <>
-          <MasqueradeSculpture />
-          <MasqueradeArcade />
-          <MasqueradeCoda />
-          <CollectionShowroom collection="masquerade" tone="gold" />
-        </>
-      )}
-
-      <nav
-        id="collection-next"
-        className="collection-next house-container"
-        aria-label="Next collection"
-      >
-        <Link
-          href={`/collection/${collection.nextId}`}
-          className="house-cartouche"
-          data-tone={collection.id === "masquerade" ? "gold" : undefined}
-        >
-          <h2>{collectionTitle(next?.title ?? collection.nextName)}</h2>
-        </Link>
-      </nav>
-      <HouseFooter lace={!cinematic} />
+      <AlbumPage seam>
+        {cinematic ? (
+          <AlbumRoom variant="night" className="masquerade-wall" aria-label="The Masquerade">
+            <MasqueradeSculpture />
+            <MasqueradeArcade />
+            <MasqueradeCoda />
+            <CollectionShowroom collection="masquerade" tone="gold" />
+            {nextCollection}
+          </AlbumRoom>
+        ) : (
+          <>
+            {collection.id === "masquerade" ? (
+              <MasqueradeCampaign
+                key={collection.id}
+                collection={collection}
+                inspect={setActivePhotograph}
+              />
+            ) : (
+              <GunCampaign key={collection.id} />
+            )}
+            {nextCollection}
+          </>
+        )}
+      </AlbumPage>
+      <HouseFooter />
       {activePhotograph !== null && (
         <CampaignImageDialog
           key={`${collection.id}-photographs`}

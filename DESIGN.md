@@ -130,14 +130,26 @@ No other dividers: no plain rules, no one-off ornaments, no gradients as divider
 
 ### The page shell
 
-Every route, legal pages, contact, bag and 404 included, is a leaf of the album:
+Every route is built the same way (`client/src/components/AlbumPage.tsx`):
 
-- `paper` rooms: zar-afshan paper inside the painted margins.
-- `night` rooms (Masquerade, Hayrat, closing rooms): their own dark wall and
-  texture, inside the same margins and seams, so they read as a dark page of the
-  same album.
-- Every page ends the same way: flower corners, lace seam, gold diamond, the dark
-  footer.
+1. At most **one full-width opening**: the film or painting a page opens on
+   (the homepage film, the `/retail` garden, the Gun and Masquerade films, the
+   Philosophy, Founder and Hayrat covers). Pages without one start straight in
+   the album.
+2. **`<AlbumPage>`**, the leaf: zar-afshan paper between the painted side
+   margins (top and bottom friezes on a phone). `seam` puts the lace and its
+   gold clasp on its top edge when an opening sits above it. Everything after
+   the opening goes in here.
+3. **`<AlbumRoom variant="paper" | "night">`** inside the leaf. A night room
+   (the Masquerade, Hayrat, the 404, the film stills) keeps its own dark wall
+   (`masquerade-wall`, `hayrat-wall`, ...) inside the same margins. It sets
+   `--album-ground` to night and its text to paper; the colour tokens keep
+   their values, so gilt and gradients read the same in every room.
+4. The leaf always ends in a band of paper, then **the one footer**: flowers on
+   that paper, the lace seam with the gold diamond, the dark close.
+
+The homepage keeps its own sheet laid over the garden painting (the
+reference), and its sheet ends in the same band of paper.
 
 ### Chrome
 

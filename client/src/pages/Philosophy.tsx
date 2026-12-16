@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import Lace from "@/components/Lace";
+import { AlbumPage } from "@/components/AlbumPage";
 import Ornament from "@/components/Ornament";
 import { Link } from "wouter";
 import CheetahBar from "@/components/CheetahBar";
@@ -38,12 +38,12 @@ export default function Philosophy() {
         </div>
       </header>
 
+      <AlbumPage seam>
       <section
         id="wearable-art"
         className="philosophy-essay"
         aria-labelledby="vintage-revival-title"
       >
-        <Lace hang="up" />
         <div className="philosophy-spread house-container">
           <div className="philosophy-spread-opening">
             <div className="philosophy-title">
@@ -157,6 +157,7 @@ export default function Philosophy() {
           . Materials, lighting and presentation adapted for Cheeta Jewels.
         </p>
       </details>
+      </AlbumPage>
       <HouseFooter />
     </main>
   );

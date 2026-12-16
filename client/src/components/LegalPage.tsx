@@ -4,6 +4,7 @@
  * accessibility, and contact.
  */
 import { motion } from "framer-motion";
+import { AlbumPage } from "@/components/AlbumPage";
 import Ornament from "@/components/Ornament";
 import { Link } from "wouter";
 import { InformationFooter } from "@/components/HouseFooter";
@@ -25,14 +26,15 @@ export default function LegalPage({
   lastUpdated = "September 2026",
 }: LegalPageProps) {
   return (
-    <main className="legal-page relative w-full min-h-screen bg-(--album-ground) text-(--album-ink) selection:bg-(--album-ink) selection:text-(--album-paper) pt-20 md:pt-24 overflow-hidden">
+    <main className="legal-page relative w-full min-h-screen bg-(--album-ground) text-(--album-ink) selection:bg-(--album-ink) selection:text-(--album-paper) overflow-hidden">
       {/* Floating Transparent Cheetah Bar */}
       <CheetahBar dark={false} />
 
       {/* Centered Transparent CHEETA JEWELS Header Wordmark */}
       <HeaderWordmark dark={false} />
 
-      <article className="relative z-10 max-w-3xl mx-auto px-6 md:px-10 py-16 md:py-24">
+      <AlbumPage>
+      <article className="relative z-10 max-w-3xl mx-auto px-6 md:px-10 pt-36 pb-16 md:pt-48 md:pb-24">
         <Ornament className="legal-ornament legal-ornament-top mb-6" />
         <p className="house-kicker mb-6">The house</p>
         {/* Title */}
@@ -81,6 +83,7 @@ export default function LegalPage({
           </Link>
         </div>
       </article>
+      </AlbumPage>
       <InformationFooter />
     </main>
   );

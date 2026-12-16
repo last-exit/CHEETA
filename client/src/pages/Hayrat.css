@@ -23,6 +23,15 @@
   background-color: var(--wall);
   color: var(--ivory);
 }
+/* The gallery is a night room of the album: the carpet under a night wash,
+   inside the same painted margins. */
+.hayrat-wall {
+  background:
+    linear-gradient(color-mix(in srgb, var(--album-night) 88%, transparent), color-mix(in srgb, var(--album-night) 88%, transparent)),
+    url("/hayrat/carpet.webp") 50% 0 / 1500px auto repeat fixed;
+  background-color: var(--wall);
+  color: var(--ivory);
+}
 .hayrat-page figure,
 .hayrat-page blockquote {
   margin: 0;

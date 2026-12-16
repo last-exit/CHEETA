@@ -24,6 +24,13 @@ body:has(.masquerade-cinema) {
     url("/mughal/velvet-rows.webp") 50% 0 / max(100%, 900px) auto repeat-y;
   background-color: var(--album-night);
 }
+/* The room inside the album carries the same velvet wall. */
+.masquerade-wall {
+  background:
+    linear-gradient(color-mix(in srgb, var(--album-night) 90%, transparent), color-mix(in srgb, var(--album-night) 90%, transparent)),
+    url("/mughal/velvet-rows.webp") 50% 0 / max(100%, 900px) auto repeat-y;
+  background-color: var(--album-night);
+}
 html:has(.masquerade-cinema) {
   scrollbar-color: color-mix(in srgb, var(--album-ink-muted) 80%, var(--album-maroon)) var(--album-night);
 }

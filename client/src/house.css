@@ -522,6 +522,37 @@ body::after {
     transform: scaleY(-1);
   }
 }
+/* The leaf carries its own paper, so it reads the same on a page whose
+   ground is dark (Hayrat, the Masquerade, the 404). */
+.album-page {
+  background-color: var(--album-paper);
+  background-image: url("/mughal/zar-afshan.svg"), url("/brand/folio/paper.svg");
+  background-size: 360px 360px, 240px 240px;
+}
+/* The band of paper that closes every leaf, where the footer's flowers grow. */
+.album-page-end {
+  height: clamp(104px, 10vw, 150px);
+}
+@media (max-width: 767px) {
+  .album-page-end {
+    height: 40px;
+  }
+}
+/* A night room: a dark page of the same album, inside the same margins.
+   Its ground turns to night and its text to paper; each page gives it its
+   own wall. The colour tokens keep their values, so gilt and gradients drawn
+   from them read the same in every room. */
+/* A room holds its contents' margins, so its wall starts where it does. */
+.album-room {
+  display: flow-root;
+}
+.album-room[data-room="night"] {
+  --album-ground: var(--album-night);
+  position: relative;
+  background-color: var(--album-night);
+  color: var(--album-paper);
+}
+
 /* Short pages still end in the room: the footer sits at the bottom of the screen. */
 .cart-page,
 .legal-page {
@@ -660,14 +691,36 @@ body::after {
     display: none;
   }
 }
-/* Album pages keep their beds off the painted margins. */
-:is(.retail-page, .product-page) .information-footer .flower-bed {
+/* After a leaf of the album, the close sits straight on the leaf's paper
+   band, and its flowers grow there, off the painted margins. */
+main:has(.album-page) :is(.house-footer, .information-footer),
+.home-page .house-footer {
+  margin-top: 0;
+}
+main:has(.album-page) :is(.house-footer, .information-footer) .flower-bed {
   --bed-inset: calc(clamp(72px, 8.5vw, 140px) + 1.5%);
 }
+.home-page .house-footer .flower-bed {
+  --bed-inset: calc((100% - min(1280px, 100% - 2 * clamp(24px, 6vw, 112px))) / 2 + 1.5%);
+}
 @media (max-width: 767px) {
-  :is(.retail-page, .product-page) .information-footer .flower-bed {
+  main:has(.album-page) :is(.house-footer, .information-footer) .flower-bed,
+  .home-page .house-footer .flower-bed {
     --bed-inset: 2%;
   }
+}
+/* Short pages: the leaf grows to fill the screen, so the close still sits at
+   its foot. */
+:is(.cart-page, .legal-page, .contact-page, .not-found-page):has(> .album-page) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+:is(.cart-page, .legal-page, .contact-page, .not-found-page) > .album-page {
+  flex: 1 0 auto;
+}
+:is(.cart-page, .legal-page) > :has(+ .information-footer > .flower-bed-above).album-page {
+  margin-bottom: 0;
 }
 
 /* The rosette vine over page titles, set to the start of the line. */
