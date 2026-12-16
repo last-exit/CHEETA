@@ -1,5 +1,4 @@
 import { ArrowUpRight } from "lucide-react";
-import { AlbumPage } from "@/components/AlbumPage";
 import Ornament from "@/components/Ornament";
 import { useState } from "react";
 import { Link, useSearchParams } from "wouter";
@@ -66,7 +65,6 @@ export default function Contact() {
     <main className="contact-page">
       <CheetahBar />
       <HeaderWordmark />
-      <AlbumPage>
       <div className="contact-content house-container">
         <header>
           <Ornament className="page-ornament" />
@@ -106,7 +104,6 @@ export default function Contact() {
           </nav>
         )}
       </div>
-      </AlbumPage>
       <InformationFooter />
     </main>
   );

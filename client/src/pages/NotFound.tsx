@@ -1,5 +1,4 @@
 import { Link } from "wouter";
-import { AlbumPage, AlbumRoom } from "@/components/AlbumPage";
 import Ornament from "@/components/Ornament";
 import ArchNiche from "@/components/ArchNiche";
 import CheetahBar from "@/components/CheetahBar";
@@ -16,8 +15,7 @@ export default function NotFound() {
     <main className="not-found-page">
       <CheetahBar tone="light" />
       <HeaderWordmark dark />
-      <AlbumPage>
-      <AlbumRoom variant="night" className="not-found-room" aria-labelledby="not-found-title">
+      <section className="not-found-room" aria-labelledby="not-found-title">
         <div className="not-found-inner house-container">
           <ArchNiche src="/stills/masquerade-still-1.jpg" className="not-found-guest" />
           <div className="not-found-text">
@@ -33,9 +31,8 @@ export default function NotFound() {
         </div>
         <span className="house-flicker" aria-hidden="true" />
         <span className="house-vignette" aria-hidden="true" />
-      </AlbumRoom>
-      </AlbumPage>
-      <InformationFooter />
+      </section>
+      <InformationFooter lace={false} />
     </main>
   );
 }

@@ -2,7 +2,6 @@
  * Origin dossier: Dubai-born, editorially restrained, and centered on Eisa Saidi's living-icon conviction.
  */
 import { motion } from "framer-motion";
-import { AlbumPage } from "@/components/AlbumPage";
 import { useRef } from "react";
 import { Link } from "wouter";
 import { InformationFooter } from "@/components/HouseFooter";
@@ -67,7 +66,6 @@ export default function House() {
         </div>
       </section>
 
-      <AlbumPage seam>
       <section className="bg-(--album-ink) text-(--album-paper)">
         <div className="mx-auto max-w-[var(--album-content)]">
           <div className="founder-grid">
@@ -161,7 +159,6 @@ export default function House() {
           </Link>
         </div>
       </footer>
-      </AlbumPage>
       <InformationFooter />
     </main>
   );

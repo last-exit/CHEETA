@@ -4,7 +4,6 @@
  * (cinematic stills with lightbox), and credits.
  */
 import { AnimatePresence, motion } from "framer-motion";
-import { AlbumPage, AlbumRoom } from "@/components/AlbumPage";
 import { useEffect, useRef, useState } from "react";
 import { useEditorialMotion } from "@/hooks/useEditorialMotion";
 import {
@@ -17,7 +16,7 @@ import {
   ChevronRight,
   Subtitles,
 } from "lucide-react";
-import { HouseFooter } from "@/components/HouseFooter";
+import { InformationLinks } from "@/components/HouseFooter";
 import CheetahBar from "@/components/CheetahBar";
 import HeaderWordmark from "@/components/HeaderWordmark";
 
@@ -274,8 +273,6 @@ export default function Film() {
       {/* ============================================================== */}
       {/*  PLATES : gallery with lightbox                                  */}
       {/* ============================================================== */}
-      <AlbumPage seam>
-      <AlbumRoom variant="night" className="film-wall" aria-label="Stills">
       <section className="relative w-full bg-(--album-night) py-[var(--album-section)]">
         <h2 className="house-container mb-6 font-serif text-[clamp(28px,3.4vw,44px)] text-(--album-paper) tracking-tight leading-[1.05] md:mb-9">
           Campaign archive
@@ -317,10 +314,18 @@ export default function Film() {
           })}
         </div>
       </section>
-      </AlbumRoom>
-      </AlbumPage>
 
-      <HouseFooter />
+      {/* ============================================================== */}
+      {/*  CREDITS                                                          */}
+      {/* ============================================================== */}
+      <section className="relative w-full bg-(--album-night) py-8 md:py-11">
+        <div className="house-container">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 font-sans text-[length:var(--album-label)] text-(--album-paper)/75">
+            <span>© 2026 Cheeta Jewels, Dubai</span>
+            <InformationLinks />
+          </div>
+        </div>
+      </section>
 
       {/* ============================================================== */}
       {/*  LIGHTBOX                                                         */}

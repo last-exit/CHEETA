@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AlbumPage } from "@/components/AlbumPage";
+import Lace from "@/components/Lace";
 import Ornament from "@/components/Ornament";
 import { Volume2, VolumeX } from "lucide-react";
 import { Link } from "wouter";
@@ -229,11 +229,11 @@ export default function Founder() {
           </header>
         </div>
 
-        <AlbumPage seam>
         <section
           className="founder-story house-container"
           aria-label="Eisa Saidi’s story"
         >
+          <Lace hang="up" />
           <Ornament className="founder-ornament" />
           <blockquote>
             “Feeling out of place never stopped me from being who I was. And
@@ -259,7 +259,6 @@ export default function Founder() {
             Philosophy
           </Link>
         </section>
-        </AlbumPage>
       </article>
       <InformationFooter />
     </main>
