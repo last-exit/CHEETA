@@ -6,23 +6,24 @@ Everything in `docs/archive/` is historical and must not be followed.
 
 ## 1. Direction
 
-The site is one maximal Mughal illuminated album. Every page is a leaf of the
-same album:
+The site is maximal Mughal luxury: ornament, gold and painted flowers are the
+brand, not decoration to be trimmed. The house vocabulary:
 
 - gold-flecked ivory paper (zar-afshan),
-- painted floral margins down the sides of the leaf,
 - pieces set in cusped arch niches,
 - the lace seam with its gold diamond clasp between rooms,
-- painted flowers planted along the seams,
+- painted album flowers,
 - one dark footer that closes every page.
 
-Ornament and flowers are the brand. They are not decoration to be trimmed.
+**Each page is its own world.** The homepage alone is the illuminated album:
+its paper sheet laid over the garden painting, with painted margins. That look
+is unique to the homepage and is not applied to other pages. The shop
+(`/retail`, product pages) keeps its own album margins. The collections, Hayrat,
+Philosophy, the Founder and the rest each have their own setting and
+background, built from the shared tokens, type and components below.
 
-**Reference pages.** These are correct, and every other page converges to them:
-
-- `/` below the film,
-- the `/retail` header (the garden painting and the arched Treasury title),
-- the paper, margins, seams and footer of `/product/savanah`.
+**Reference pages:** `/` below the film, the `/retail` header, and
+`/product/savanah`.
 
 ## 2. Tokens
 
@@ -130,14 +131,9 @@ No other dividers: no plain rules, no one-off ornaments, no gradients as divider
 
 ### The page shell
 
-Every route, legal pages, contact, bag and 404 included, is a leaf of the album:
-
-- `paper` rooms: zar-afshan paper inside the painted margins.
-- `night` rooms (Masquerade, Hayrat, closing rooms): their own dark wall and
-  texture, inside the same margins and seams, so they read as a dark page of the
-  same album.
-- Every page ends the same way: flower corners, lace seam, gold diamond, the dark
-  footer.
+There is no shared page background. Each page sets its own world (see
+Direction). What every page shares: the chrome, the tokens, type, the CTA, the
+product frame, the dividers and the one dark footer.
 
 ### Chrome
 
