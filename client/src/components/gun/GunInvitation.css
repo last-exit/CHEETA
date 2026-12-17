@@ -1,0 +1,334 @@
+/* Scene 5: the invitation. A night garden in gold around the way in. */
+.gun-invite {
+  --garland-h: 24svh;
+  --grow-h: 50svh;
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--garland-h) + 2svh) var(--album-gutter) 14svh;
+  overflow: clip;
+  isolation: isolate;
+  background:
+    radial-gradient(60% 50% at 50% 48%, color-mix(in srgb, var(--album-gold) 14%, transparent), transparent 70%),
+    radial-gradient(120% 90% at 50% 110%, color-mix(in srgb, var(--album-maroon) 38%, transparent), transparent 60%),
+    var(--album-night);
+  color: var(--album-paper);
+}
+/* Gold dust, as on sprinkled album paper. */
+.gun-invite::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/mughal/zar-afshan.svg") 0 0 / 420px auto;
+  opacity: 0.16;
+  mix-blend-mode: screen;
+}
+.gun-invite-flower {
+  display: block;
+  width: auto;
+  max-width: none;
+}
+
+/* ---------- The garland ---------- */
+.gun-invite-garland {
+  position: absolute;
+  top: 0;
+  left: -2%;
+  right: -2%;
+  height: var(--garland-h);
+  pointer-events: none;
+}
+.gun-invite-garland svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.gun-invite-garland path {
+  fill: none;
+  stroke: var(--album-gold);
+  stroke-width: 1.2px;
+  opacity: 0.85;
+}
+.gun-invite-knot,
+.gun-invite-drop,
+.gun-invite-bead {
+  position: absolute;
+  transform-origin: 50% 0;
+}
+.gun-invite-knot {
+  top: -3svh;
+  translate: -50% 0;
+  animation: gun-invite-sway 7s ease-in-out infinite;
+}
+.gun-invite-knot img {
+  height: calc(var(--garland-h) * 0.82);
+  rotate: 180deg;
+}
+.gun-invite-knot:nth-child(odd) {
+  animation-delay: -3.5s;
+}
+.gun-invite-bead {
+  translate: -50% -50%;
+}
+.gun-invite-bead img {
+  height: calc(var(--garland-h) * 0.3);
+  rotate: calc(180deg + var(--tilt, 0deg));
+}
+.gun-invite-drop {
+  translate: -50% 0;
+  animation: gun-invite-sway 6s ease-in-out infinite;
+}
+.gun-invite-drop img {
+  height: calc(var(--garland-h) * 0.62);
+  rotate: 180deg;
+  translate: 0 -8%;
+}
+@keyframes gun-invite-sway {
+  0%,
+  100% {
+    rotate: -1.6deg;
+  }
+  50% {
+    rotate: 1.6deg;
+  }
+}
+
+/* ---------- Growth from the lower corners ---------- */
+.gun-invite-growth {
+  position: absolute;
+  bottom: -1svh;
+  width: min(30vw, 460px);
+  height: var(--grow-h);
+  pointer-events: none;
+}
+.gun-invite-growth-left {
+  left: 0;
+}
+.gun-invite-growth-right {
+  right: 0;
+}
+.gun-invite-growth img {
+  position: absolute;
+  bottom: 0;
+  opacity: 0;
+  translate: 0 12%;
+  transition:
+    opacity 1200ms ease,
+    translate 1600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gun-invite[data-in] .gun-invite-growth img {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ---------- The words ---------- */
+.gun-invite-words {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  max-width: 820px;
+  text-align: center;
+}
+.gun-invite-label {
+  margin: 0;
+  font: 500 12px / 1.6 var(--font-sans);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--album-gold);
+  text-wrap: balance;
+}
+.gun-invite h2 {
+  margin: 22px 0 0;
+  font: 300 clamp(48px, 6vw, 92px) / 0.98 var(--font-serif);
+  letter-spacing: -0.025em;
+  color: var(--album-paper);
+  text-wrap: balance;
+}
+.gun-invite-cta.house-cartouche {
+  margin-top: 40px;
+  gap: 16px;
+  min-height: 56px;
+  font-size: clamp(26px, 2.2vw, 32px);
+}
+.gun-invite-cta.house-cartouche::after {
+  width: 32px;
+  height: 32px;
+}
+.gun-invite-cta:focus-visible {
+  outline: 2px solid var(--album-gold);
+  outline-offset: 10px;
+}
+.gun-invite-contact {
+  margin: 30px 0 0;
+  font: 400 15px / 1.7 var(--font-sans);
+  color: color-mix(in srgb, var(--album-paper) 66%, transparent);
+}
+.gun-invite-contact a {
+  display: inline-block;
+  padding: 6px 2px;
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(var(--album-gold), var(--album-gold)) 0 calc(100% - 5px) / 0 1px no-repeat;
+  transition:
+    background-size 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 300ms ease;
+}
+.gun-invite-contact a:hover,
+.gun-invite-contact a:focus-visible {
+  color: var(--album-paper);
+  background-size: 100% 1px;
+}
+.gun-invite-contact a:focus-visible {
+  outline: 2px solid var(--album-gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Next: the Masquerade ---------- */
+.gun-next {
+  position: relative;
+  background: var(--album-night);
+  border-top: 1px solid color-mix(in srgb, var(--album-gold) 38%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--album-gold) 38%, transparent);
+}
+.gun-next-link {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  min-height: clamp(180px, 28svh, 280px);
+  padding: 0 var(--album-gutter);
+  color: var(--album-paper);
+  text-decoration: none;
+  overflow: hidden;
+}
+.gun-next-label {
+  font: 500 12px / 1 var(--font-sans);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--album-gold);
+}
+.gun-next-title .house-cartouche {
+  font-size: clamp(40px, 5.4vw, 84px);
+  gap: 20px;
+  white-space: normal;
+}
+.gun-next-title .house-cartouche::after {
+  width: clamp(26px, 2.6vw, 40px);
+  height: clamp(26px, 2.6vw, 40px);
+}
+.gun-next-link:hover .house-cartouche,
+.gun-next-link:focus-visible .house-cartouche {
+  color: var(--album-paper);
+}
+.gun-next-link:hover .house-cartouche::after,
+.gun-next-link:focus-visible .house-cartouche::after {
+  transform: rotate(90deg) scale(1.12);
+}
+.gun-next-link:focus-visible {
+  outline: 2px solid var(--album-gold);
+  outline-offset: -8px;
+}
+/* The Masquerade's own night shows through as the pointer arrives. */
+.gun-next-still {
+  position: absolute;
+  right: calc(var(--album-gutter) + 2vw);
+  top: 50%;
+  width: clamp(120px, 12vw, 176px);
+  aspect-ratio: 4 / 5;
+  translate: 0 -50%;
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  transition:
+    opacity 600ms ease,
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  clip-path: polygon(29.3% 0, 70.7% 0, 100% 23%, 100% 77%, 70.7% 100%, 29.3% 100%, 0 77%, 0 23%);
+}
+.gun-next-still img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gun-next-link:hover .gun-next-still,
+.gun-next-link:focus-visible .gun-next-still {
+  opacity: 1;
+  transform: none;
+}
+/* On touch there is no hover: the still is simply there. */
+@media (hover: none) {
+  .gun-next-still {
+    opacity: 0.85;
+    transform: none;
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 767px) {
+  .gun-invite {
+    --garland-h: 17svh;
+    --grow-h: 30svh;
+    padding: calc(var(--garland-h) + 4svh) 20px 26svh;
+  }
+  .gun-invite-growth {
+    width: 52vw;
+  }
+  .gun-invite-label {
+    font-size: 11px;
+    max-width: 26ch;
+  }
+  .gun-invite h2 {
+    font-size: clamp(42px, 12.5vw, 56px);
+  }
+  .gun-invite-contact {
+    display: grid;
+    font-size: 15px;
+  }
+  .gun-invite-contact span[aria-hidden] {
+    display: none;
+  }
+  .gun-next-link {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    row-gap: 12px;
+    padding: 36px 20px;
+  }
+  .gun-next-label {
+    grid-column: 1;
+  }
+  .gun-next-title {
+    grid-column: 1;
+  }
+  .gun-next-title .house-cartouche {
+    font-size: 36px;
+  }
+  .gun-next-still {
+    position: relative;
+    right: auto;
+    top: auto;
+    grid-column: 2;
+    grid-row: 1 / 3;
+    width: 104px;
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gun-invite-knot,
+  .gun-invite-drop {
+    animation: none;
+  }
+  .gun-invite-growth img {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+  .gun-next-still {
+    transition: none;
+  }
+}
