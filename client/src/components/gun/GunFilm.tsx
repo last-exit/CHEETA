@@ -52,7 +52,7 @@ export default function GunFilm() {
   };
 
   return (
-    <section className="gun-film" aria-labelledby="gun-film-title" data-playing={playing || undefined}>
+    <section className="gun-film" data-chrome="night" aria-labelledby="gun-film-title" data-playing={playing || undefined}>
       <link rel="preload" as="image" href={poster.src} imageSrcSet={poster.srcSet} imageSizes={poster.sizes} fetchPriority="high" />
       <img
         className="gun-film-poster"

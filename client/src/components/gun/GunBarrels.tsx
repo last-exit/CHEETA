@@ -160,12 +160,13 @@ export default function GunBarrels() {
   }, [reduced, phone]);
 
   return (
-    <section ref={root} className="gun-barrels-scene" aria-labelledby="gun-barrels-line" data-scroll="pin">
+    <section ref={root} className="gun-barrels-scene" data-chrome="night" aria-labelledby="gun-barrels-line" data-scroll="pin">
       <div className="gun-barrels-stage">
         <div className="gun-barrels-room" aria-hidden="true" />
         <div className="gun-barrels-plate">
           <img
             data-photo
+            data-chrome="paper"
             className="gun-barrels-photo"
             {...photo}
             alt="Maharajah seen front on: two octagonal ruby lenses in engraved gold, with small gold barrels at each temple"
