@@ -46,19 +46,20 @@ describe("Long-form collection campaigns", () => {
         expect(markup).not.toContain('aria-roledescription="carousel"');
         expect(markup).not.toContain("masquerade-portrait-composition");
       } else if (id === "barrel") {
-        expect(paragraphs).toContain("vintage double-barrel sporting guns");
+        expect(paragraphs).toContain("double-barrel guns");
         expect(markup).not.toContain("Eisa Saidi");
         expect(markup).not.toContain("gun-founder-contact-sheet");
         expect(markup).toContain(GUN_JOURNEY.opening);
         expect(markup).toContain('class="collector-case-screen"');
-        expect(markup).toContain("An audience with Maharajah");
+        expect(markup).toContain("See Maharajah in person");
         expect(markup).not.toContain("maharajah-front-v2.webp");
         expect(markup).not.toContain("gun-frame-angles");
       }
       if (id === "barrel") {
-        // The Gun page opens on the Maharaja himself; its one film is the case.
-        expect(markup.match(/<video\b/g)).toHaveLength(1);
+        // The Gun page opens on the horseback film; its second film is the case.
+        expect(markup.match(/<video\b/g)).toHaveLength(2);
         expect(markup).not.toContain('class="collection-film"');
+        expect(markup.indexOf('class="gun-film-video"')).toBeLessThan(markup.indexOf("<h1"));
       } else {
         expect(markup.match(/<video\b/g)).toHaveLength(2);
         expect(

@@ -4,7 +4,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { Router } from "wouter";
 import { describe, expect, it, vi } from "vitest";
 import CollectionDetail from "../pages/CollectionDetail";
-import { GUN_STUDY, gunStudyFrame } from "../lib/gunStudy";
 
 const media = vi.hoisted(() => ({ reduced: false }));
 vi.mock("../hooks/useMediaQuery", () => ({
@@ -26,30 +25,33 @@ const campaign = () =>
   );
 
 describe("Gun campaign", () => {
-  it("opens on Maharajah, then the frame, the pistols, the case and an audience", () => {
+  it("walks the five rooms: the film, the barrels, the lineage, the case, the invitation", () => {
     const markup = campaign();
     expect(markup).not.toContain('class="collection-film"');
-    expect(markup).not.toContain('class="campaign-motion-chapter"');
-    const hero = markup.indexOf('id="gun-collection"');
-    const salon = markup.indexOf('class="gun-barrels"');
-    const study = markup.indexOf('id="collectors-case"');
-    const references = markup.indexOf('data-campaign-chapter="design-references"');
-    const closing = markup.indexOf('data-campaign-chapter="the-showroom"');
-    expect(hero).toBeGreaterThan(-1);
-    expect(hero).toBeLessThan(salon);
-    expect(salon).toBeLessThan(references);
-    expect(references).toBeLessThan(study);
-    expect(study).toBeLessThan(closing);
-    expect(closing).toBeLessThan(markup.indexOf('id="collection-next"'));
+    const film = markup.indexOf('id="gun-collection"');
+    const barrels = markup.indexOf('class="gun-barrels-scene"');
+    const lineage = markup.indexOf('class="lin"');
+    const theCase = markup.indexOf('id="collectors-case"');
+    const invitation = markup.indexOf('data-campaign-chapter="the-showroom"');
+    expect(film).toBeGreaterThan(-1);
+    expect(film).toBeLessThan(barrels);
+    expect(barrels).toBeLessThan(lineage);
+    expect(lineage).toBeLessThan(theCase);
+    expect(theCase).toBeLessThan(invitation);
+    expect(invitation).toBeLessThan(markup.indexOf('id="collection-next"'));
     expect(markup.match(/<h1\b/g)).toHaveLength(1);
-    expect(markup).toMatch(/<h1\b[^>]*>Maharajah<\/h1>/);
-    expect(markup).toContain("Two barrels");
-    expect(markup).toContain("An audience with Maharajah");
+    const h1 = markup.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]*>/g, "");
+    expect(h1).toBe("Maharajah");
+    expect(markup).toContain("<main");
+    expect(markup).toContain("Two barrels. Two octagons.");
+    expect(markup).toContain("See Maharajah in person");
     expect(markup).toMatch(/href="\/contact\?collection=barrel"[^>]*>Book a visit/);
+    // The real pieces carry their museum records.
+    expect(markup).toContain("metmuseum.org/art/collection/search/30594");
+    expect(markup).toContain("36.25.2153");
     expect(markup).not.toContain("Eisa Saidi");
     expect(markup).not.toContain("/products/");
-    expect(markup).not.toContain("acquire");
-    expect(markup).not.toContain("15,000");
+    expect(markup).not.toMatch(/acquire|add to bag|AED|15,000|princely courts of the late 1800s/i);
     expect(markup).toContain("/collection/masquerade");
   });
 
@@ -61,56 +63,9 @@ describe("Gun campaign", () => {
       expect(markup).not.toContain("<video");
       expect(markup).toContain(GUN_JOURNEY.closing);
       expect(markup).toContain('role="radiogroup"');
-      expect(markup).toContain("An audience with Maharajah");
+      expect(markup).toContain("See Maharajah in person");
     } finally {
       media.reduced = false;
     }
-  });
-});
-
-describe("Maharajah source framing and scroll sequence", () => {
-  it("keeps every crop inside the supplied launch image", () => {
-    for (const view of Object.values(GUN_STUDY.views)) {
-      expect(view.x).toBeGreaterThanOrEqual(0);
-      expect(view.y).toBeGreaterThanOrEqual(0);
-      expect(view.x + view.width).toBeLessThanOrEqual(GUN_STUDY.width);
-      expect(view.y + view.height).toBeLessThanOrEqual(GUN_STUDY.height);
-    }
-  });
-
-  it("holds the complete frame at entry and the engraving study at exit", () => {
-    expect(gunStudyFrame(0)).toMatchObject({
-      objectOpacity: 1,
-      detailOpacity: 0,
-    });
-    expect(gunStudyFrame(0).objectY).toBeCloseTo(0);
-    expect(gunStudyFrame(1)).toMatchObject({
-      objectOpacity: 0,
-      detailOpacity: 0,
-      profileOpacity: 0,
-      engravingOpacity: 1,
-      detailX: 0,
-      detailY: 0,
-    });
-    for (let p = 0; p <= 1; p += 0.01) {
-      const state = gunStudyFrame(p);
-      expect(
-        state.objectOpacity +
-          state.detailOpacity +
-          state.profileOpacity +
-          state.engravingOpacity
-      ).toBeGreaterThan(0.5);
-    }
-  });
-
-  it("clamps invalid measurements and reverses without accumulated motion", () => {
-    expect(gunStudyFrame(-1)).toEqual(gunStudyFrame(0));
-    expect(gunStudyFrame(2)).toEqual(gunStudyFrame(1));
-    expect(gunStudyFrame(Number.NaN)).toEqual(gunStudyFrame(0));
-    expect(gunStudyFrame(Infinity)).toEqual(gunStudyFrame(0));
-    const prior = gunStudyFrame(0.41);
-    gunStudyFrame(1);
-    gunStudyFrame(0);
-    expect(gunStudyFrame(0.41)).toEqual(prior);
   });
 });

@@ -8,7 +8,7 @@ import {
   gunCaseOpen,
   gunLensIndex,
 } from "../lib/gunJourney";
-import GunCampaign from "../components/GunCampaign";
+import GunCollection from "../components/gun/GunCollection";
 
 vi.mock("../hooks/useMediaQuery", () => ({ useMediaQuery: () => true }));
 // A desktop frame may remain decoded when compact/reduced-motion takes over.
@@ -56,7 +56,7 @@ describe("The single-case Gun journey", () => {
       createElement(
         Router,
         { ssrPath: "/collection/barrel" },
-        createElement(GunCampaign)
+        createElement(GunCollection)
       )
     );
     expect(markup).toContain(GUN_JOURNEY.closing);
@@ -71,7 +71,7 @@ describe("The single-case Gun journey", () => {
     expect(markup.indexOf('id="collectors-case"')).toBeLessThan(
       markup.indexOf('data-campaign-chapter="the-showroom"')
     );
-    expect(markup).toContain("available exclusively at our showroom");
+    expect(markup).toContain("shown only at our showroom");
     expect(markup).not.toMatch(
       /collectors-case\/|collector-case-index|collector-case-caption|<video|<dialog|add to bag|acquire|checkout|AED|15,000/i
     );

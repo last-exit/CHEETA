@@ -1,0 +1,39 @@
+/* The Gun Collection page: five rooms joined at gilt seams. */
+.collection-page.collection-barrel {
+  background: var(--album-night);
+  background-image: none;
+}
+html:has(.collection-barrel) {
+  scroll-behavior: auto;
+}
+
+/* A gilt rule between rooms, with the house's gold clasp at its centre. */
+.gun-seam {
+  position: relative;
+  z-index: 6;
+  height: 0;
+  border-top: 1px solid color-mix(in srgb, var(--album-gold) 55%, transparent);
+}
+
+/* ---------- Keyboard: a skip link first, one gold ring everywhere ---------- */
+.gun-skip-link {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 100;
+  padding: 10px 18px;
+  background: var(--album-paper);
+  color: var(--album-ink);
+  border: 1px solid var(--album-gold);
+  font: 400 14px / 1.2 var(--font-sans);
+  translate: -50% -200%;
+  transition: translate 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gun-skip-link:focus-visible {
+  translate: -50% 0;
+  outline: none;
+}
+.collection-page.collection-barrel :is(a, button, summary, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--album-gold);
+  outline-offset: 5px;
+}

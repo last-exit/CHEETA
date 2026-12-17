@@ -82,10 +82,6 @@
     {
       "source": "/accessibility",
       "destination": "/index.html"
-    },
-    {
-      "source": "/lab/gun/:scene",
-      "destination": "/index.html"
     }
   ]
 }

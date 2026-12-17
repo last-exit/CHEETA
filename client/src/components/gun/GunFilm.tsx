@@ -85,7 +85,7 @@ export default function GunFilm() {
   };
 
   return (
-    <section ref={root} className="gun-film" data-chrome="night" aria-labelledby="gun-film-title" data-playing={playing || undefined}>
+    <section ref={root} id="gun-collection" className="gun-film" data-chrome="night" aria-labelledby="gun-film-title" data-playing={playing || undefined}>
       <link rel="preload" as="image" href={poster.src} imageSrcSet={poster.srcSet} imageSizes={poster.sizes} fetchPriority="high" />
       <div className="gun-film-media">
       <img

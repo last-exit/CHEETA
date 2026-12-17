@@ -8,7 +8,9 @@ import MasqueradeArcade from "@/components/MasqueradeArcade";
 import MasqueradeCoda from "@/components/MasqueradeCoda";
 import CollectionShowroom from "@/components/CollectionShowroom";
 import { MASQUERADE_CINEMA, cinemaPreview } from "@/lib/masqueradeCinema";
-import GunCampaign from "@/components/GunCampaign";
+import GunCollection from "@/components/gun/GunCollection";
+import { useChromeTone } from "@/hooks/useChromeTone";
+import { useChromeVeil } from "@/hooks/useChromeVeil";
 import CollectionCampaign from "@/components/CollectionCampaign";
 import { HouseFooter } from "@/components/HouseFooter";
 import CheetahBar from "@/components/CheetahBar";
@@ -44,6 +46,10 @@ function ActiveCollection({ id }: { id: "barrel" | "masquerade" }) {
   const [lightPaw, setLightPaw] = useState(true);
   const [lightMonogram, setLightMonogram] = useState(true);
   const gun = collection.id === "barrel";
+  // On the Gun page the monogram and paw take the tone of the room beneath
+  // them, and step aside while words or a product pass under them.
+  const chromeTone = useChromeTone();
+  const chromeVeil = useChromeVeil(page, ":is(h1, h2, h3, p, a, button, figure, [data-product])");
 
   // Each collection names itself in the tab and in search results.
   useEffect(() => {
@@ -55,7 +61,7 @@ function ActiveCollection({ id }: { id: "barrel" | "masquerade" }) {
       : `${collectionTitle(collection.title)} · Cheeta Jewels`;
     if (meta && gun)
       meta.content =
-        "Maharajah: an octagonal frame in gold and ruby whose temples end in two small gun barrels, made for the princely courts of the late 1800s.";
+        "Maharajah: gold eyewear drawn from the double-barrel guns of the Mughal hunt. Shown only at the Cheeta Jewels showroom.";
     return () => {
       document.title = before;
       if (meta && described !== undefined) meta.content = described;
@@ -155,15 +161,18 @@ function ActiveCollection({ id }: { id: "barrel" | "masquerade" }) {
       ref={page}
       className={`collection-page collection-${collection.id}`}
     >
-      <CheetahBar tone={cinematic || lightPaw ? "light" : "dark"} />
+      <CheetahBar
+        tone={gun ? (chromeTone.paw === "night" ? "light" : "dark") : cinematic || lightPaw ? "light" : "dark"}
+        veiled={gun && chromeVeil.paw}
+      />
       {gun && (
         <a className="gun-skip-link" href="#gun-collection">
           Skip to the collection
         </a>
       )}
       <HeaderWordmark
-        dark={cinematic || lightMonogram}
-        veiled={gun}
+        dark={gun ? chromeTone.monogram === "night" : cinematic || lightMonogram}
+        veiled={gun && chromeVeil.monogram}
       />
       {!cinematic && collection.id !== "barrel" && (
         <div ref={opening}>
@@ -180,7 +189,7 @@ function ActiveCollection({ id }: { id: "barrel" | "masquerade" }) {
           inspect={setActivePhotograph}
         />
       ) : (
-        <GunCampaign key={collection.id} />
+        <GunCollection key={collection.id} />
       )}
 
       {cinematic && (
@@ -192,6 +201,7 @@ function ActiveCollection({ id }: { id: "barrel" | "masquerade" }) {
         </>
       )}
 
+      {!gun && (
       <nav
         id="collection-next"
         className="collection-next house-container"
@@ -206,7 +216,8 @@ function ActiveCollection({ id }: { id: "barrel" | "masquerade" }) {
           <h2>{collectionTitle(next?.title ?? collection.nextName)}</h2>
         </Link>
       </nav>
-      <HouseFooter lace={!cinematic} />
+      )}
+      <HouseFooter lace={!cinematic && !gun} />
       {activePhotograph !== null && (
         <CampaignImageDialog
           key={`${collection.id}-photographs`}

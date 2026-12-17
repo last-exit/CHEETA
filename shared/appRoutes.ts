@@ -25,7 +25,6 @@ export const APP_ROUTES = [
   "/privacy",
   "/terms",
   "/accessibility",
-  "/lab/gun/:scene",
 ] as const;
 
 /** True when the path is one of the app's own pages (a trailing slash is allowed). */
