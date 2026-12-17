@@ -31,6 +31,7 @@ const Privacy = lazy(() => import("./pages/Privacy"));
 const Terms = lazy(() => import("./pages/Terms"));
 const Accessibility = lazy(() => import("./pages/Accessibility"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const GunLab = lazy(() => import("./pages/GunLab"));
 
 function RouteScroll() {
   const [location] = useLocation();
@@ -107,6 +108,7 @@ function Router() {
         <Route path="/privacy" component={Privacy} />
         <Route path="/terms" component={Terms} />
         <Route path="/accessibility" component={Accessibility} />
+        <Route path="/lab/gun/:scene" component={GunLab} />
         {/* Fallback route */}
         <Route component={NotFound} />
       </Switch>

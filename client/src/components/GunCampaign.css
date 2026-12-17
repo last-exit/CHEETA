@@ -343,3 +343,12 @@ html:has(.collection-barrel) {
     inset: clamp(72px, 12svh, 110px) auto auto clamp(24px, 6vw, 96px);
   }
 }
+
+/* The scene workbench: night after the scene, so it can scroll out of view. */
+.gun-lab {
+  background: var(--album-night);
+}
+.gun-lab-after {
+  height: 100svh;
+  background: var(--album-night);
+}

@@ -946,3 +946,9 @@ body::after {
     transition: color 160ms ease;
   }
 }
+
+/* The paw steps out of the way while content passes beneath it. */
+.house-navigation[data-veiled]:not(:focus-within) {
+  opacity: 0;
+  pointer-events: none;
+}

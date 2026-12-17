@@ -26,6 +26,8 @@ import { useCartCount } from "@/contexts/CartContext";
 interface CheetahBarProps {
   dark?: boolean;
   tone?: "light" | "dark";
+  /** Fade the paw while content passes under it (it returns on keyboard focus). */
+  veiled?: boolean;
 }
 
 const COLLECTIONS_LIST = [
@@ -35,7 +37,7 @@ const COLLECTIONS_LIST = [
 
 const TRANSITION_EASE = [0.16, 1, 0.3, 1] as const;
 
-export default function CheetahBar({ dark = false, tone }: CheetahBarProps) {
+export default function CheetahBar({ dark = false, tone, veiled = false }: CheetahBarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const totalCount = useCartCount();
   const [collectionsExpanded, setCollectionsExpanded] = useState(false);
@@ -253,6 +255,7 @@ export default function CheetahBar({ dark = false, tone }: CheetahBarProps) {
       aria-modal={mobile && isOpen ? true : undefined}
       aria-label={mobile && isOpen ? "Navigation" : undefined}
       data-tucked={(mobile && tucked && !isOpen) || undefined}
+      data-veiled={(veiled && !isOpen) || undefined}
       className="house-navigation fixed top-8 left-8 sm:top-9 sm:left-10 z-50 select-none bg-transparent"
     >
       {/* =================================================================== */}
