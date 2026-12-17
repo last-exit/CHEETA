@@ -43,6 +43,24 @@ function ActiveCollection({ id }: { id: "barrel" | "masquerade" }) {
   const [activePhotograph, setActivePhotograph] = useState<number | null>(null);
   const [lightPaw, setLightPaw] = useState(true);
   const [lightMonogram, setLightMonogram] = useState(true);
+  const gun = collection.id === "barrel";
+
+  // Each collection names itself in the tab and in search results.
+  useEffect(() => {
+    const before = document.title;
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    const described = meta?.content;
+    document.title = gun
+      ? "Maharajah, The Gun Collection · Cheeta Jewels"
+      : `${collectionTitle(collection.title)} · Cheeta Jewels`;
+    if (meta && gun)
+      meta.content =
+        "Maharajah: an octagonal frame in gold and ruby whose temples end in two small gun barrels, made for the princely courts of the late 1800s.";
+    return () => {
+      document.title = before;
+      if (meta && described !== undefined) meta.content = described;
+    };
+  }, [gun, collection.title]);
   const title = collectionTitle(collection.title);
   const cinematic =
     collection.id === "masquerade" &&
@@ -138,8 +156,16 @@ function ActiveCollection({ id }: { id: "barrel" | "masquerade" }) {
       className={`collection-page collection-${collection.id}`}
     >
       <CheetahBar tone={cinematic || lightPaw ? "light" : "dark"} />
-      <HeaderWordmark dark={cinematic || lightMonogram} />
-      {!cinematic && (
+      {gun && (
+        <a className="gun-skip-link" href="#gun-collection">
+          Skip to the collection
+        </a>
+      )}
+      <HeaderWordmark
+        dark={cinematic || lightMonogram}
+        veiled={gun}
+      />
+      {!cinematic && collection.id !== "barrel" && (
         <div ref={opening}>
           <CollectionCampaign key={collection.id} collection={collection} />
         </div>

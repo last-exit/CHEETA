@@ -31,7 +31,7 @@ const render = (id: string) => {
 
 describe("Long-form collection campaigns", () => {
   for (const id of ["barrel", "masquerade"]) {
-    it(id + " includes its campaign experience, with one opening film", () => {
+    it(id + " includes its campaign experience", () => {
       const markup = render(id);
       const cinema = id === "masquerade" && MASQUERADE_CINEMA.available;
       const paragraphs = [...markup.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)]
@@ -51,16 +51,22 @@ describe("Long-form collection campaigns", () => {
         expect(markup).not.toContain("gun-founder-contact-sheet");
         expect(markup).toContain(GUN_JOURNEY.opening);
         expect(markup).toContain('class="collector-case-screen"');
-        expect(markup).toContain("See Maharajah in person");
+        expect(markup).toContain("An audience with Maharajah");
         expect(markup).not.toContain("maharajah-front-v2.webp");
         expect(markup).not.toContain("gun-frame-angles");
       }
-      expect(markup.match(/<video\b/g)).toHaveLength(2);
-      expect(
-        markup.indexOf(
-          cinema ? 'class="masquerade-cinema"' : 'class="collection-film"'
-        )
-      ).toBeLessThan(markup.indexOf("<h1"));
+      if (id === "barrel") {
+        // The Gun page opens on the Maharaja himself; its one film is the case.
+        expect(markup.match(/<video\b/g)).toHaveLength(1);
+        expect(markup).not.toContain('class="collection-film"');
+      } else {
+        expect(markup.match(/<video\b/g)).toHaveLength(2);
+        expect(
+          markup.indexOf(
+            cinema ? 'class="masquerade-cinema"' : 'class="collection-film"'
+          )
+        ).toBeLessThan(markup.indexOf("<h1"));
+      }
       expect(markup).not.toMatch(/acquire|add to bag|AED|15,000/);
       expect(paragraphs).not.toContain("—");
       expect(paragraphs).not.toMatch(

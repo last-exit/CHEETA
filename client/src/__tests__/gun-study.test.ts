@@ -26,53 +26,31 @@ const campaign = () =>
   );
 
 describe("Gun campaign", () => {
-  it("sets Maharajah beside its real lineage, then the case, the references and the showroom", () => {
+  it("opens on Maharajah, then the frame, the pistols, the case and an audience", () => {
     const markup = campaign();
-    expect(markup.match(/<video\b/g)).toHaveLength(2);
-    expect(markup.match(/class="collection-film"/g)).toHaveLength(1);
+    expect(markup).not.toContain('class="collection-film"');
     expect(markup).not.toContain('class="campaign-motion-chapter"');
-    const film = markup.indexOf('class="collection-film"');
-    const barrel = markup.indexOf('data-campaign-chapter="the-barrel"');
+    const hero = markup.indexOf('id="gun-collection"');
+    const salon = markup.indexOf('class="gun-barrels"');
     const study = markup.indexOf('id="collectors-case"');
-    const detail = markup.indexOf('data-campaign-chapter="frame-detail"');
-    const references = markup.indexOf(
-      'data-campaign-chapter="design-references"'
-    );
+    const references = markup.indexOf('data-campaign-chapter="design-references"');
     const closing = markup.indexOf('data-campaign-chapter="the-showroom"');
-    expect(film).toBeLessThan(barrel);
-    expect(barrel).toBeLessThan(study);
-    expect(study).toBeLessThan(detail);
-    expect(detail).toBeLessThan(references);
-    expect(references).toBeLessThan(closing);
-    expect(markup).toMatch(
-      /<details\b[^>]*data-campaign-chapter="design-references"[^>]*>/
-    );
-    expect(markup).toMatch(/<details\b[^>]*\sopen(?=[\s=>])/);
-    expect(markup).toMatch(/<summary\b[^>]*>Design references/);
-    expect(markup).toContain("Maharajah");
-    expect(markup).not.toContain("Eisa Saidi");
-    expect(markup).not.toContain("gun-founder");
+    expect(hero).toBeGreaterThan(-1);
+    expect(hero).toBeLessThan(salon);
+    expect(salon).toBeLessThan(references);
+    expect(references).toBeLessThan(study);
+    expect(study).toBeLessThan(closing);
     expect(closing).toBeLessThan(markup.indexOf('id="collection-next"'));
-    expect(markup).toContain("See Maharajah in person");
-    expect(markup).toMatch(
-      /href="\/contact\?collection=barrel"[^>]*>Book a visit/
-    );
-    expect(markup).not.toContain("maharajah-front-v2.webp");
-    expect(markup).toContain("/stills/barrel-founder-portrait-2.jpg");
-    expect(markup).not.toContain("/stills/barrel-founder-portrait-1.jpg");
-    expect(markup.match(/<canvas\b/g)).toHaveLength(1);
-    expect(markup).not.toContain(GUN_STUDY.src);
-    expect(markup).not.toContain('class="gun-detail-loupe"');
-    expect(markup).not.toContain("gun-royal-ornament");
-    expect(markup).not.toContain('class="gun-study"');
+    expect(markup.match(/<h1\b/g)).toHaveLength(1);
+    expect(markup).toMatch(/<h1\b[^>]*>Maharajah<\/h1>/);
+    expect(markup).toContain("Two barrels");
+    expect(markup).toContain("An audience with Maharajah");
+    expect(markup).toMatch(/href="\/contact\?collection=barrel"[^>]*>Book a visit/);
+    expect(markup).not.toContain("Eisa Saidi");
     expect(markup).not.toContain("/products/");
     expect(markup).not.toContain("acquire");
     expect(markup).not.toContain("15,000");
     expect(markup).toContain("/collection/masquerade");
-    // The lineage is real: museum photographs with their museum records.
-    expect(markup).toContain("/gun/lineage/matchlock-lahore.webp");
-    expect(markup).toContain("Shah Jahan Hunting Blackbuck with Trained Cheetahs");
-    expect(markup).toContain("https://www.metmuseum.org/art/collection/search/30594");
   });
 
   it("keeps the open case and showroom invitation available with reduced motion", () => {
@@ -83,7 +61,7 @@ describe("Gun campaign", () => {
       expect(markup).not.toContain("<video");
       expect(markup).toContain(GUN_JOURNEY.closing);
       expect(markup).toContain('aria-label="Change the lens colour study"');
-      expect(markup).toContain("See Maharajah in person");
+      expect(markup).toContain("An audience with Maharajah");
     } finally {
       media.reduced = false;
     }
