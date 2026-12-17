@@ -160,7 +160,7 @@ export default function GunBarrels() {
   }, [reduced, phone]);
 
   return (
-    <section ref={root} className="gun-barrels-scene" data-chrome="night" aria-labelledby="gun-barrels-line" data-scroll="pin">
+    <section ref={root} className="gun-barrels-scene" data-chrome="paper" aria-labelledby="gun-barrels-line" data-scroll="pin">
       <div className="gun-barrels-stage">
         <div className="gun-barrels-room" aria-hidden="true" />
         <div className="gun-barrels-plate">
@@ -227,7 +227,7 @@ export default function GunBarrels() {
                   <path data-ring={BORE} data-i={i} data-ruby fill="url(#gb-ruby)" d={shape(b.x, b.y, BORE, 0)} style={{ opacity: 0 }} />
                   {/* The crown: a shadow, a dark band, the gold band, its
                       engraving, a bevel, and the light catching its top. */}
-                  <path data-ring={RIM + 6} data-i={i} data-band d={shape(b.x, b.y, RIM + 6, 0)} fill="none" stroke="var(--album-night)" strokeWidth={10} strokeOpacity={0.7} />
+                  <path data-ring={RIM + 6} data-i={i} data-band d={shape(b.x, b.y, RIM + 6, 0)} fill="none" stroke="var(--album-ink)" strokeWidth={12} strokeOpacity={0.18} />
                   <path data-ring={RIM} data-i={i} data-band d={shape(b.x, b.y, RIM, 0)} fill="none" stroke="var(--album-gold-deep)" strokeWidth={17} />
                   <path data-ring={RIM} data-i={i} data-band d={shape(b.x, b.y, RIM, 0)} fill="none" stroke="url(#gb-gold)" strokeWidth={12} />
                   <path

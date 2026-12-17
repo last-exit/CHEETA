@@ -43,7 +43,7 @@
   position: absolute;
   inset: 0;
   z-index: 3;
-  background: var(--album-night);
+  background: url("/brand/folio/paper.svg"), var(--album-paper);
   opacity: 0;
   pointer-events: none;
 }

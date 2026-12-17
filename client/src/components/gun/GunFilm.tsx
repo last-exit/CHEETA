@@ -130,7 +130,7 @@ export default function GunFilm() {
           </svg>
         ))}
       </div>
-      <div className="gun-film-night" aria-hidden="true" />
+      <div className="gun-film-night" data-chrome="paper" aria-hidden="true" />
 
       <header className="gun-film-title">
         <p className="gun-film-label">The Gun Collection</p>

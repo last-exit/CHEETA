@@ -1,6 +1,6 @@
 /* The Gun Collection page: five rooms joined at gilt seams. */
 .collection-page.collection-barrel {
-  background: var(--album-night);
+  background: var(--album-paper);
   background-image: none;
 }
 html:has(.collection-barrel) {

@@ -13,42 +13,25 @@ type Folio = (typeof FOLIOS)[number];
 /** How many pixels the album travels for each pixel scrolled. */
 const SPEED = 1.25;
 
-/** A museum label: the object, its place and date, its accession and credit. */
-function Label({ piece }: { piece: PieceKey }) {
-  const p = LINEAGE[piece];
-  return (
-    <figcaption className="lin-label">
-      <span className="lin-label-title">{p.title}</span>
-      <span className="lin-label-meta">{labelLine(p)}</span>
-      <span className="lin-label-credit">
-        The Met, {p.accession}. {CREDIT[piece]}
-      </span>
-      <a className="lin-link" href={p.url} target="_blank" rel="noopener noreferrer">
-        The Met’s record<span className="sr-only"> for {p.title} (opens in a new tab)</span>
-      </a>
-    </figcaption>
-  );
-}
+/** Shah Jahan's shamsa (The Met, 55.121.10.39, CC0), crowning every plate. */
+const SHAMSA = "/gun/ornament/shamsa.webp";
 
-/** A real piece: lifted off its ground if it has a cut-out, else the painting itself. */
-function Piece({ piece, cut, className = "" }: { piece: PieceKey; cut?: keyof typeof CUT; className?: string }) {
+/** A real piece, lifted off its museum ground if there is a cut-out, else mounted. */
+function Piece({ piece, cut }: { piece: PieceKey; cut?: keyof typeof CUT }) {
   const p = LINEAGE[piece];
   const image = cut
     ? { src: CUT[cut].src, width: CUT[cut].width, height: CUT[cut].height }
     : {
         src: p.src,
         srcSet: `${p.small} 1200w, ${p.src} 2400w`,
-        sizes: "(max-width: 767px) 92vw, 60vh",
+        sizes: "(max-width: 767px) 88vw, 50vh",
         width: p.width,
         height: p.height,
       };
   return (
-    <figure className={`lin-piece ${className}`.trim()} data-cut={cut ? "" : undefined} data-piece={piece}>
-      <span className="lin-piece-object">
-        <img {...image} alt={p.alt} loading="lazy" decoding="async" />
-      </span>
-      <Label piece={piece} />
-    </figure>
+    <span className="lin-object" data-cut={cut ? "" : undefined} data-piece={piece}>
+      <img {...image} alt={p.alt} loading="lazy" decoding="async" />
+    </span>
   );
 }
 
@@ -79,60 +62,115 @@ function Maharajah({ folio }: { folio: Folio }) {
   if ("still" in folio) {
     const still = STILLS[folio.still];
     return (
-      <figure className="lin-maharajah lin-still" data-product>
-        <span className="lin-still-frame">
-          <img
-            {...responsiveImage(still.src, "(max-width: 767px) 88vw, 70vh")}
-            alt={still.alt}
-            width={STILL_SIZE.width}
-            height={STILL_SIZE.height}
-            loading="lazy"
-            decoding="async"
-          />
-          {"detail" in folio && <Detail src={still.src} {...folio.detail} />}
-        </span>
-        <figcaption className="lin-label">
-          <span className="lin-label-title">Maharajah</span>
-          <span className="lin-label-meta">With {still.pistol}. Campaign still life.</span>
-        </figcaption>
-      </figure>
+      <span className="lin-maharajah lin-still" data-product>
+        <img
+          {...responsiveImage(still.src, "(max-width: 767px) 80vw, 40vh")}
+          alt={still.alt}
+          width={STILL_SIZE.width}
+          height={STILL_SIZE.height}
+          loading="lazy"
+          decoding="async"
+        />
+        {"detail" in folio && <Detail src={still.src} {...folio.detail} />}
+      </span>
     );
   }
   const image = "film" in folio ? folio.film : folio.portrait;
   return (
-    <figure className="lin-maharajah lin-arch" data-product>
-      <ArchNiche src={responsiveImage(image.src, "40vh").src} alt={image.alt} ornate />
-      <figcaption className="lin-label">
-        <span className="lin-label-title">Maharajah</span>
-        <span className="lin-label-meta">{"film" in folio ? "From the Gun Collection film." : "Campaign portrait."}</span>
-      </figcaption>
-    </figure>
+    <span className="lin-maharajah lin-arch" data-product>
+      <ArchNiche src={responsiveImage(image.src, "30vh").src} alt={image.alt} ornate />
+    </span>
   );
 }
 
-function FolioPage({ folio }: { folio: Folio }) {
+/** A small gilt rosette between two fine rules, above each line. */
+function Divider() {
+  return (
+    <span className="lin-divider" aria-hidden="true">
+      <svg viewBox="-12 -12 24 24" focusable="false">
+        {Array.from({ length: 8 }, (_, k) => (
+          <ellipse key={k} cy="-5.6" rx="2.1" ry="5.2" transform={`rotate(${k * 45})`} />
+        ))}
+        <circle r="2.1" />
+      </svg>
+    </span>
+  );
+}
+
+/** The museum plaques on the wall under each plate. */
+function Plaques({ folio }: { folio: Folio }) {
+  const still = "still" in folio ? STILLS[folio.still] : null;
+  return (
+    <div className="lin-plaques">
+      {(folio.pieces as readonly PieceKey[]).map(piece => {
+        const p = LINEAGE[piece];
+        return (
+          <p key={piece} className="lin-plaque">
+            <span className="lin-plaque-title">{p.title}</span>
+            <span>{labelLine(p)}</span>
+            <span className="lin-plaque-credit">
+              The Met, {p.accession}. {CREDIT[piece]}
+            </span>
+            <a className="lin-link" href={p.url} target="_blank" rel="noopener noreferrer">
+              The Met’s record<span className="sr-only"> for {p.title} (opens in a new tab)</span>
+            </a>
+          </p>
+        );
+      })}
+      <p className="lin-plaque lin-plaque-house">
+        <span className="lin-plaque-title">Maharajah</span>
+        <span>
+          {still
+            ? `With ${still.pistol}. Campaign still life.`
+            : "film" in folio
+              ? "From the Gun Collection film."
+              : "Campaign portrait."}
+        </span>
+      </p>
+    </div>
+  );
+}
+
+function Plate({ folio }: { folio: Folio }) {
   const cuts = "cut" in folio ? (folio.cut as readonly (keyof typeof CUT)[]) : [];
   return (
     <article className="lin-folio" data-layout={folio.layout} aria-labelledby={`lin-line-${folio.id}`}>
-      <div className="lin-field">
-        <h3 className="lin-line" id={`lin-line-${folio.id}`}>
-          <span>{folio.line[0]}</span> <span>{folio.line[1]}</span>
-        </h3>
-        <div className="lin-pieces">
-          {(folio.pieces as readonly PieceKey[]).map((piece, i) => (
-            <Piece key={piece} piece={piece} cut={cuts[i]} />
+      <div className="lin-plate">
+        <img className="lin-crown" src={SHAMSA} width={480} height={480} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+        <div className="lin-margin">
+          {(["tl", "tr", "bl", "br"] as const).map(c => (
+            <span key={c} className="lin-corner" data-corner={c} aria-hidden="true" />
           ))}
+          <div className="lin-field">
+            <div className="lin-pieces">
+              {(folio.pieces as readonly PieceKey[]).map((piece, i) => (
+                <Piece key={piece} piece={piece} cut={cuts[i]} />
+              ))}
+            </div>
+            <div className="lin-words">
+              <Divider />
+              <h3 className="lin-line" id={`lin-line-${folio.id}`}>
+                <span>{folio.line[0]}</span> <span>{folio.line[1]}</span>
+              </h3>
+            </div>
+            <Maharajah folio={folio} />
+          </div>
+          {/* The glass over the plate, where the light runs as it passes. */}
+          <span className="lin-glass" aria-hidden="true">
+            <span className="lin-sheen" />
+          </span>
         </div>
-        <Maharajah folio={folio} />
       </div>
+      <Plaques folio={folio} />
     </article>
   );
 }
 
 /**
- * Scene 3, the lineage. A paper room where an album of real Mughal and
- * Rajput pieces passes by, each page beside Maharajah, over a meadow where the
- * painted cheetah of the Shah Jahan hunt runs after its blackbuck.
+ * Scene 3, the lineage. A paper room sprinkled with gold, where an album of
+ * real Mughal and Rajput treasures passes by, each plate crowned with Shah
+ * Jahan's rosette and set beside Maharajah, over a meadow where the painted
+ * cheetah of the Shah Jahan hunt runs after its blackbuck.
  */
 export default function GunLineage() {
   const root = useRef<HTMLElement>(null);
@@ -148,6 +186,13 @@ export default function GunLineage() {
     const meadowFront = el.querySelector<HTMLElement>(".lin-meadow-front")!;
     const rule = el.querySelector<HTMLElement>(".lin-progress")!;
     const animals = Array.from(el.querySelectorAll<HTMLElement>("[data-animal]"));
+    const plates = Array.from(el.querySelectorAll<HTMLElement>(".lin-folio")).map(folio => ({
+      folio,
+      sheen: folio.querySelector<HTMLElement>(".lin-sheen")!,
+      crown: folio.querySelector<HTMLElement>(".lin-crown")!,
+      pieces: folio.querySelector<HTMLElement>(".lin-pieces")!,
+      centre: 0,
+    }));
     let distance = 0;
     let progress = 0;
 
@@ -156,17 +201,26 @@ export default function GunLineage() {
       el.style.height = `${distance / SPEED + window.innerHeight}px`;
       meadowBack.style.width = `${track.scrollWidth * 1.12 + window.innerWidth}px`;
       meadowFront.style.width = `${track.scrollWidth * 1.24 + window.innerWidth}px`;
+      for (const p of plates) p.centre = p.folio.offsetLeft + p.folio.offsetWidth / 2;
     };
 
-    /** The one driver: scroll progress → the album, the meadow, the chase. */
+    /** The one driver: scroll progress → the album, its plates, the meadow, the chase. */
     const render = (p: number) => {
       progress = p;
       const x = p * distance;
+      const vw = window.innerWidth;
       track.style.transform = `translate3d(${-x}px, 0, 0)`;
       meadowBack.style.transform = `translate3d(${-x * 1.12}px, 0, 0)`;
       meadowFront.style.transform = `translate3d(${-x * 1.24}px, 0, 0)`;
       rule.style.transform = `scaleX(${p})`;
-      const vw = window.innerWidth;
+      // Each plate as it passes: light runs over its glass, the treasure
+      // floats a little in depth, and the rosette turns.
+      for (const plate of plates) {
+        const n = Math.max(-1.5, Math.min(1.5, (plate.centre - x - vw / 2) / vw));
+        plate.sheen.style.transform = `translate3d(${-n * 130}%, 0, 0) skewX(-14deg)`;
+        plate.pieces.style.transform = `translate3d(${-n * 26}px, 0, 0)`;
+        plate.crown.style.transform = `translate(-50%, 0) rotate(${n * -24}deg)`;
+      }
       // The cheetah gains on the deer as the album turns; the deer bound.
       const run: Record<string, [number, number, number, number]> = {
         cheetah: [-0.16, 0.5, 170, 5],
@@ -224,6 +278,11 @@ export default function GunLineage() {
       el.removeEventListener("focusin", onFocus);
       el.style.height = "";
       track.style.transform = "";
+      for (const plate of plates) {
+        plate.sheen.style.transform = "";
+        plate.pieces.style.transform = "";
+        plate.crown.style.transform = "";
+      }
     };
   }, [travel]);
 
@@ -258,7 +317,7 @@ export default function GunLineage() {
           {FOLIOS.map((folio, i) => (
             <Fragment key={folio.id}>
               <Gutter seed={i * 31 + 5} />
-              <FolioPage folio={folio} />
+              <Plate folio={folio} />
             </Fragment>
           ))}
           <Gutter seed={211} />

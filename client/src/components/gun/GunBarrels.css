@@ -1,10 +1,12 @@
-/* Scene 2: the barrels. A night velvet room; a sticky stage scrubbed by scroll. */
+/* Scene 2: the barrels. An ivory room behind a carved marble jali of
+   octagons (the Met's jali screen, 1985.240.2, CC0); a sticky stage scrubbed
+   by scroll. */
 .gun-barrels-scene {
   --glow: 0;
   position: relative;
   height: 250svh;
-  background: var(--album-night);
-  color: var(--album-paper);
+  background: var(--album-paper);
+  color: var(--album-ink);
 }
 .gun-barrels-stage {
   position: sticky;
@@ -14,16 +16,17 @@
   isolation: isolate;
 }
 
-/* The room: gold-flowered velvet in the dark, a light falling from above,
-   and a ruby warmth that rises as the bores light. */
+/* The room: light falling from above onto ivory, the jali carved into the
+   wall, and a ruby warmth that rises as the bores light. */
 .gun-barrels-room {
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(60% 55% at 50% 45%, color-mix(in srgb, var(--album-maroon) 34%, transparent), transparent 72%),
-    radial-gradient(80% 60% at 50% -10%, color-mix(in srgb, var(--album-gold) 14%, transparent), transparent 70%),
-    var(--album-night);
+    radial-gradient(70% 60% at 50% 46%, var(--album-paper) 30%, transparent 75%),
+    radial-gradient(130% 100% at 50% 40%, transparent 55%, color-mix(in srgb, var(--album-gold-deep) 22%, transparent)),
+    url("/brand/folio/paper.svg"),
+    var(--album-paper);
 }
 .gun-barrels-room::before,
 .gun-barrels-room::after {
@@ -32,13 +35,14 @@
   inset: 0;
 }
 .gun-barrels-room::before {
-  background: url("/mughal/velvet-rows.webp") 50% 0 / max(100%, 900px) auto repeat-y;
-  opacity: 0.32;
-  mask-image: radial-gradient(75% 70% at 50% 50%, transparent 20%, var(--album-night) 85%);
+  background: url("/gun/ornament/jali.webp") 50% 50% / clamp(220px, 19vw, 300px) repeat;
+  opacity: 0.2;
+  /* The lattice is clearest at the edges of the room, quiet behind the barrels. */
+  mask-image: radial-gradient(60% 58% at 50% 48%, transparent 20%, var(--album-night) 78%);
 }
 /* The ruby warmth: opacity only, driven by the scroll. */
 .gun-barrels-room::after {
-  background: radial-gradient(45% 40% at 50% 50%, color-mix(in srgb, var(--album-maroon) 55%, transparent), transparent 70%);
+  background: radial-gradient(45% 40% at 50% 50%, color-mix(in srgb, var(--album-maroon) 22%, transparent), transparent 70%);
   opacity: var(--glow);
 }
 
@@ -88,7 +92,7 @@
   text-align: center;
   font: 300 clamp(40px, 4.4vw, 72px) / 1 var(--font-serif);
   letter-spacing: -0.02em;
-  color: var(--album-paper);
+  color: var(--album-ink);
   text-wrap: balance;
 }
 

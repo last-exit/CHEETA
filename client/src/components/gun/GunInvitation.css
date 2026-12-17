@@ -191,9 +191,18 @@
 /* ---------- Next: the Masquerade ---------- */
 .gun-next {
   position: relative;
+  isolation: isolate;
   background: var(--album-night);
   border-top: 1px solid color-mix(in srgb, var(--album-gold) 38%, transparent);
   border-bottom: 1px solid color-mix(in srgb, var(--album-gold) 38%, transparent);
+}
+.gun-next::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/gun/ornament/illumination.webp") 0 0 / auto 240px repeat;
+  opacity: 0.16;
 }
 .gun-next-link {
   position: relative;

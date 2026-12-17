@@ -1,10 +1,12 @@
-/* Scene 3: the lineage. A paper room; an album of real pieces passes by over
-   a meadow. Every size in a page is a share of --h, the page's height. */
+/* Scene 3: the lineage. A paper room sprinkled with gold, where an album of
+   real treasures passes by over a meadow. Every size in a plate is a share of
+   --h, the plate's height. */
 .lin {
-  --h: min(74svh, 700px);
-  --track-top: 8svh;
+  --h: min(58svh, 580px);
+  --track-top: 11svh;
   --meadow-h: 17svh;
   --gutter-h: 36svh;
+  --rule: color-mix(in srgb, var(--album-gold) 80%, var(--album-gold-deep));
   position: relative;
   background: var(--album-paper);
   color: var(--album-ink);
@@ -16,15 +18,25 @@
   overflow: clip;
   isolation: isolate;
 }
+
+/* The room: ivory paper with Shah Jahan's gold birds and flowers on it
+   (from the Met's shamsa folio, 55.121.10.39, CC0), light from above. */
 .lin-room {
   position: absolute;
   inset: 0;
   z-index: 0;
   background:
-    linear-gradient(to top, color-mix(in srgb, var(--album-gold) 22%, transparent), transparent 26%),
-    radial-gradient(120% 80% at 50% 40%, transparent 55%, color-mix(in srgb, var(--album-gold-deep) 14%, transparent)),
+    linear-gradient(to top, color-mix(in srgb, var(--album-gold) 20%, transparent), transparent 24%),
+    radial-gradient(120% 85% at 50% 30%, transparent 50%, color-mix(in srgb, var(--album-gold-deep) 16%, transparent)),
     url("/brand/folio/paper.svg"),
     var(--album-paper);
+}
+.lin-room::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/gun/ornament/illumination.webp") 0 0 / auto 320px repeat;
+  opacity: 0.3;
 }
 
 /* ---------- The album, travelling left ---------- */
@@ -33,42 +45,42 @@
   z-index: 1;
   top: var(--track-top);
   left: 0;
-  height: var(--h);
   display: flex;
+  align-items: flex-start;
   will-change: transform;
 }
 .lin-track > * {
   flex: none;
 }
 
-/* The opening: a gilt vine and a line. */
 .lin-intro,
 .lin-end {
+  height: var(--h);
   display: flex;
   align-items: center;
   gap: calc(var(--h) * 0.08);
   padding-left: calc(var(--h) * 0.12);
 }
 .lin-intro-words {
-  width: calc(var(--h) * 0.86);
+  width: calc(var(--h) * 0.95);
 }
 .lin-intro h2 {
   margin: 0;
-  font: 300 calc(var(--h) * 0.105) / 0.98 var(--font-serif);
+  font: 300 calc(var(--h) * 0.12) / 0.98 var(--font-serif);
   letter-spacing: -0.025em;
   color: var(--album-ink);
   text-wrap: balance;
 }
 .lin-intro p {
   max-width: 32ch;
-  margin: calc(var(--h) * 0.045) 0 0;
+  margin: calc(var(--h) * 0.05) 0 0;
   font: 400 17px / 1.55 var(--font-sans);
   color: var(--album-ink-muted);
 }
 .lin-vine {
   align-self: flex-end;
-  width: calc(var(--h) * 0.17);
-  height: calc(var(--h) + 100svh - var(--track-top) - var(--h) - 2svh);
+  width: calc(var(--h) * 0.18);
+  height: calc(100svh - var(--track-top) - 2svh);
   margin-bottom: calc(-1 * (100svh - var(--track-top) - var(--h) - 2svh));
 }
 .lin-end {
@@ -81,10 +93,11 @@
   color: var(--album-ink-muted);
 }
 
-/* Tall flowers grow in the gaps between pages, from the floor of the room. */
+/* Tall flowers grow in the gaps between plates, from the floor of the room. */
 .lin-gutter {
   position: relative;
-  width: calc(var(--h) * 0.42);
+  width: calc(var(--h) * 0.44);
+  height: var(--h);
 }
 .lin-gutter img {
   position: absolute;
@@ -93,53 +106,189 @@
   max-width: none;
 }
 
-/* ---------- A folio: the album margin, a gilt rule, the field ---------- */
+/* ---------- A plate: gilt edge, illuminated margin, jadval, field ---------- */
 .lin-folio {
-  --m: calc(var(--h) * 0.075);
-  --p: calc(var(--h) * 0.05);
-  height: var(--h);
-  padding: var(--m);
-  background:
-    url("/mughal/album-margin-top.webp") 0 0 / auto calc(var(--h) * 0.25) repeat,
-    color-mix(in srgb, var(--album-gold) 35%, var(--album-paper));
-  box-shadow:
-    0 1px 1px color-mix(in srgb, var(--album-ink) 18%, transparent),
-    0 26px 44px -26px color-mix(in srgb, var(--album-ink) 60%, transparent),
-    0 60px 90px -60px color-mix(in srgb, var(--album-gold-deep) 70%, transparent);
+  --aspect: 0.82;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: calc(var(--h) * var(--aspect));
 }
-.lin-folio[data-layout="long"] { width: calc(var(--h) * 1.66); }
-.lin-folio[data-layout="round"] { width: calc(var(--h) * 1.52); }
-.lin-folio[data-layout="scene"] { width: calc(var(--h) * 1.62); }
-.lin-folio[data-layout="portraits"] { width: calc(var(--h) * 1.62); }
-.lin-folio[data-layout="kit"] { width: calc(var(--h) * 1.62); }
+.lin-folio[data-layout="round"] { --aspect: 1.18; }
+.lin-folio[data-layout="scene"] { --aspect: 1.28; }
+.lin-folio[data-layout="portraits"] { --aspect: 1.5; }
+
+.lin-plate {
+  position: relative;
+  height: var(--h);
+  padding: 3px;
+  /* Beaten gold, catching the light along one edge. */
+  background: linear-gradient(
+    135deg,
+    var(--album-gold-deep),
+    var(--album-gold) 26%,
+    color-mix(in srgb, var(--album-paper) 50%, var(--album-gold)) 48%,
+    var(--album-gold) 66%,
+    var(--album-gold-deep)
+  );
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--album-gold-deep) 55%, transparent),
+    0 2px 3px color-mix(in srgb, var(--album-ink) 16%, transparent),
+    0 34px 54px -32px color-mix(in srgb, var(--album-ink) 50%, transparent),
+    0 80px 110px -70px color-mix(in srgb, var(--album-gold-deep) 70%, transparent);
+}
+/* Shah Jahan's rosette, set on the plate like the jewel of a clasp. */
+.lin-crown {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: calc(var(--h) * -0.09);
+  width: calc(var(--h) * 0.18);
+  height: auto;
+  max-width: none;
+  transform: translate(-50%, 0);
+  filter: drop-shadow(0 8px 10px color-mix(in srgb, var(--album-ink) 26%, transparent));
+  will-change: transform;
+}
+.lin-margin {
+  position: relative;
+  height: 100%;
+  padding: calc(var(--h) * 0.06);
+  background:
+    url("/gun/ornament/illumination.webp") 50% 50% / auto calc(var(--h) * 0.3) repeat,
+    url("/brand/folio/paper.svg"),
+    var(--album-paper);
+}
+/* A gilt diamond on each corner of the margin. */
+.lin-corner {
+  position: absolute;
+  z-index: 2;
+  width: calc(var(--h) * 0.036);
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--album-paper) 40%, var(--album-gold)), var(--album-gold) 45%, var(--album-gold-deep));
+  rotate: 45deg;
+  box-shadow: 0 0 0 2px var(--album-paper), 0 0 0 3px var(--album-gold);
+}
+.lin-corner[data-corner="tl"] { top: calc(var(--h) * 0.03 - var(--h) * 0.018); left: calc(var(--h) * 0.03 - var(--h) * 0.018); }
+.lin-corner[data-corner="tr"] { top: calc(var(--h) * 0.03 - var(--h) * 0.018); right: calc(var(--h) * 0.03 - var(--h) * 0.018); }
+.lin-corner[data-corner="bl"] { bottom: calc(var(--h) * 0.03 - var(--h) * 0.018); left: calc(var(--h) * 0.03 - var(--h) * 0.018); }
+.lin-corner[data-corner="br"] { bottom: calc(var(--h) * 0.03 - var(--h) * 0.018); right: calc(var(--h) * 0.03 - var(--h) * 0.018); }
 
 .lin-field {
   position: relative;
   height: 100%;
-  padding: var(--p);
+  padding: calc(var(--h) * 0.05);
   display: grid;
-  column-gap: calc(var(--h) * 0.06);
+  column-gap: calc(var(--h) * 0.05);
   row-gap: calc(var(--h) * 0.03);
-  background: url("/brand/folio/paper.svg"), var(--album-paper);
-  /* The jadval: a fine gilt rule, a ruled maroon line, a broad gold rule. */
+  /* A pool of light where the treasure lies. */
+  background:
+    radial-gradient(ellipse 70% 52% at 50% 34%, var(--album-paper), transparent 72%),
+    url("/brand/folio/paper.svg"),
+    color-mix(in srgb, var(--album-paper) 86%, var(--album-gold));
+  /* The jadval: a gilt rule, a broad gold rule, a ruled maroon line, gold. */
   box-shadow:
     0 0 0 1px var(--album-gold-deep),
     0 0 0 4px var(--album-gold),
     0 0 0 5px var(--album-maroon),
     0 0 0 7px color-mix(in srgb, var(--album-gold) 80%, var(--album-paper)),
-    0 0 0 8px var(--album-gold-deep);
+    0 0 0 8px var(--album-gold-deep),
+    inset 0 0 calc(var(--h) * 0.06) color-mix(in srgb, var(--album-gold-deep) 16%, transparent);
 }
-.lin-pieces {
-  display: flex;
-  align-items: flex-end;
-  gap: calc(var(--h) * 0.05);
-  min-width: 0;
+/* The glass: light runs over the plate as it passes the middle of the room. */
+.lin-glass {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+.lin-sheen {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 30%;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--album-paper) 55%, transparent) 46%,
+    color-mix(in srgb, var(--album-paper) 80%, transparent) 50%,
+    color-mix(in srgb, var(--album-paper) 55%, transparent) 54%,
+    transparent
+  );
+  mix-blend-mode: screen;
+  opacity: 0.45;
+  will-change: transform;
 }
 
-/* The connecting line: the piece, then the frame. */
+/* ---------- Inside a plate ---------- */
+.lin-pieces {
+  grid-area: pieces;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: calc(var(--h) * 0.05);
+  min-width: 0;
+  will-change: transform;
+}
+.lin-object {
+  display: block;
+  min-width: 0;
+}
+.lin-object img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.lin-object[data-cut] img {
+  filter:
+    drop-shadow(0 2px 1px color-mix(in srgb, var(--album-ink) 22%, transparent))
+    drop-shadow(0 18px 16px color-mix(in srgb, var(--album-ink) 24%, transparent));
+}
+/* A painting is mounted: a paper mat and a gilt line. */
+.lin-object:not([data-cut]) img {
+  padding: calc(var(--h) * 0.012);
+  background: var(--album-paper);
+  box-shadow:
+    0 0 0 1px var(--album-gold),
+    0 16px 28px -14px color-mix(in srgb, var(--album-ink) 45%, transparent);
+}
+.lin-words {
+  grid-area: words;
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--h) * 0.018);
+  text-align: center;
+  align-self: center;
+}
+.lin-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--album-gold);
+}
+.lin-divider::before,
+.lin-divider::after {
+  content: "";
+  width: calc(var(--h) * 0.08);
+  height: 1px;
+  background: currentColor;
+}
+.lin-divider svg {
+  width: calc(var(--h) * 0.032);
+  height: calc(var(--h) * 0.032);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+.lin-divider circle {
+  fill: currentColor;
+  stroke: none;
+}
 .lin-line {
   margin: 0;
-  font: 300 calc(var(--h) * 0.041) / 1.2 var(--font-serif);
+  font: 300 calc(var(--h) * 0.037) / 1.22 var(--font-serif);
   letter-spacing: -0.01em;
   color: var(--album-ink);
   text-wrap: balance;
@@ -152,81 +301,24 @@
   color: var(--album-gold-deep);
 }
 
-/* ---------- Pieces and their museum labels ---------- */
-.lin-piece,
+/* Maharajah: a still life in a double gilt rule, or a picture in an arch. */
 .lin-maharajah {
-  margin: 0;
-  min-width: 0;
-}
-.lin-piece-object {
+  grid-area: maharajah;
+  position: relative;
   display: block;
+  min-width: 0;
+  justify-self: center;
+  align-self: center;
 }
-.lin-piece-object img {
+.lin-still > img {
   display: block;
   width: 100%;
   height: auto;
-}
-.lin-piece[data-cut] .lin-piece-object img {
-  filter: drop-shadow(0 14px 12px color-mix(in srgb, var(--album-ink) 22%, transparent));
-}
-.lin-piece:not([data-cut]) .lin-piece-object img {
-  box-shadow:
-    0 1px 2px color-mix(in srgb, var(--album-ink) 25%, transparent),
-    0 14px 26px -14px color-mix(in srgb, var(--album-ink) 45%, transparent);
-}
-.lin-label {
-  display: grid;
-  gap: 2px;
-  max-width: 36ch;
-  margin-top: calc(var(--h) * 0.022);
-  font: 400 12.5px / 1.45 var(--font-sans);
-  color: var(--album-ink-muted);
-}
-.lin-label-title {
-  font: 400 17px / 1.25 var(--font-serif);
-  color: var(--album-ink);
-}
-.lin-label-credit {
-  font-size: 12px;
-}
-/* A gold underline draws in on hover. */
-.lin-link {
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  font: 500 11.5px / 1 var(--font-sans);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--album-gold-deep);
-  text-decoration: none;
-  background: linear-gradient(var(--album-gold), var(--album-gold)) 0 calc(100% - 5px) / 0 1px no-repeat;
-  transition: background-size 420ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.lin-link:hover,
-.lin-link:focus-visible {
-  background-size: 100% 1px;
-}
-.lin-link:focus-visible {
-  outline: 2px solid var(--album-gold-deep);
-  outline-offset: 3px;
-  border-radius: 1px;
-}
-
-/* Maharajah: a still life in a double gilt rule, or a picture in an arch. */
-.lin-still-frame {
-  position: relative;
-  display: block;
   box-shadow:
     0 0 0 1px var(--album-gold-deep),
     0 0 0 5px var(--album-paper),
     0 0 0 6px var(--album-gold),
     0 18px 30px -18px color-mix(in srgb, var(--album-ink) 55%, transparent);
-}
-.lin-still-frame > img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 .lin-arch {
   padding: 22px 20px 0;
@@ -236,9 +328,9 @@
 .lin-detail {
   --oct: polygon(29.3% 0, 70.7% 0, 100% 29.3%, 100% 70.7%, 70.7% 100%, 29.3% 100%, 0 70.7%, 0 29.3%);
   position: absolute;
-  top: calc(var(--h) * -0.07);
-  left: calc(var(--h) * -0.09);
-  width: calc(var(--h) * 0.22);
+  top: calc(var(--h) * -0.06);
+  left: calc(var(--h) * -0.08);
+  width: calc(var(--h) * 0.19);
   aspect-ratio: 1;
   filter: drop-shadow(0 10px 12px color-mix(in srgb, var(--album-ink) 35%, transparent));
 }
@@ -262,84 +354,141 @@
   height: auto;
 }
 
-/* ---------- The page layouts ---------- */
-/* The long gun across the page; its label under it; the still life beside. */
+/* ---------- The plate layouts ---------- */
+/* Portrait: the long gun laid across the whole plate, the line, the still life. */
 .lin-folio[data-layout="long"] .lin-field {
-  grid-template-columns: 1fr calc(var(--h) * 0.66);
   grid-template-rows: auto auto 1fr;
-  grid-template-areas: "gun gun" "label still" "line still";
+  grid-template-areas: "pieces" "words" "maharajah";
 }
-.lin-folio[data-layout="long"] .lin-pieces,
-.lin-folio[data-layout="long"] .lin-piece {
-  display: contents;
-}
-.lin-folio[data-layout="long"] .lin-piece-object {
-  grid-area: gun;
-  padding: calc(var(--h) * 0.01) calc(var(--h) * 0.02) 0;
-}
-.lin-folio[data-layout="long"] .lin-label {
-  grid-area: label;
-  align-self: start;
-  margin: 0;
-}
-.lin-folio[data-layout="long"] .lin-line {
-  grid-area: line;
-  align-self: end;
+.lin-folio[data-layout="long"] .lin-object {
+  width: 132%;
+  margin: calc(var(--h) * 0.01) -16% 0;
 }
 .lin-folio[data-layout="long"] .lin-maharajah {
-  grid-area: still;
-  align-self: end;
+  width: 88%;
 }
-
-/* The round shield beside the still life, the line beneath both. */
+/* Here the loupe sits low, clear of the line above. */
+.lin-folio[data-layout="long"] .lin-detail {
+  top: auto;
+  bottom: calc(var(--h) * -0.04);
+  left: auto;
+  right: calc(var(--h) * -0.09);
+}
+/* Wide: the shield beside the still life, the line beneath. */
 .lin-folio[data-layout="round"] .lin-field {
-  grid-template-columns: calc(var(--h) * 0.5) 1fr;
+  grid-template-columns: calc(var(--h) * 0.42) 1fr;
   grid-template-rows: 1fr auto;
-  grid-template-areas: "pieces still" "line line";
+  grid-template-areas: "pieces maharajah" "words words";
 }
-.lin-folio[data-layout="round"] .lin-pieces { grid-area: pieces; align-items: center; }
-.lin-folio[data-layout="round"] .lin-piece { width: 100%; }
-.lin-folio[data-layout="round"] .lin-piece-object { width: 88%; margin: 0 auto; }
-.lin-folio[data-layout="round"] .lin-maharajah { grid-area: still; align-self: center; }
-.lin-folio[data-layout="round"] .lin-line { grid-area: line; text-align: center; }
-
-/* The hunt painting, the film under an arch, the line beneath. */
+.lin-folio[data-layout="round"] .lin-pieces {
+  align-items: center;
+}
+.lin-folio[data-layout="round"] .lin-maharajah {
+  width: 100%;
+}
+/* Wide: the hunt painting beside the film under an arch. */
 .lin-folio[data-layout="scene"] .lin-field {
-  grid-template-columns: calc(var(--h) * 0.66) 1fr;
-  grid-template-rows: auto 1fr;
-  grid-template-areas: "line line" "pieces film";
+  grid-template-columns: calc(var(--h) * 0.64) 1fr;
+  grid-template-rows: 1fr auto;
+  grid-template-areas: "pieces maharajah" "words words";
 }
-.lin-folio[data-layout="scene"] .lin-pieces { grid-area: pieces; align-items: flex-start; }
-.lin-folio[data-layout="scene"] .lin-maharajah { grid-area: film; align-self: start; width: calc(var(--h) * 0.38); justify-self: center; }
-.lin-folio[data-layout="scene"] .lin-line { grid-area: line; text-align: center; }
-
+.lin-folio[data-layout="scene"] .lin-pieces {
+  align-items: center;
+}
+.lin-folio[data-layout="scene"] .lin-object {
+  width: 100%;
+}
+.lin-folio[data-layout="scene"] .lin-maharajah {
+  width: calc(var(--h) * 0.36);
+}
 /* Two portraits face each other; the line stands between them. */
 .lin-folio[data-layout="portraits"] .lin-field {
-  grid-template-columns: calc(var(--h) * 0.44) 1fr calc(var(--h) * 0.44);
-  grid-template-rows: 1fr;
-  grid-template-areas: "pieces line portrait";
+  grid-template-columns: calc(var(--h) * 0.38) minmax(calc(var(--h) * 0.4), 1fr) calc(var(--h) * 0.36);
+  grid-template-areas: "pieces words maharajah";
 }
-.lin-folio[data-layout="portraits"] .lin-pieces { grid-area: pieces; align-items: flex-start; }
-.lin-folio[data-layout="portraits"] .lin-maharajah { grid-area: portrait; align-self: start; }
+.lin-folio[data-layout="portraits"] .lin-pieces {
+  align-items: center;
+}
+.lin-folio[data-layout="portraits"] .lin-object {
+  width: 100%;
+}
+.lin-folio[data-layout="portraits"] .lin-maharajah {
+  width: 100%;
+}
 .lin-folio[data-layout="portraits"] .lin-line {
-  grid-area: line;
-  align-self: center;
-  text-align: center;
-  font-size: calc(var(--h) * 0.046);
+  font-size: calc(var(--h) * 0.042);
+}
+/* Portrait: the hunter's kit, the line, the still life. */
+.lin-folio[data-layout="kit"] .lin-field {
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas: "pieces" "words" "maharajah";
+}
+.lin-folio[data-layout="kit"] .lin-pieces {
+  height: calc(var(--h) * 0.15);
+  align-items: center;
+}
+.lin-folio[data-layout="kit"] .lin-object {
+  height: 100%;
+}
+.lin-folio[data-layout="kit"] .lin-object img {
+  width: auto;
+  height: 100%;
+}
+.lin-folio[data-layout="kit"] .lin-maharajah {
+  width: 76%;
 }
 
-/* The hunter's kit laid out under the line; the still life beside. */
-.lin-folio[data-layout="kit"] .lin-field {
-  grid-template-columns: 1fr calc(var(--h) * 0.64);
-  grid-template-rows: auto 1fr;
-  grid-template-areas: "line still" "pieces still";
+/* ---------- The plaques on the wall below ---------- */
+.lin-plaques {
+  display: flex;
+  gap: calc(var(--h) * 0.04);
+  margin-top: 1.8svh;
 }
-.lin-folio[data-layout="kit"] .lin-line { grid-area: line; }
-.lin-folio[data-layout="kit"] .lin-pieces { grid-area: pieces; align-items: flex-end; }
-.lin-folio[data-layout="kit"] .lin-piece { flex: 1 1 0; }
-.lin-folio[data-layout="kit"] [data-piece="flask"] .lin-piece-object { width: 86%; }
-.lin-folio[data-layout="kit"] [data-piece="primer"] .lin-piece-object { width: 100%; }
-.lin-folio[data-layout="kit"] .lin-maharajah { grid-area: still; align-self: center; }
+.lin-plaque {
+  flex: 1 1 0;
+  display: grid;
+  align-content: start;
+  gap: 1px;
+  min-width: 0;
+  margin: 0;
+  padding-top: 9px;
+  border-top: 1px solid var(--rule);
+  font: 400 11.5px / 1.42 var(--font-sans);
+  color: var(--album-ink-muted);
+}
+.lin-plaque-title {
+  font: 400 14.5px / 1.25 var(--font-serif);
+  color: var(--album-ink);
+}
+.lin-plaque-credit {
+  font-size: 11px;
+}
+.lin-plaque-house {
+  flex: 0.8 1 0;
+}
+/* A gold underline draws in on hover. */
+.lin-link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  font: 500 11px / 1 var(--font-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--album-gold-deep);
+  text-decoration: none;
+  background: linear-gradient(var(--album-gold), var(--album-gold)) 0 calc(100% - 5px) / 0 1px no-repeat;
+  transition: background-size 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lin-link:hover,
+.lin-link:focus-visible {
+  background-size: 100% 1px;
+}
+.lin-link:focus-visible {
+  outline: 2px solid var(--album-gold-deep);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
 
 /* ---------- The meadow, in three depths ---------- */
 .lin .meadow {
@@ -422,7 +571,7 @@
   transform: scaleX(0);
 }
 
-/* ---------- Without travel (reduced motion, phones): the pages stack ---------- */
+/* ---------- Without travel (reduced motion, phones): the plates stack ---------- */
 .lin:not([data-travel]) .lin-stage {
   position: relative;
   height: auto;
@@ -431,13 +580,13 @@
 .lin:not([data-travel]) .lin-track {
   position: relative;
   top: auto;
-  height: auto;
   flex-direction: column;
   align-items: center;
   padding-top: 96px;
 }
 .lin:not([data-travel]) .lin-progress,
-.lin:not([data-travel]) .lin-stage::after {
+.lin:not([data-travel]) .lin-stage::after,
+.lin:not([data-travel]) .lin-sheen {
   display: none;
 }
 .lin:not([data-travel]) .lin-gutter {
@@ -446,31 +595,35 @@
 }
 .lin:not([data-travel]) .lin-gutter img {
   bottom: 0;
-  height: auto;
-}
-.lin:not([data-travel]) .lin-gutter img {
   max-height: 100%;
 }
 .lin:not([data-travel]) .lin-vine {
   height: calc(var(--h) * 0.8);
   margin: 0;
 }
+.lin:not([data-travel]) .lin-intro,
+.lin:not([data-travel]) .lin-end {
+  height: auto;
+}
 .lin:not([data-travel]) .lin-end {
   padding-top: 24px;
+}
+.lin:not([data-travel]) .lin-folio {
+  margin-top: calc(var(--h) * 0.1);
 }
 .lin:not([data-travel]) .lin-animal-cheetah { left: 8%; }
 .lin:not([data-travel]) .lin-animal-buck { left: 50%; }
 .lin:not([data-travel]) .lin-animal-does { left: 72%; }
 @media (min-width: 768px) {
   .lin:not([data-travel]) {
-    --h: 640px;
+    --h: 600px;
   }
 }
 
 /* ---------- Phones: one column, everything at the width of the hand ---------- */
 @media (max-width: 767px) {
   .lin {
-    --h: 560px;
+    --h: 520px;
     --meadow-h: 110px;
     --gutter-h: 260px;
   }
@@ -499,57 +652,81 @@
     justify-content: space-between;
     padding: 24px 20px 0;
   }
-  .lin-folio,
-  .lin-folio[data-layout] {
-    width: calc(100% - 24px);
-    height: auto;
-    --m: 14px;
-    --p: 20px;
-    background-size: auto 120px, auto;
+  .lin .lin-folio[data-layout] {
+    width: calc(100% - 32px);
+    margin-top: 64px;
   }
-  .lin-folio[data-layout] .lin-field {
+  .lin-plate {
+    height: auto;
+  }
+  .lin-crown {
+    top: -38px;
+    width: 78px;
+  }
+  .lin-margin {
+    height: auto;
+    padding: 18px;
+    background-size: auto 120px, auto, auto;
+  }
+  .lin-corner {
+    width: 12px;
+  }
+  .lin-corner[data-corner] {
+    --c: 3px;
+  }
+  .lin-corner[data-corner="tl"] { top: 3px; left: 3px; }
+  .lin-corner[data-corner="tr"] { top: 3px; right: 3px; }
+  .lin-corner[data-corner="bl"] { bottom: 3px; left: 3px; }
+  .lin-corner[data-corner="br"] { bottom: 3px; right: 3px; }
+  .lin .lin-folio[data-layout] .lin-field {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 22px;
     height: auto;
+    padding: 30px 18px 24px;
   }
   .lin-folio[data-layout] .lin-pieces {
-    display: flex;
-    align-items: flex-end;
+    width: 100%;
+    height: auto;
   }
-  .lin-folio[data-layout] .lin-piece {
-    display: block;
+  .lin-folio[data-layout="long"] .lin-object {
+    width: 116%;
+    margin: 0 -8%;
   }
-  .lin-folio[data-layout] .lin-piece-object {
-    padding: 0;
-  }
-  .lin-folio[data-layout] .lin-label {
-    margin-top: 12px;
-  }
-  .lin-folio[data-layout] .lin-line {
-    font-size: 24px;
-    text-align: left;
-  }
-  .lin-folio[data-layout="round"] .lin-piece-object {
+  .lin-folio[data-layout="round"] .lin-object {
     width: 72%;
+  }
+  .lin-folio[data-layout="scene"] .lin-object,
+  .lin-folio[data-layout="portraits"] .lin-object {
+    width: 88%;
+  }
+  .lin-folio[data-layout="kit"] .lin-pieces {
+    height: 110px;
+  }
+  .lin-folio[data-layout] .lin-maharajah {
+    width: 88%;
   }
   .lin-folio[data-layout="scene"] .lin-maharajah,
   .lin-folio[data-layout="portraits"] .lin-maharajah {
-    width: 78%;
-    align-self: center;
+    width: 72%;
   }
-  .lin-folio[data-layout="portraits"] .lin-piece-object {
-    width: 82%;
+  .lin-folio[data-layout] .lin-line {
+    font-size: 22px;
+  }
+  .lin-folio[data-layout] .lin-words {
+    order: 0;
+  }
+  .lin-plaques {
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .lin-plaque {
+    flex: 1 1 140px;
   }
   .lin-detail {
     top: -18px;
-    left: -10px;
-    width: 104px;
-  }
-  .lin-still-frame {
-    margin-left: 8px;
-  }
-  .lin-label-title {
-    font-size: 16px;
+    left: -12px;
+    width: 92px;
   }
 }

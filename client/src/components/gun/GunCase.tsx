@@ -10,7 +10,7 @@ import "./GunCase.css";
 export default function GunCase() {
   const [lens, setLens] = useState("ruby");
   return (
-    <div className="gun-case" data-chrome="night" data-lens={lens} data-scroll="pin">
+    <div className="gun-case" data-chrome="paper" data-lens={lens} data-scroll="pin">
       <div className="gun-case-room" aria-hidden="true">
         <span data-glow="ruby" />
         <span data-glow="smoke" />

@@ -30,6 +30,18 @@ Real pieces shown beside Maharajah on `/collection/barrel`. All are public domai
 | gun/lineage/primer-rajasthan*.webp | *Primer*, Indian, Rajasthan, 18th century. 36.25.2375 | https://www.metmuseum.org/art/collection/search/30471 | Bequest of George C. Stone, 1935 | CC0 |
 | gun/lineage/shield-hunting*.webp | *Shield with Hunting and Landscape Vignettes*, India, second half 17th century. 1976.176.3 | https://www.metmuseum.org/art/collection/search/452815 | Fletcher Fund, 1976 | CC0 |
 
+### Gun Collection page: patterns and ornament
+
+Lifted from these CC0 works (The Metropolitan Museum of Art, Open Access) as transparent gold or ink layers, so they lie on the paper like a watermark. Files in `client/public/gun/ornament/`.
+
+| File | Work | Met record | Licence |
+|---|---|---|---|
+| gun/ornament/illumination.webp | The gold birds and flowers painted on the paper of *Rosette Bearing the Names and Titles of Shah Jahan*, folio from the Shah Jahan Album, ca. 1645. 55.121.10.39. Mirrored into a tile | https://www.metmuseum.org/art/collection/search/451286 | CC0 |
+| gun/ornament/shamsa.webp | The rosette (shamsa) of the same folio, cut out in a circle | https://www.metmuseum.org/art/collection/search/451286 | CC0 |
+| gun/ornament/jali.webp | One repeat of the octagonal lattice of a *Pierced Window Screen (Jali)*, marble, early 17th century. 1985.240.2. Mirrored into a tile | https://www.metmuseum.org/art/collection/search/453261 | CC0 |
+| gun/ornament/palampore.webp | *Bed Cover (Palampore)*, India, 18th century. 17.98. Its flowering tree, as an ink layer | https://www.metmuseum.org/art/collection/search/446893 | CC0 |
+| gun/garden/*-gold.webp | The Davis Album flowers (above), recoloured in the house golds | as above | CC0 |
+
 ## Hayrat page
 
 Photographs in `client/public/hayrat/` (carpet, folios, glass, silver, carpet piece, ivory wordmark) are Hayrat Fine Arts' own images from https://fine-arts.hayratdubai.com/, used with the family's permission for this tribute. Titles and attributions on the page follow Hayrat's own catalogue text.
