@@ -14,6 +14,8 @@ export function useChromeVeil(root: RefObject<HTMLElement | null>, selector: str
     const hits = (mark: DOMRect | undefined) => {
       if (!mark || mark.width === 0) return false;
       return Array.from(root.current?.querySelectorAll<HTMLElement>(selector) ?? []).some(item => {
+        // The chrome's own links and buttons never count as content under it.
+        if (item.closest(".house-wordmark, .house-navigation, .gun-skip-link")) return false;
         const r = item.getBoundingClientRect();
         return (
           r.width > 0 &&
