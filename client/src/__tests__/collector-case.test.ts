@@ -66,7 +66,8 @@ describe("The single-case Gun journey", () => {
     expect(markup).not.toContain("collector-case-frame");
     expect(markup).toContain('clip-path="url(');
     expect(markup).toContain("One pair is shown at a time");
-    expect(markup).toContain('aria-label="Next lens colour"');
+    expect(markup).toContain('role="radiogroup"');
+    expect(markup).toContain('role="radio"');
     expect(markup.indexOf('id="collectors-case"')).toBeLessThan(
       markup.indexOf('data-campaign-chapter="the-showroom"')
     );

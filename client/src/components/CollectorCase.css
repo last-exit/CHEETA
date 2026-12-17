@@ -14,6 +14,17 @@
   background: var(--album-paper);
   touch-action: pan-y pinch-zoom;
 }
+.collector-case-window {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+.collector-case-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
 .collector-case-world {
   position: absolute;
   left: 50%;
@@ -52,9 +63,10 @@
 .collector-case[data-painted="true"] .collector-case-poster {
   visibility: hidden;
 }
+/* Switching lenses cross-fades one tinted glass into the next. */
 .collector-case-lens-tint {
   opacity: 0;
-  transition: filter 180ms ease-out;
+  transition: opacity 600ms ease;
 }
 .collector-case-lens-tint[data-visible="true"] {
   opacity: 1;
@@ -109,29 +121,77 @@
   font: 400 var(--campaign-heading) / 1 var(--font-serif);
   letter-spacing: -0.035em;
 }
+/* The lens selector: a label and one choice per lens, each with its colour. */
 .collector-case-selection {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 14px;
   position: absolute;
   right: var(--album-gutter);
-  bottom: 32px;
+  bottom: 28px;
   z-index: 3;
 }
 .collector-case-selection[hidden] {
   display: none;
 }
-.collector-case-selection button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
+.collector-case-lenses-label {
+  font: 500 11.5px / 1 var(--font-sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.78;
 }
-.collector-case-selection span {
-  min-width: 92px;
-  font: 400 16px / 1.2 var(--font-serif);
-  text-align: center;
-  white-space: nowrap;
+.collector-case-lenses {
+  display: flex;
+  gap: 2px;
+}
+.collector-case-stage .collector-case-lenses button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 12px;
+  font: 400 17px / 1 var(--font-serif);
+  opacity: 0.72;
+  transition: opacity 300ms ease;
+}
+.collector-case-stage .collector-case-lenses button:hover,
+.collector-case-stage .collector-case-lenses button[aria-checked="true"] {
+  opacity: 1;
+}
+.collector-case-lenses button::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 8px;
+  height: 1px;
+  background: var(--album-gold);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.collector-case-lenses button[aria-checked="true"]::after {
+  transform: scaleX(1);
+}
+.collector-case-lenses button:focus-visible {
+  outline: 2px solid var(--album-gold);
+  outline-offset: 2px;
+}
+.collector-case-swatch {
+  width: 14px;
+  aspect-ratio: 1;
+  clip-path: polygon(29.3% 0, 70.7% 0, 100% 29.3%, 100% 70.7%, 70.7% 100%, 29.3% 100%, 0 70.7%, 0 29.3%);
+  background: var(--album-gold);
+}
+[data-lens="ruby"] > .collector-case-swatch {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--album-maroon) 55%, var(--album-paper)), var(--album-maroon));
+}
+[data-lens="smoke"] > .collector-case-swatch {
+  background: linear-gradient(135deg, var(--album-ink-muted), var(--album-ink));
+}
+[data-lens="amber"] > .collector-case-swatch {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--album-gold) 60%, var(--album-paper)), var(--album-gold-deep));
 }
 .collector-case-error {
   position: absolute;
@@ -146,8 +206,7 @@
 .collector-case-error button {
   min-height: 44px;
 }
-.collector-case[data-immediate="true"] .collector-case-world,
-.collector-case[data-immediate="true"] .collector-case-lens-tint {
+.collector-case[data-immediate="true"] .collector-case-world {
   transition: none;
 }
 .collector-case[data-static="true"] {
@@ -228,13 +287,16 @@
     right: calc(var(--album-gutter) - 10px);
     gap: 0;
   }
-  .collector-case-selection span {
-    min-width: 84px;
+  .collector-case-stage .collector-case-lenses button {
+    padding: 0 9px;
     font-size: 15px;
-    text-shadow: 0 1px 8px color-mix(in srgb, var(--album-paper) 85%, transparent);
   }
-  .collector-case[data-inspecting="true"] .collector-case-selection span {
-    text-shadow: 0 1px 8px color-mix(in srgb, var(--album-night) 60%, transparent);
+  .collector-case-lenses-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
   }
   .collector-case[data-inspecting="true"] .collector-case-inspect-icon,
   .collector-case[data-inspecting="true"] .collector-case-selection {

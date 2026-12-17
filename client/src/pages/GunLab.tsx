@@ -3,6 +3,7 @@ import { useParams } from "wouter";
 import CheetahBar from "@/components/CheetahBar";
 import HeaderWordmark from "@/components/HeaderWordmark";
 import GunBarrels from "@/components/gun/GunBarrels";
+import GunCase from "@/components/gun/GunCase";
 import GunFilm from "@/components/gun/GunFilm";
 import GunLineage from "@/components/gun/GunLineage";
 import { useChromeTone } from "@/hooks/useChromeTone";
@@ -18,6 +19,7 @@ const SCENES: Record<string, { name: string; render: () => ReactNode }> = {
   "scene-1": { name: "The film", render: () => <GunFilm /> },
   "scene-2": { name: "The barrels", render: () => <GunBarrels /> },
   "scene-3": { name: "The lineage", render: () => <GunLineage /> },
+  "scene-4": { name: "The case", render: () => <GunCase /> },
 };
 
 export default function GunLab() {

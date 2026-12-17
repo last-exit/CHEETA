@@ -6,7 +6,7 @@ import {
   type CSSProperties,
   type KeyboardEvent,
 } from "react";
-import { ArrowLeft, ArrowRight, ZoomIn, ZoomOut } from "lucide-react";
+import { ZoomIn, ZoomOut } from "lucide-react";
 import {
   GUN_JOURNEY,
   GUN_LENSES,
@@ -15,10 +15,24 @@ import {
 } from "@/lib/gunJourney";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useScrollCinema } from "@/hooks/useScrollCinema";
+import { cuspedArchPath } from "@/lib/palaceGeometry";
 import "./CollectorCase.css";
 
+/** A wide cusped arch, for the case seen through a palace niche. */
+const NICHE_ARCH = cuspedArchPath({ aspect: 1.24, spring: 0.34, lobes: 9 });
+
 /** One continuous scene, separate from the retail catalogue and bag. */
-export default function CollectorCase() {
+export default function CollectorCase({
+  niche = false,
+  title = "Maharajah",
+  onLens,
+}: {
+  /** Show the case through a cusped arch, as a niche in a wall. */
+  niche?: boolean;
+  title?: string;
+  /** Told the lens study's id whenever it changes, to light the room. */
+  onLens?: (id: string) => void;
+} = {}) {
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
   const compact = useMediaQuery("(max-width: 1023px)");
   const staticView = reduced || compact || !GUN_JOURNEY.available;
@@ -38,12 +52,17 @@ export default function CollectorCase() {
   const frameButton = useRef<HTMLButtonElement>(null);
   const restoreRetryFocus = useRef(false);
   const filterId = useId().replace(/:/g, "");
+  const radios = useRef<(HTMLButtonElement | null)[]>([]);
   const stillView = staticView || failed;
   const open = stillView ? stillReady : endPainted && stillReady;
   const ready = stillView ? stillReady : painted;
   const selected = GUN_LENSES[lens];
   const InspectIcon = inspecting ? ZoomOut : ZoomIn;
   const closing = `${GUN_JOURNEY.closing}${attempt ? `?attempt=${attempt}` : ""}`;
+
+  useEffect(() => {
+    onLens?.(selected.id);
+  }, [onLens, selected.id]);
 
   useEffect(() => {
     const element = root.current;
@@ -156,7 +175,10 @@ export default function CollectorCase() {
       event.preventDefault();
       event.stopPropagation();
       setImmediate(true);
-      setLens(value => gunLensIndex(value, event.key));
+      const next = gunLensIndex(lens, event.key);
+      setLens(next);
+      if ((event.target as HTMLElement).closest(".collector-case-lenses"))
+        radios.current[next]?.focus({ preventScroll: true });
     }
   };
   const retry = () => {
@@ -192,6 +214,17 @@ export default function CollectorCase() {
           data-campaign-dark={inspecting && !compact}
           aria-busy={!ready && !failed && !stillFailed}
         >
+          {niche && (
+            <svg width="0" height="0" className="collector-case-defs" aria-hidden="true" focusable="false">
+              <clipPath id={`${filterId}-arch`} clipPathUnits="objectBoundingBox">
+                <path d={NICHE_ARCH} />
+              </clipPath>
+            </svg>
+          )}
+          <div
+            className="collector-case-window"
+            style={niche ? { clipPath: `url(#${filterId}-arch)` } : undefined}
+          >
           <div className="collector-case-world">
             <img
               ref={poster}
@@ -221,26 +254,36 @@ export default function CollectorCase() {
                 />
               </>
             )}
-            <svg
-              className="collector-case-lens-tint"
-              viewBox={`0 0 ${GUN_JOURNEY.width} ${GUN_JOURNEY.height}`}
-              aria-hidden="true"
-              data-visible={open && selected.id !== "ruby"}
-              style={{ filter: selected.filter }}
-            >
-              <defs>
-                <clipPath id={`${filterId}-lenses`}>
-                  <path d={GUN_JOURNEY.lensMask} />
-                </clipPath>
-              </defs>
-              <image
-                href={near ? closing : undefined}
-                width={GUN_JOURNEY.width}
-                height={GUN_JOURNEY.height}
-                clipPath={`url(#${filterId}-lenses)`}
-              />
-            </svg>
+            {/* One tinted glass per lens study; switching cross-fades them. */}
+            {GUN_LENSES.filter(study => study.filter !== "none").map(study => (
+              <svg
+                key={study.id}
+                className="collector-case-lens-tint"
+                viewBox={`0 0 ${GUN_JOURNEY.width} ${GUN_JOURNEY.height}`}
+                aria-hidden="true"
+                data-visible={open && selected.id === study.id}
+                style={{ filter: study.filter }}
+              >
+                <defs>
+                  <clipPath id={`${filterId}-lenses-${study.id}`}>
+                    <path d={GUN_JOURNEY.lensMask} />
+                  </clipPath>
+                </defs>
+                <image
+                  href={near ? closing : undefined}
+                  width={GUN_JOURNEY.width}
+                  height={GUN_JOURNEY.height}
+                  clipPath={`url(#${filterId}-lenses-${study.id})`}
+                />
+              </svg>
+            ))}
           </div>
+          </div>
+          {niche && (
+            <svg className="collector-case-arch" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path d={NICHE_ARCH} vectorEffect="non-scaling-stroke" />
+            </svg>
+          )}
           <button
             ref={frameButton}
             type="button"
@@ -267,37 +310,46 @@ export default function CollectorCase() {
             )}
           </button>
           <header className="collector-case-heading">
-            <h2 id="collector-case-title">Maharajah</h2>
+            <h2 id="collector-case-title">{title}</h2>
+            {niche && !stillView && (
+              <p className="collector-case-hint" aria-hidden="true">
+                {open ? "Select the frame to look closer." : "Scroll to open the case."}
+              </p>
+            )}
           </header>
-          <div
-            className="collector-case-selection"
-            role="group"
-            aria-label="Change the lens colour study"
-            hidden={!open}
-          >
-            <button
-              type="button"
-              aria-label="Previous lens colour"
-              onClick={event => {
-                setImmediate(event.detail === 0);
-                setLens(value => gunLensIndex(value, "ArrowLeft"));
-              }}
-            >
-              <ArrowLeft size={19} strokeWidth={1.1} aria-hidden="true" />
-            </button>
-            <span aria-live="polite" aria-atomic="true">
-              {selected.label} study
+          <div className="collector-case-selection" hidden={!open}>
+            <span className="collector-case-lenses-label" id={`${filterId}-lenses-label`}>
+              Lenses
             </span>
-            <button
-              type="button"
-              aria-label="Next lens colour"
-              onClick={event => {
-                setImmediate(event.detail === 0);
-                setLens(value => gunLensIndex(value, "ArrowRight"));
-              }}
+            <div
+              className="collector-case-lenses"
+              role="radiogroup"
+              aria-labelledby={`${filterId}-lenses-label`}
             >
-              <ArrowRight size={19} strokeWidth={1.1} aria-hidden="true" />
-            </button>
+              {GUN_LENSES.map((study, index) => (
+                <button
+                  key={study.id}
+                  ref={node => {
+                    radios.current[index] = node;
+                  }}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected.id === study.id}
+                  tabIndex={selected.id === study.id ? 0 : -1}
+                  data-lens={study.id}
+                  onClick={event => {
+                    setImmediate(event.detail === 0);
+                    setLens(index);
+                  }}
+                >
+                  <span className="collector-case-swatch" aria-hidden="true" />
+                  {study.label}
+                </button>
+              ))}
+            </div>
+            <span className="sr-only" aria-live="polite" aria-atomic="true">
+              {open ? `${selected.label} lenses` : ""}
+            </span>
           </div>
           {(failed || stillFailed) && (
             <div className="collector-case-error" role="status">
@@ -314,9 +366,9 @@ export default function CollectorCase() {
         </div>
         <p id="collector-case-instructions" className="sr-only">
           {!stillView && "Scroll to open the case, or activate it to open. "}
-          One pair is shown at a time. Use the arrows to explore the lens colour
-          studies. Select the frame for a closer view. Arrow keys, Home and End
-          select lens colours; Escape returns to the full case.
+          One pair is shown at a time. Choose Ruby, Smoke or Amber lenses.
+          Select the frame for a closer view. Arrow keys, Home and End change
+          the lenses; Escape returns to the full case.
         </p>
       </section>
     </>
