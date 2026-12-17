@@ -19,7 +19,40 @@ export default function GunFilm() {
   const [failed, setFailed] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
+  const root = useRef<HTMLElement>(null);
   const poster = responsiveImage(POSTER, POSTER_SIZES);
+
+  // Leaving: the film pushes in and sinks into the night of the next room.
+  useEffect(() => {
+    const el = root.current;
+    if (!el || reduced) return;
+    let kill = () => {};
+    let cancelled = false;
+    void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
+      if (cancelled) return;
+      gsap.registerPlugin(ScrollTrigger);
+      const media = el.querySelector<HTMLElement>(".gun-film-media")!;
+      const title = el.querySelector<HTMLElement>(".gun-film-title")!;
+      const night = el.querySelector<HTMLElement>(".gun-film-night")!;
+      const trigger = ScrollTrigger.create({
+        trigger: el,
+        start: "top top",
+        end: "bottom top",
+        scrub: true,
+        onUpdate: ({ progress: p }) => {
+          media.style.transform = `scale(${1 + p * 0.08})`;
+          title.style.transform = `translate3d(0, ${-p * 14}svh, 0)`;
+          title.style.opacity = String(1 - Math.min(1, p * 1.6));
+          night.style.opacity = String(Math.min(1, p * 1.1));
+        },
+      });
+      kill = () => trigger.kill();
+    });
+    return () => {
+      cancelled = true;
+      kill();
+    };
+  }, [reduced]);
 
   // Play only while the film is on screen and the tab is visible.
   useEffect(() => {
@@ -52,8 +85,9 @@ export default function GunFilm() {
   };
 
   return (
-    <section className="gun-film" data-chrome="night" aria-labelledby="gun-film-title" data-playing={playing || undefined}>
+    <section ref={root} className="gun-film" data-chrome="night" aria-labelledby="gun-film-title" data-playing={playing || undefined}>
       <link rel="preload" as="image" href={poster.src} imageSrcSet={poster.srcSet} imageSizes={poster.sizes} fetchPriority="high" />
+      <div className="gun-film-media">
       <img
         className="gun-film-poster"
         {...poster}
@@ -78,11 +112,33 @@ export default function GunFilm() {
           onError={() => setFailed(true)}
         />
       )}
+      </div>
+      {/* A warm gold grade, so the film belongs to the house's light. */}
+      <div className="gun-film-grade" aria-hidden="true" />
       <div className="gun-film-scrim" aria-hidden="true" />
+      {/* The film mounted as an album painting: a double gilt rule, cusped corners. */}
+      <div className="gun-film-frame" aria-hidden="true">
+        {(["tl", "tr", "bl", "br"] as const).map(corner => (
+          <svg key={corner} className="gun-film-corner" data-corner={corner} viewBox="0 0 64 64" focusable="false">
+            <path d="M1 63V14Q1 1 14 1H63" />
+            <path d="M8 63V20Q8 8 20 8H63" />
+            <circle cx="19" cy="19" r="3.2" />
+            <circle cx="19" cy="11.5" r="2" />
+            <circle cx="11.5" cy="19" r="2" />
+            <circle cx="26.5" cy="19" r="2" />
+            <circle cx="19" cy="26.5" r="2" />
+          </svg>
+        ))}
+      </div>
+      <div className="gun-film-night" aria-hidden="true" />
 
       <header className="gun-film-title">
         <p className="gun-film-label">The Gun Collection</p>
-        <h1 id="gun-film-title">Maharajah</h1>
+        <h1 id="gun-film-title">
+          <span className="gun-film-mask">
+            <span className="gun-film-word">Maharajah</span>
+          </span>
+        </h1>
         <p className="gun-film-line">
           Gold eyewear drawn from the double-barrel guns of the Mughal hunt.
         </p>
