@@ -57,7 +57,9 @@ for (const size of SIZES) {
   const span = await page.evaluate(sel => {
     const el = document.querySelector(sel);
     const top = el.getBoundingClientRect().top + window.scrollY;
-    return { top, distance: el.offsetHeight };
+    // A pinned scene scrubs while its sticky stage holds the screen.
+    const distance = el.dataset.scroll === "pin" ? el.offsetHeight - innerHeight : el.offsetHeight;
+    return { top, distance };
   }, selector);
 
   // The video: a slow, even scroll through the scene, then a pause.

@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { useParams } from "wouter";
 import CheetahBar from "@/components/CheetahBar";
 import HeaderWordmark from "@/components/HeaderWordmark";
+import GunBarrels from "@/components/gun/GunBarrels";
 import GunFilm from "@/components/gun/GunFilm";
 import { useChromeVeil } from "@/hooks/useChromeVeil";
 import NotFound from "./NotFound";
@@ -13,6 +14,7 @@ import "@/components/GunCampaign.css";
  */
 const SCENES: Record<string, { name: string; render: () => ReactNode }> = {
   "scene-1": { name: "The film", render: () => <GunFilm /> },
+  "scene-2": { name: "The barrels", render: () => <GunBarrels /> },
 };
 
 export default function GunLab() {
