@@ -134,11 +134,14 @@
 .collector-case-selection[hidden] {
   display: none;
 }
+/* The choices speak for themselves; the group keeps its name for screen readers. */
 .collector-case-lenses-label {
-  font: 500 11.5px / 1 var(--font-sans);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  opacity: 0.78;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }
 .collector-case-lenses {
   display: flex;

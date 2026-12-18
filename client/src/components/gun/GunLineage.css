@@ -147,8 +147,7 @@
   height: auto;
   max-width: none;
   transform: translate(-50%, 0);
-  filter: drop-shadow(0 8px 10px color-mix(in srgb, var(--album-ink) 26%, transparent));
-  will-change: transform;
+  filter: drop-shadow(0 6px 8px color-mix(in srgb, var(--album-ink) 22%, transparent));
 }
 .lin-margin {
   position: relative;
@@ -181,11 +180,9 @@
   display: grid;
   column-gap: calc(var(--h) * 0.05);
   row-gap: calc(var(--h) * 0.03);
-  /* A pool of light where the treasure lies. */
   background:
-    radial-gradient(ellipse 70% 52% at 50% 34%, var(--album-paper), transparent 72%),
     url("/brand/folio/paper.svg"),
-    color-mix(in srgb, var(--album-paper) 86%, var(--album-gold));
+    color-mix(in srgb, var(--album-paper) 90%, var(--album-gold));
   /* The jadval: a gilt rule, a broad gold rule, a ruled maroon line, gold. */
   box-shadow:
     0 0 0 1px var(--album-gold-deep),
@@ -195,33 +192,6 @@
     0 0 0 8px var(--album-gold-deep),
     inset 0 0 calc(var(--h) * 0.06) color-mix(in srgb, var(--album-gold-deep) 16%, transparent);
 }
-/* The glass: light runs over the plate as it passes the middle of the room. */
-.lin-glass {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  overflow: hidden;
-  pointer-events: none;
-}
-.lin-sheen {
-  position: absolute;
-  top: -10%;
-  bottom: -10%;
-  left: 30%;
-  width: 40%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in srgb, var(--album-paper) 55%, transparent) 46%,
-    color-mix(in srgb, var(--album-paper) 80%, transparent) 50%,
-    color-mix(in srgb, var(--album-paper) 55%, transparent) 54%,
-    transparent
-  );
-  mix-blend-mode: screen;
-  opacity: 0.45;
-  will-change: transform;
-}
-
 /* ---------- Inside a plate ---------- */
 .lin-pieces {
   grid-area: pieces;
@@ -292,13 +262,6 @@
   letter-spacing: -0.01em;
   color: var(--album-ink);
   text-wrap: balance;
-}
-.lin-line span {
-  display: block;
-}
-.lin-line span + span {
-  margin-top: 0.3em;
-  color: var(--album-gold-deep);
 }
 
 /* Maharajah: a still life in a double gilt rule, or a picture in an arch. */
@@ -472,9 +435,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 26px;
-  font: 500 11px / 1 var(--font-sans);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font: 400 14px / 1 var(--font-serif);
   color: var(--album-gold-deep);
   text-decoration: none;
   background: linear-gradient(var(--album-gold), var(--album-gold)) 0 calc(100% - 5px) / 0 1px no-repeat;
@@ -585,8 +546,7 @@
   padding-top: 96px;
 }
 .lin:not([data-travel]) .lin-progress,
-.lin:not([data-travel]) .lin-stage::after,
-.lin:not([data-travel]) .lin-sheen {
+.lin:not([data-travel]) .lin-stage::after {
   display: none;
 }
 .lin:not([data-travel]) .lin-gutter {

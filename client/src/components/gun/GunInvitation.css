@@ -136,9 +136,7 @@
 }
 .gun-invite-label {
   margin: 0;
-  font: 500 12px / 1.6 var(--font-sans);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  font: 400 clamp(17px, 1.4vw, 21px) / 1.4 var(--font-serif);
   color: var(--album-gold);
   text-wrap: balance;
 }
@@ -217,9 +215,7 @@
   overflow: hidden;
 }
 .gun-next-label {
-  font: 500 12px / 1 var(--font-sans);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  font: 400 clamp(17px, 1.4vw, 21px) / 1 var(--font-serif);
   color: var(--album-gold);
 }
 .gun-next-title .house-cartouche {
@@ -288,8 +284,8 @@
     width: 52vw;
   }
   .gun-invite-label {
-    font-size: 11px;
-    max-width: 26ch;
+    font-size: 17px;
+    max-width: 24ch;
   }
   .gun-invite h2 {
     font-size: clamp(42px, 12.5vw, 56px);

@@ -104,20 +104,9 @@
   max-width: min(720px, calc(100% - 48px));
 }
 .gun-film-label {
-  display: flex;
-  align-items: center;
-  gap: 14px;
   margin: 0;
-  font: 500 12px / 1 var(--font-sans);
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--album-gold);
-}
-.gun-film-label::before {
-  content: "";
-  width: 40px;
-  height: 1px;
-  background: var(--album-gold);
+  font: 400 clamp(17px, 1.3vw, 20px) / 1.2 var(--font-serif);
+  color: color-mix(in srgb, var(--album-gold) 70%, var(--album-paper));
 }
 .gun-film-mask {
   display: block;

@@ -150,15 +150,11 @@ function Plate({ folio }: { folio: Folio }) {
             <div className="lin-words">
               <Divider />
               <h3 className="lin-line" id={`lin-line-${folio.id}`}>
-                <span>{folio.line[0]}</span> <span>{folio.line[1]}</span>
+                {folio.line}
               </h3>
             </div>
             <Maharajah folio={folio} />
           </div>
-          {/* The glass over the plate, where the light runs as it passes. */}
-          <span className="lin-glass" aria-hidden="true">
-            <span className="lin-sheen" />
-          </span>
         </div>
       </div>
       <Plaques folio={folio} />
@@ -188,8 +184,6 @@ export default function GunLineage() {
     const animals = Array.from(el.querySelectorAll<HTMLElement>("[data-animal]"));
     const plates = Array.from(el.querySelectorAll<HTMLElement>(".lin-folio")).map(folio => ({
       folio,
-      sheen: folio.querySelector<HTMLElement>(".lin-sheen")!,
-      crown: folio.querySelector<HTMLElement>(".lin-crown")!,
       pieces: folio.querySelector<HTMLElement>(".lin-pieces")!,
       centre: 0,
     }));
@@ -213,13 +207,10 @@ export default function GunLineage() {
       meadowBack.style.transform = `translate3d(${-x * 1.12}px, 0, 0)`;
       meadowFront.style.transform = `translate3d(${-x * 1.24}px, 0, 0)`;
       rule.style.transform = `scaleX(${p})`;
-      // Each plate as it passes: light runs over its glass, the treasure
-      // floats a little in depth, and the rosette turns.
+      // Each plate as it passes: its treasure sits a little forward of the page.
       for (const plate of plates) {
         const n = Math.max(-1.5, Math.min(1.5, (plate.centre - x - vw / 2) / vw));
-        plate.sheen.style.transform = `translate3d(${-n * 130}%, 0, 0) skewX(-14deg)`;
         plate.pieces.style.transform = `translate3d(${-n * 26}px, 0, 0)`;
-        plate.crown.style.transform = `translate(-50%, 0) rotate(${n * -24}deg)`;
       }
       // The cheetah gains on the deer as the album turns; the deer bound.
       const run: Record<string, [number, number, number, number]> = {
@@ -278,11 +269,7 @@ export default function GunLineage() {
       el.removeEventListener("focusin", onFocus);
       el.style.height = "";
       track.style.transform = "";
-      for (const plate of plates) {
-        plate.sheen.style.transform = "";
-        plate.pieces.style.transform = "";
-        plate.crown.style.transform = "";
-      }
+      for (const plate of plates) plate.pieces.style.transform = "";
     };
   }, [travel]);
 
@@ -310,8 +297,7 @@ export default function GunLineage() {
           <div className="lin-intro">
             <GoldVine className="lin-vine" seed={0.4} />
             <div className="lin-intro-words">
-              <h2 id="lin-title">Before Maharajah, the hunt.</h2>
-              <p>Arms and paintings from the Indian courts, now at The Met, set beside Maharajah.</p>
+              <h2 id="lin-title">Pieces from The Met, hung beside Maharajah.</h2>
             </div>
           </div>
           {FOLIOS.map((folio, i) => (

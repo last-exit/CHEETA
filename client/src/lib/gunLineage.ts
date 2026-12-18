@@ -167,7 +167,8 @@ export const STILL_SIZE = { width: 1448, height: 1086 };
 /**
  * The album: each folio pairs a real piece with Maharajah, joined by one line
  * (the piece, then the frame). `detail` magnifies part of a still life:
- * a point on the 1448 x 1086 photograph and how far to enlarge it.
+ * a point on the 1448 x 1086 photograph and how far to enlarge it. Each line
+ * is one plain sentence about what is in the plate, never a mirrored pair.
  */
 export const FOLIOS = [
   {
@@ -177,7 +178,7 @@ export const FOLIOS = [
     cut: ["matchlock"],
     still: "cominazzo",
     detail: { x: 1032, y: 790, zoom: 7 },
-    line: ["Gold and silver bind the long barrel of a matchlock.", "On Maharajah, two small gold barrels end each temple."],
+    line: "Look at the muzzle of the matchlock, then at Maharajah’s temples.",
   },
   {
     id: "rings",
@@ -186,21 +187,21 @@ export const FOLIOS = [
     cut: ["shield"],
     still: "florentine",
     detail: { x: 845, y: 712, zoom: 5 },
-    line: ["Gold laid over steel, ring within ring.", "On Maharajah, a patterned gold rim runs around each lens."],
+    line: "Rings of steel inside a gold border, in the same order as a lens inside Maharajah’s rim.",
   },
   {
     id: "hunt",
     layout: "scene",
     pieces: ["hunt"],
     film: { src: "/home/films/horseback.webp", width: 1280, height: 714, alt: "Maharajah worn on horseback in open country, from the Gun Collection film" },
-    line: ["A royal hunt on horseback, painted about 1710.", "Maharajah on horseback, three centuries on."],
+    line: "The cheetah running along the floor of this room was cut from this painting.",
   },
   {
     id: "court",
     layout: "portraits",
     pieces: ["rider"],
     portrait: { src: "/gun/maharaja-close.jpg", width: 800, height: 800, alt: "A turbaned maharaja wearing Maharajah with smoke lenses" },
-    line: ["A Maharana, painted for his court.", "A maharaja, photographed for ours."],
+    line: "Amar Singh II needed a runner to carry his parasol.",
   },
   {
     id: "kit",
@@ -208,6 +209,6 @@ export const FOLIOS = [
     pieces: ["flask", "primer"],
     cut: ["flask", "primer"],
     still: "manani",
-    line: ["The hunt carried its powder in lacquered horn and brass.", "Maharajah carries the barrels, in gold."],
+    line: "Powder went in the blue horn and priming powder in the brass one; Maharajah keeps only the barrels.",
   },
 ] as const;
