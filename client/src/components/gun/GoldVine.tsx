@@ -58,7 +58,7 @@ function build(seed: number) {
       const cy = y - 12 - r() * 14;
       for (let t = 0; t <= 1.0001; t += 0.05) {
         const a = side > 0 ? -Math.PI / 2 + t * turns * 2 * Math.PI : -Math.PI / 2 - t * turns * 2 * Math.PI;
-        const rad = (reach - 4) * Math.pow(1 - t, 1.15) + 3;
+        const rad = (reach - 4) * Math.pow(Math.max(0, 1 - t), 1.15) + 3;
         d += `L${(cx + rad * Math.cos(a) * -side).toFixed(1)} ${(cy + rad * Math.sin(a)).toFixed(1)}`;
       }
       tendrils.push({ d, w: 1.1 + r() * 0.9 });
