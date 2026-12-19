@@ -1,0 +1,198 @@
+/* Scene 2: the lenses. Maharajah large on the ivory page, light through its
+   glass on the paper; ruby, smoke, amber; then close on the barrels. */
+.gun-lenses {
+  --fw: min(86vw, 1480px, calc(100svh * 1983 / 793 * 0.62));
+  position: relative;
+  height: 330svh;
+  background:
+    url("/brand/folio/paper.svg"),
+    var(--album-paper);
+  color: var(--album-ink);
+}
+.gun-lenses-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 560px;
+  overflow: clip;
+  isolation: isolate;
+  background: radial-gradient(70% 55% at 50% 46%, var(--album-paper) 30%, transparent 80%);
+}
+/* The gold birds of the album paper, very faint, so the frame has the room. */
+.gun-lenses-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/gun/ornament/illumination.webp") 50% 50% / auto 300px repeat;
+  opacity: 0.16;
+}
+
+.gun-lenses-head {
+  position: absolute;
+  left: 50%;
+  top: clamp(84px, 13svh, 128px);
+  width: min(88vw, 760px);
+  margin: 0;
+  translate: -50% 0;
+  text-align: center;
+  font: 300 clamp(26px, 2.4vw, 38px) / 1.15 var(--font-serif);
+  letter-spacing: -0.01em;
+  color: var(--album-ink);
+  text-wrap: balance;
+}
+
+/* The frame: the photograph, the tinted glass over it, the light below. */
+.gun-lenses-plate {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: var(--fw);
+  aspect-ratio: 1983 / 793;
+  margin: calc(var(--fw) * -0.2) 0 0 calc(var(--fw) / -2);
+  will-change: transform;
+}
+.gun-lenses-frame,
+.gun-lenses-glass {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.gun-lenses-frame {
+  display: block;
+  filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--album-ink) 22%, transparent));
+}
+.gun-lenses-glass g {
+  transition: none;
+}
+/* A soft contact shadow, as the frame stands on the paper. */
+.gun-lenses-shadow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -9%;
+  height: 12%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--album-ink) 22%, transparent), transparent);
+}
+/* Light passing through each lens lands on the paper below it, in its colour:
+   a soft pool, wider than it is deep, as light falls at a low angle. */
+.gun-lenses-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.gun-lenses-light span {
+  position: absolute;
+  top: 88%;
+  width: 34%;
+  height: 26%;
+  border-radius: 50%;
+  filter: blur(18px);
+}
+.gun-lenses-light span:first-child { left: 12%; }
+.gun-lenses-light span:last-child { left: 54%; }
+.gun-lenses-light[data-light="ruby"] span { background: radial-gradient(closest-side, color-mix(in srgb, var(--album-maroon) 30%, transparent), transparent); }
+.gun-lenses-light[data-light="smoke"] span { background: radial-gradient(closest-side, color-mix(in srgb, var(--album-ink) 20%, transparent), transparent); }
+.gun-lenses-light[data-light="amber"] span { background: radial-gradient(closest-side, color-mix(in srgb, var(--album-gold) 46%, transparent), transparent); }
+
+/* The study shown, and the three of them, beneath the frame. */
+.gun-lenses-studies {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(40px, 8svh, 88px);
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+.gun-lenses-name {
+  margin: 0;
+  font: 300 clamp(44px, 4.6vw, 72px) / 1 var(--font-serif);
+  letter-spacing: -0.02em;
+  color: var(--album-ink);
+}
+.gun-lenses-studies ul {
+  display: flex;
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gun-lenses-studies li {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font: 400 16px / 1 var(--font-serif);
+  color: var(--album-ink-muted);
+  transition: color 400ms ease;
+}
+.gun-lenses-studies li[data-current] {
+  color: var(--album-ink);
+}
+.gun-lenses-swatch {
+  width: 13px;
+  aspect-ratio: 1;
+  clip-path: polygon(29.3% 0, 70.7% 0, 100% 29.3%, 100% 70.7%, 70.7% 100%, 29.3% 100%, 0 70.7%, 0 29.3%);
+}
+.gun-lenses-swatch[data-lens="ruby"] { background: linear-gradient(135deg, color-mix(in srgb, var(--album-maroon) 55%, var(--album-paper)), var(--album-maroon)); }
+.gun-lenses-swatch[data-lens="smoke"] { background: linear-gradient(135deg, var(--album-ink-muted), var(--album-ink)); }
+.gun-lenses-swatch[data-lens="amber"] { background: linear-gradient(135deg, color-mix(in srgb, var(--album-gold) 60%, var(--album-paper)), var(--album-gold-deep)); }
+
+/* The close-up's line, on the paper below the barrels. */
+.gun-lenses-line {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(36px, 7svh, 80px);
+  margin: 0;
+  translate: -50% 0;
+  white-space: nowrap;
+  font: 300 clamp(40px, 4.2vw, 68px) / 1 var(--font-serif);
+  letter-spacing: -0.02em;
+  color: var(--album-ink);
+}
+
+@media (max-width: 767px) {
+  .gun-lenses {
+    --fw: 96vw;
+    height: 300svh;
+  }
+  .gun-lenses-head {
+    top: 104px;
+    font-size: 24px;
+  }
+  .gun-lenses-plate {
+    top: 44%;
+  }
+  .gun-lenses-studies ul {
+    gap: 16px;
+  }
+  .gun-lenses-line {
+    bottom: 12svh;
+    white-space: normal;
+    width: 90vw;
+    text-align: center;
+    text-wrap: balance;
+    font-size: clamp(38px, 11vw, 48px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gun-lenses {
+    height: auto;
+  }
+  .gun-lenses-stage {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+    padding-bottom: 160px;
+  }
+  .gun-lenses-line {
+    position: static;
+    translate: none;
+    max-width: none;
+    margin: 0 auto;
+    text-align: center;
+  }
+}

@@ -52,7 +52,8 @@ describe("Long-form collection campaigns", () => {
         expect(markup).toContain(GUN_JOURNEY.opening);
         expect(markup).toContain('class="collector-case-screen"');
         expect(markup).toContain("See Maharajah in person");
-        expect(markup).not.toContain("maharajah-front-v2.webp");
+        // The lens section shows the real frame, photographed front on.
+        expect(markup).toContain("maharajah-front-v2.webp");
         expect(markup).not.toContain("gun-frame-angles");
       }
       if (id === "barrel") {

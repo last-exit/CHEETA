@@ -29,7 +29,7 @@ describe("Gun campaign", () => {
     const markup = campaign();
     expect(markup).not.toContain('class="collection-film"');
     const film = markup.indexOf('id="gun-collection"');
-    const barrels = markup.indexOf('class="gun-barrels-scene"');
+    const barrels = markup.indexOf('class="gun-lenses"');
     const lineage = markup.indexOf('class="lin"');
     const theCase = markup.indexOf('id="collectors-case"');
     const invitation = markup.indexOf('data-campaign-chapter="the-showroom"');
