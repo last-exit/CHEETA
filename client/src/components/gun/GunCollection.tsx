@@ -1,7 +1,7 @@
 import Lace from "@/components/Lace";
 import GunBarrels from "./GunBarrels";
 import GunCase from "./GunCase";
-import GunFilm from "./GunFilm";
+import GunHunt from "./GunHunt";
 import GunInvitation from "./GunInvitation";
 import GunLineage from "./GunLineage";
 import "./GunCollection.css";
@@ -16,14 +16,15 @@ function Seam() {
 }
 
 /**
- * The Gun Collection: one walk through a toshakhana in five rooms. The film;
+ * The Gun Collection: one walk through a toshakhana in five rooms. The hunt,
+ * whose cheetahs run out of the painting;
  * the barrels that become Maharajah's lenses; the album of its lineage; the
  * case; the invitation to see it in person.
  */
 export default function GunCollection() {
   return (
     <>
-      <GunFilm />
+      <GunHunt />
       <Seam />
       <GunBarrels />
       <Seam />

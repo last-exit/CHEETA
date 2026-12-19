@@ -1,0 +1,176 @@
+/* Scene 1: the opening. The Shah Jahan hunt, mounted on the ivory page; on
+   scroll its deer and cheetahs run out of it and across the page. */
+.gun-hunt {
+  --pw: min(86vw, calc((100svh - 30svh) * 2400 / 1590));
+  position: relative;
+  height: 230svh;
+  background:
+    url("/brand/folio/paper.svg"),
+    var(--album-paper);
+  color: var(--album-ink);
+}
+.gun-hunt-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 560px;
+  overflow: clip;
+  isolation: isolate;
+}
+.gun-hunt-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/gun/ornament/illumination.webp") 50% 50% / auto 300px repeat;
+  opacity: 0.22;
+}
+/* The album page's rules: a gold band, a maroon line, a fine gold line. */
+.gun-hunt-rules {
+  position: absolute;
+  inset: clamp(12px, 1.6vw, 24px);
+  pointer-events: none;
+  border: 3px solid var(--album-gold);
+  box-shadow:
+    inset 0 0 0 2px var(--album-paper),
+    inset 0 0 0 3px var(--album-maroon),
+    inset 0 0 0 6px var(--album-paper),
+    inset 0 0 0 7px var(--album-gold-deep);
+}
+
+/* The title, written on the page above the painting. */
+.gun-hunt-words {
+  position: absolute;
+  left: 50%;
+  top: clamp(72px, 9svh, 104px);
+  width: var(--pw);
+  translate: -50% 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+.gun-hunt-label {
+  margin: 0 0 6px;
+  font: 400 clamp(16px, 1.25vw, 19px) / 1.2 var(--font-serif);
+  color: var(--album-gold-deep);
+}
+.gun-hunt h1 {
+  margin: 0;
+  font: 300 clamp(56px, 7.4svh, 96px) / 0.92 var(--font-serif);
+  letter-spacing: -0.02em;
+  color: var(--album-ink);
+}
+.gun-hunt-line {
+  max-width: 30ch;
+  margin: 0 0 4px;
+  font: 400 clamp(16px, 1.2vw, 18px) / 1.45 var(--font-serif);
+  color: var(--album-ink-muted);
+  text-align: right;
+  text-wrap: balance;
+}
+
+/* The painting, mounted: a paper mat and a gilt line. */
+.gun-hunt-figure {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(44px, 6svh, 64px);
+  width: var(--pw);
+  margin: 0;
+  translate: -50% 0;
+}
+.gun-hunt-plate {
+  position: relative;
+  aspect-ratio: 2400 / 1590;
+  transform-origin: 0% 50%;
+  will-change: transform;
+}
+.gun-hunt-painting {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 7px;
+  background: var(--album-paper);
+  box-shadow:
+    0 0 0 1px var(--album-gold),
+    0 2px 3px color-mix(in srgb, var(--album-ink) 14%, transparent),
+    0 30px 50px -30px color-mix(in srgb, var(--album-ink) 50%, transparent);
+}
+/* The animals lie exactly on their places in the painting, then run out of it. */
+.gun-hunt-animals {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 100%;
+  aspect-ratio: 2400 / 1590;
+  pointer-events: none;
+}
+.gun-hunt-animal {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+/* The does were cut short of a third doe beside them: their edge melts away. */
+.gun-hunt-animal[data-animal="does"] {
+  mask-image: linear-gradient(to right, var(--album-night) 86%, transparent);
+}
+.gun-hunt-credit {
+  margin-top: 10px;
+  font: 400 12px / 1.4 var(--font-sans);
+  color: var(--album-ink-muted);
+  text-align: right;
+}
+
+/* ---------- Phones: the chase in close-up ---------- */
+@media (max-width: 767px) {
+  .gun-hunt {
+    --pw: 175vw;
+    height: 210svh;
+  }
+  .gun-hunt-words {
+    left: 24px;
+    right: 24px;
+    width: auto;
+    translate: none;
+    top: 96px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .gun-hunt h1 {
+    font-size: clamp(52px, 15vw, 64px);
+  }
+  .gun-hunt-line {
+    text-align: left;
+  }
+  /* The painting runs off both edges, the chase in the middle of the screen. */
+  .gun-hunt-figure {
+    left: 0;
+    translate: -40% 0;
+    bottom: 12svh;
+  }
+  .gun-hunt-plate {
+    transform-origin: 45% 50%;
+  }
+  .gun-hunt-credit {
+    position: absolute;
+    right: auto;
+    left: 40%;
+    translate: 24px 0;
+    width: calc(100vw - 48px);
+    text-align: left;
+  }
+}
+
+/* ---------- Reduced motion: the painting, its animals in place ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .gun-hunt {
+    height: auto;
+  }
+  .gun-hunt-stage {
+    position: relative;
+  }
+}

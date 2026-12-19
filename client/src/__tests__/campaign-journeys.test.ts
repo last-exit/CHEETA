@@ -56,10 +56,10 @@ describe("Long-form collection campaigns", () => {
         expect(markup).not.toContain("gun-frame-angles");
       }
       if (id === "barrel") {
-        // The Gun page opens on the horseback film; its second film is the case.
-        expect(markup.match(/<video\b/g)).toHaveLength(2);
+        // The Gun page opens on the hunt painting, not a film; its one film is the case.
+        expect(markup.match(/<video\b/g)).toHaveLength(1);
         expect(markup).not.toContain('class="collection-film"');
-        expect(markup.indexOf('class="gun-film-video"')).toBeLessThan(markup.indexOf("<h1"));
+        expect(markup).toContain('class="gun-hunt-painting"');
       } else {
         expect(markup.match(/<video\b/g)).toHaveLength(2);
         expect(

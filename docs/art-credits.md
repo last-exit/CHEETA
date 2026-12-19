@@ -37,9 +37,11 @@ Lifted from these CC0 works (The Metropolitan Museum of Art, Open Access) as tra
 | File | Work | Met record | Licence |
 |---|---|---|---|
 | gun/ornament/illumination.webp | The gold birds and flowers painted on the paper of *Rosette Bearing the Names and Titles of Shah Jahan*, folio from the Shah Jahan Album, ca. 1645. 55.121.10.39. Mirrored into a tile | https://www.metmuseum.org/art/collection/search/451286 | CC0 |
-| gun/ornament/shamsa.webp | The rosette (shamsa) of the same folio, cut out in a circle | https://www.metmuseum.org/art/collection/search/451286 | CC0 |
+| gun/ornament/shamsa.webp | The rosette (shamsa) of the same folio, cut out in a circle, crowning the album plates | https://www.metmuseum.org/art/collection/search/451286 | CC0 |
 | gun/ornament/jali.webp | One repeat of the octagonal lattice of a *Pierced Window Screen (Jali)*, marble, early 17th century. 1985.240.2. Mirrored into a tile | https://www.metmuseum.org/art/collection/search/453261 | CC0 |
 | gun/ornament/palampore.webp | *Bed Cover (Palampore)*, India, 18th century. 17.98. Its flowering tree, as an ink layer | https://www.metmuseum.org/art/collection/search/446893 | CC0 |
+| gun/hunt/hunt-*.webp | *Shah Jahan Hunting Blackbuck with Trained Cheetahs*, Rajasthan, Udaipur, 1710–15. 2019.445.2. The opening of the page; where its two running cheetahs, the leaping blackbuck and two does were lifted out, the ground around them is mirrored in | https://www.metmuseum.org/art/collection/search/38048 | CC0 |
+| gun/hunt/cheetah-a.webp, cheetah-b.webp, buck.webp, does.webp | The same animals, cut from the same painting along its green ground; green showing through flaked paint is retoned to each animal's own colour | as above | CC0 |
 | gun/garden/*-gold.webp | The Davis Album flowers (above), recoloured in the house golds | as above | CC0 |
 
 ## Hayrat page
