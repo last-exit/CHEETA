@@ -21,10 +21,12 @@
   position: absolute;
   inset: -4svh 0;
   z-index: -1;
-  background: url("/gun/ornament/palampore.webp") 50% 50% / max(100vw, 64svh) auto no-repeat;
-  /* Printed into the paper: the tree's white ground drops away in the multiply. */
-  mix-blend-mode: multiply;
+  background: 50% 50% / max(100vw, 64svh) auto no-repeat;
   opacity: 0.3;
+}
+/* The palampore is fetched only as the room approaches, not with the page. */
+.gun-case-room[data-near]::before {
+  background-image: url("/gun/ornament/palampore.webp");
 }
 
 .gun-case .collector-case,

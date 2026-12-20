@@ -94,6 +94,7 @@
 /* Tall flowers grow in the gaps between plates, from the floor of the room. */
 .lin-gutter {
   position: relative;
+  pointer-events: none;
   width: calc(var(--h) * 0.44);
   height: var(--h);
 }
@@ -428,7 +429,8 @@
   padding-top: 9px;
   border-top: 1px solid var(--rule);
   font: 400 12.5px / 1.45 var(--font-sans);
-  color: var(--album-ink-muted);
+  /* A shade darker than the house's muted ink: small type on patterned paper. */
+  color: color-mix(in srgb, var(--album-ink-muted) 65%, var(--album-ink));
 }
 .lin-plaque-title {
   font: 400 15.5px / 1.25 var(--font-serif);

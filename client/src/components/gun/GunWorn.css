@@ -92,7 +92,7 @@
 @media (max-width: 767px) {
   .gun-worn {
     display: block;
-    padding: 96px 0 clamp(96px, 16svh, 140px);
+    padding: 96px 0 56px;
   }
   .gun-worn-words {
     padding: 0 20px;

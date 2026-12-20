@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import CollectorCase from "@/components/CollectorCase";
 import { arrive, riseLines, useGunMotion } from "./gunMotion";
 import "./GunCase.css";
@@ -10,6 +10,21 @@ import "./GunCase.css";
  */
 export default function GunCase() {
   const root = useRef<HTMLDivElement>(null);
+  // The room's palampore is sent for when the room is a screen or so away.
+  useEffect(() => {
+    const room = root.current?.querySelector<HTMLElement>(".gun-case-room");
+    if (!room) return;
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        room.dataset.near = "";
+        near.disconnect();
+      },
+      { rootMargin: "150% 0px" }
+    );
+    near.observe(room);
+    return () => near.disconnect();
+  }, []);
   // The heading rises and the hint follows as the room comes into view.
   useGunMotion(root, (motion, el) => {
     const heading = el.querySelector(".collector-case-heading h2");
