@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import PageRules from "./PageRules";
 import "./GunLenses.css";
 
 /** Maharajah photographed front on, cut out (1983 x 793). */
@@ -12,10 +11,10 @@ const FRAME = { src: "/campaigns/gun/folio/maharajah-front-v2.webp", width: 1983
  * On a phone the point sits higher and the line goes beneath.
  */
 const STOPS = [
-  { at: [0.04, 0.2], point: [991, 396], zoom: 1, place: [0.5, 0.47], words: null },
-  { at: [0.3, 0.46], point: [1402, 120], zoom: 1.55, place: [0.5, 0.66], words: "The engraving runs the whole way round each rim." },
-  { at: [0.56, 0.7], point: [1728, 352], zoom: 1.6, place: [0.4, 0.5], words: "Two red stones are set at each hinge." },
-  { at: [0.8, 1], point: [1834, 361], zoom: 1.6, place: [0.36, 0.5], words: "Two barrels. Two octagons." },
+  { at: [0.03, 0.18], point: [991, 396], zoom: 1, place: [0.5, 0.47], words: null },
+  { at: [0.25, 0.46], point: [1402, 385], zoom: 1.28, place: [0.6, 0.58], words: "The engraving runs the whole way round each rim." },
+  { at: [0.53, 0.7], point: [1728, 352], zoom: 1.6, place: [0.45, 0.5], words: "Two red stones are set at each hinge." },
+  { at: [0.77, 1], point: [1834, 361], zoom: 1.6, place: [0.42, 0.5], words: "Two barrels. Two octagons." },
 ] as const;
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
@@ -114,7 +113,6 @@ export default function GunLenses() {
   return (
     <section ref={root} className="gun-lenses" data-chrome="paper" data-scroll="pin" aria-labelledby="gun-lenses-title">
       <div className="gun-lenses-stage">
-        <PageRules />
         <h2 id="gun-lenses-title" className="gun-lenses-head">
           Two engraved gold octagons, and two barrels at each hinge.
         </h2>

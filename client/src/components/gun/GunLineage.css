@@ -37,14 +37,6 @@
   opacity: 0.3;
 }
 
-/* The page's rules sit behind the album, the meadow grows in front of them. */
-.lin-rules {
-  z-index: 0;
-}
-.lin:not([data-travel]) .lin-rules {
-  display: none;
-}
-
 /* ---------- The album, travelling left ---------- */
 .lin-track {
   position: absolute;

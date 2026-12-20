@@ -80,14 +80,14 @@
 }
 .gun-lenses-line[data-stop="1"] {
   left: 50%;
-  top: clamp(96px, 16svh, 150px);
+  top: clamp(90px, 13svh, 128px);
   width: min(80vw, 640px);
   translate: -50% 0;
   text-align: center;
 }
 .gun-lenses-line[data-stop="2"],
 .gun-lenses-line[data-stop="3"] {
-  left: 62%;
+  left: 64%;
   top: 50%;
   width: min(30vw, 420px);
   translate: 0 -50%;

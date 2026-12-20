@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 import Lace from "@/components/Lace";
-import PageRules from "./PageRules";
 import { CHEETA_EMAIL, CHEETA_PHONE_DISPLAY, CHEETA_PHONE_HREF } from "@/lib/cheetaContact";
 import { responsiveImage } from "@/lib/responsiveImage";
 import "./GunInvitation.css";
@@ -137,7 +136,6 @@ export default function GunInvitation() {
         data-campaign-chapter="the-showroom"
         aria-labelledby="gun-invite-title"
       >
-        <PageRules />
         <Garland />
         <Growth side="left" />
         <Growth side="right" />
