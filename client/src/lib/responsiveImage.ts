@@ -56,6 +56,18 @@ const COPIES: Record<string, Array<[path: string, width: number]>> = {
     ["/gun/hunt/hunt-900.webp", 900],
     ["/gun/hunt/hunt-1600.webp", 1600],
   ],
+  "/gun/worn/close-1920.webp": [
+    ["/gun/worn/close-960.webp", 960],
+    ["/gun/worn/close-1920.webp", 1920],
+  ],
+  "/gun/worn/figure-810.webp": [
+    ["/gun/worn/figure-480.webp", 480],
+    ["/gun/worn/figure-810.webp", 810],
+  ],
+  "/gun/worn/courtyard-1280.webp": [
+    ["/gun/worn/courtyard-720.webp", 720],
+    ["/gun/worn/courtyard-1280.webp", 1280],
+  ],
   "/philosophy/ivory-cheetah-v2.webp": [
     ["/philosophy/ivory-cheetah-v2-1000.webp", 1000],
     ["/philosophy/ivory-cheetah-v2.webp", 1895],

@@ -117,7 +117,6 @@ export default function GunLenses() {
           Two engraved gold octagons, and two barrels at each hinge.
         </h2>
         <div className="gun-lenses-plate" data-product>
-          <span className="gun-lenses-shadow" aria-hidden="true" />
           <img
             className="gun-lenses-frame"
             src={FRAME.src}

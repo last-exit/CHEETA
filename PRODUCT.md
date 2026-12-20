@@ -37,7 +37,7 @@ Eyewear and jewellery framed through Mughal court luxury: the hunting cheetah of
 
 ## Evidence on Hand
 
-- Gun Collection imagery: the opening horseback film (`/videos/barrel.mp4`, still `/home/films/horseback.webp`); the collector's case with antlers (`/home/films/case.webp`); three marble-niche still lifes of Maharajah with antique flintlock pistols (`/home/still-life/*.webp`); the turbaned Maharaja portraits (`/home/films/king.webp`, `/products/maharaja-*.jpg`); Maharajah product shots (`/products/maharaja-*`); design-reference gun studies (MaharajahReferences).
+- Gun Collection imagery: the opening horseback film (`/videos/barrel.mp4`, still `/home/films/horseback.webp`); the collector's case with antlers (`/home/films/case.webp`); three marble-niche still lifes of Maharajah with antique flintlock pistols (`/home/still-life/*.webp`); the turbaned Maharaja portraits (`/home/films/king.webp`, `/products/maharaja-*.jpg`, and the courtyard campaign photographs `/campaigns/maharaja-frame-*.jpg`, `/stills/maharaja-still-*.jpg`, whose WebP copies in `/gun/worn/` make the page's second room); Maharajah product shots (`/products/maharaja-*`); design-reference gun studies (MaharajahReferences).
 - Confirmed public contacts: email and `+971 52 803 8612` (see `client/src/lib/cheetaContact.ts`).
 - No testimonials, press, sales figures or edition sizes exist; do not fabricate them.
 

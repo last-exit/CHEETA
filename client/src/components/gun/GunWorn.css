@@ -1,0 +1,116 @@
+/* The second room: Maharajah worn. The campaign photographs set out as an
+   album spread, nearest first, on the same paper as every other room. */
+.gun-worn {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  padding: clamp(96px, 16svh, 168px) var(--album-gutter) clamp(64px, 9svh, 110px);
+  overflow: clip;
+  background: url("/brand/folio/paper.svg"), var(--album-paper);
+  color: var(--album-ink);
+}
+/* The gold birds of the album paper, faint, as on every page of the book. */
+.gun-worn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/gun/ornament/illumination.webp") 50% 0 / auto 300px repeat;
+  opacity: 0.22;
+}
+
+.gun-worn-words {
+  grid-column: 1 / 5;
+  grid-row: 1;
+  align-self: start;
+  padding-top: 1.4vw;
+}
+.gun-worn-words h2 {
+  margin: 0;
+  font: 300 clamp(44px, 4.6vw, 76px) / 0.98 var(--font-serif);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.gun-worn-words p {
+  max-width: 24ch;
+  margin: 22px 0 0;
+  font: 400 clamp(16px, 1.25vw, 19px) / 1.45 var(--font-serif);
+  color: var(--album-ink-muted);
+  text-wrap: pretty;
+}
+
+.gun-worn-photo {
+  position: relative;
+  margin: 0;
+  overflow: clip;
+  background: color-mix(in srgb, var(--album-gold) 14%, var(--album-paper));
+  will-change: transform;
+}
+.gun-worn-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The face: the right of the page, running off its edge. */
+.gun-worn-photo[data-photo="close"] {
+  grid-column: 6 / -1;
+  grid-row: 1;
+  margin-right: calc(var(--album-gutter) * -1);
+  aspect-ratio: 3 / 2;
+}
+.gun-worn-photo[data-photo="close"] img {
+  object-position: 45% 40%;
+}
+/* The whole figure: under the words, rising beside the face. */
+.gun-worn-photo[data-photo="figure"] {
+  grid-column: 2 / 5;
+  grid-row: 2;
+  margin-top: -15vw;
+  aspect-ratio: 3 / 4;
+}
+/* The courtyard: farthest away, lowest on the page. */
+.gun-worn-photo[data-photo="courtyard"] {
+  grid-column: 6 / 12;
+  grid-row: 2;
+  margin-top: 7vw;
+  aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 767px) {
+  .gun-worn {
+    display: block;
+    padding: 96px 0 clamp(96px, 16svh, 140px);
+  }
+  .gun-worn-words {
+    padding: 0 20px;
+  }
+  .gun-worn-words h2 {
+    font-size: clamp(40px, 11vw, 46px);
+  }
+  .gun-worn-words p {
+    margin-top: 16px;
+    font-size: 16px;
+  }
+  .gun-worn-photo[data-photo] {
+    margin: 0;
+  }
+  .gun-worn-photo[data-photo="close"] {
+    margin-top: 36px;
+    aspect-ratio: 4 / 5;
+  }
+  .gun-worn-photo[data-photo="close"] img {
+    object-position: 46% 50%;
+  }
+  .gun-worn-photo[data-photo="figure"] {
+    width: 62vw;
+    margin: 48px 0 0 20px;
+  }
+  .gun-worn-photo[data-photo="courtyard"] {
+    width: 80vw;
+    margin: 48px 0 0 auto;
+  }
+}

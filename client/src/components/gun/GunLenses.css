@@ -56,17 +56,6 @@
   height: 100%;
   filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--album-ink) 20%, transparent));
 }
-/* The frame stands on the page: a soft shadow beneath it. */
-.gun-lenses-shadow {
-  position: absolute;
-  left: 10%;
-  right: 10%;
-  bottom: -8%;
-  height: 10%;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--album-ink) 16%, transparent);
-  filter: blur(14px);
-}
 
 /* The line said at each stop, on clear paper beside the frame. */
 .gun-lenses-line {

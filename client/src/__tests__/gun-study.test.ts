@@ -25,16 +25,21 @@ const campaign = () =>
   );
 
 describe("Gun campaign", () => {
-  it("walks the five rooms: the film, the barrels, the lineage, the case, the invitation", () => {
+  it("walks the six rooms: the hunt, Maharajah worn, the frame, the lineage, the case, the invitation", () => {
     const markup = campaign();
     expect(markup).not.toContain('class="collection-film"');
     const film = markup.indexOf('id="gun-collection"');
+    const worn = markup.indexOf('class="gun-worn"');
     const barrels = markup.indexOf('class="gun-lenses"');
     const lineage = markup.indexOf('class="lin"');
     const theCase = markup.indexOf('id="collectors-case"');
     const invitation = markup.indexOf('data-campaign-chapter="the-showroom"');
     expect(film).toBeGreaterThan(-1);
-    expect(film).toBeLessThan(barrels);
+    expect(film).toBeLessThan(worn);
+    expect(worn).toBeLessThan(barrels);
+    // Maharajah is seen worn, in the campaign photographs.
+    expect(markup).toContain("Maharajah, worn.");
+    expect(markup).toContain("/gun/worn/close-1920.webp");
     expect(barrels).toBeLessThan(lineage);
     expect(lineage).toBeLessThan(theCase);
     expect(theCase).toBeLessThan(invitation);
