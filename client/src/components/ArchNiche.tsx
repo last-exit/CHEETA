@@ -17,6 +17,9 @@ export default function ArchNiche({
   loading = "lazy",
   className = "",
   ornate = false,
+  width,
+  height,
+  placeholder,
 }: {
   src: string;
   /** Smaller copies for phones, as made by responsiveImage(). */
@@ -27,6 +30,11 @@ export default function ArchNiche({
   className?: string;
   /** A second gilt line and a gold finial on the crown, for the grander rooms. */
   ornate?: boolean;
+  /** The picture's own size, so the browser can hold its place. */
+  width?: number;
+  height?: number;
+  /** A tiny blurred copy (a data URL) shown behind the picture while it loads. */
+  placeholder?: string;
 }) {
   const id = `arch-${useId().replace(/[^a-zA-Z0-9-]/g, "")}`;
   return (
@@ -37,7 +45,17 @@ export default function ArchNiche({
         </clipPath>
       </svg>
       <span className="arch-niche-opening" style={{ clipPath: `url(#${id})` }}>
-        <img src={src} srcSet={srcSet} sizes={sizes} alt={alt} loading={loading} decoding="async" />
+        <img
+          src={src}
+          srcSet={srcSet}
+          sizes={sizes}
+          alt={alt}
+          width={width}
+          height={height}
+          loading={loading}
+          decoding="async"
+          style={placeholder ? { backgroundImage: `url("${placeholder}")`, backgroundSize: "cover", backgroundPosition: "50% 62%" } : undefined}
+        />
       </span>
       <svg
         className="arch-niche-gilt"

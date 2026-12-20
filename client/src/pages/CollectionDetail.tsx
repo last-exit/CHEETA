@@ -49,7 +49,7 @@ function ActiveCollection({ id }: { id: "barrel" | "masquerade" }) {
   // On the Gun page the monogram and paw take the tone of the room beneath
   // them, and step aside while words or a product pass under them.
   const chromeTone = useChromeTone();
-  const chromeVeil = useChromeVeil(page, ":is(h1, h2, h3, p, a, button, figure, [data-product])");
+  const chromeVeil = useChromeVeil(page, ":is(h1, h2, h3, p, a, button, figure, [data-product], .lin-plate, .lin-crown)");
 
   // Each collection names itself in the tab and in search results.
   useEffect(() => {
@@ -161,15 +161,15 @@ function ActiveCollection({ id }: { id: "barrel" | "masquerade" }) {
       ref={page}
       className={`collection-page collection-${collection.id}`}
     >
-      <CheetahBar
-        tone={gun ? (chromeTone.paw === "night" ? "light" : "dark") : cinematic || lightPaw ? "light" : "dark"}
-        veiled={gun && chromeVeil.paw}
-      />
       {gun && (
         <a className="gun-skip-link" href="#gun-collection">
           Skip to the collection
         </a>
       )}
+      <CheetahBar
+        tone={gun ? (chromeTone.paw === "night" ? "light" : "dark") : cinematic || lightPaw ? "light" : "dark"}
+        veiled={gun && chromeVeil.paw}
+      />
       <HeaderWordmark
         dark={gun ? chromeTone.monogram === "night" : cinematic || lightMonogram}
         veiled={gun && chromeVeil.monogram}

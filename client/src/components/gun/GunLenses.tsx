@@ -125,7 +125,7 @@ export default function GunLenses() {
     <section ref={root} className="gun-lenses" data-chrome="paper" data-scroll="pin" aria-labelledby="gun-lenses-title">
       <div className="gun-lenses-stage">
         <h2 id="gun-lenses-title" className="gun-lenses-head">
-          Two engraved gold octagons, and two barrels at each hinge.
+          Maharajah, front on.
         </h2>
         <div className="gun-lenses-plate" data-product>
           <img

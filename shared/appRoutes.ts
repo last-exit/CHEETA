@@ -27,6 +27,13 @@ export const APP_ROUTES = [
   "/accessibility",
 ] as const;
 
+/**
+ * Pages rendered ahead of time at build (scripts/prerender.mjs) into
+ * dist/public/<path>.html. The servers send that file for the exact address,
+ * so the page's heading, words and first picture are in the HTML itself.
+ */
+export const PRERENDERED = ["/collection/barrel"] as const;
+
 /** True when the path is one of the app's own pages (a trailing slash is allowed). */
 export function isAppRoute(path: string): boolean {
   const clean = path.length > 1 ? path.replace(/\/+$/, "") : path;

@@ -38,7 +38,7 @@ const ease = (v: number) => v * v * (3 - 2 * v);
 export default function GunHunt() {
   const root = useRef<HTMLElement>(null);
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
-  const painting = responsiveImage(PAINTING.src, "(max-width: 767px) 175vw, min(86vw, 112svh)");
+  const painting = responsiveImage(PAINTING.src, "(max-width: 767px) 160vw, min(86vw, 112svh)");
 
   useEffect(() => {
     const el = root.current;
@@ -170,7 +170,7 @@ export default function GunHunt() {
             ))}
           </div>
           <figcaption className="gun-hunt-credit">
-            Shah Jahan Hunting Blackbuck with Trained Cheetahs, Udaipur, 1710–15. The Met, 2019.445.2
+            Shah Jahan Hunting Blackbuck with Trained Cheetahs, Udaipur, 1710 to 1715. The Met, 2019.445.2
           </figcaption>
         </figure>
       </div>

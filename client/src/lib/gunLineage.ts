@@ -25,7 +25,7 @@ export const LINEAGE = {
   matchlock: {
     title: "Matchlock gun",
     place: "Rajasthan or Lahore",
-    date: "late 18th–early 19th century",
+    date: "late 18th to early 19th century",
     medium: "Steel, wood, gold, silver, pigment",
     accession: "36.25.2153",
     url: `${MET}30594`,
@@ -38,7 +38,7 @@ export const LINEAGE = {
   matchlockTwo: {
     title: "Matchlock gun",
     place: "Rajasthan, possibly Gwalior",
-    date: "late 18th–19th century",
+    date: "late 18th to 19th century",
     medium: "Steel, iron, wood, ivory, gold, silver, copper alloy, pigment",
     accession: "33.28.2",
     url: `${MET}32138`,
@@ -51,7 +51,7 @@ export const LINEAGE = {
   hunt: {
     title: "Shah Jahan Hunting Blackbuck with Trained Cheetahs",
     place: "Rajasthan, Udaipur",
-    date: "1710–15",
+    date: "1710 to 1715",
     medium: "Ink, gold and opaque watercolour on paper",
     accession: "2019.445.2",
     url: `${MET}38048`,
@@ -64,7 +64,7 @@ export const LINEAGE = {
   rider: {
     title: "Maharana Amar Singh II Riding a Jodhpur Horse",
     place: "Rajasthan, Udaipur",
-    date: "about 1700–1710",
+    date: "about 1700 to 1710",
     medium: "Opaque watercolour and ink on paper",
     accession: "2002.177",
     url: `${MET}64891`,

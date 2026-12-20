@@ -1,55 +1,26 @@
 import { useState, useEffect, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
+import { PRIVATE_VIEWING_KEY as STORAGE_KEY, VALID_PASSCODES, hasPrivateViewingAccess as initialAccess } from "@/lib/privateViewing";
 
 interface VIPGatekeeperProps {
   children: ReactNode;
 }
 
-// Configured valid house passcodes (case-insensitive)
-const VALID_PASSCODES = [
-  "ICON-LIVIN",
-  "ICONLIVIN",
-  "CHEETA2026",
-  "CHEETA-VIP",
-  "CHEETA",
-  "SAIDI",
-];
-
-const STORAGE_KEY = "cheeta_private_viewing_access";
-
 export default function VIPGatekeeper({ children }: VIPGatekeeperProps) {
-  const [isUnlocked, setIsUnlocked] = useState<boolean>(false);
+  const [isUnlocked, setIsUnlocked] = useState<boolean>(initialAccess);
   const [passcode, setPasscode] = useState("");
   const [error, setError] = useState(false);
-  const [isChecking, setIsChecking] = useState(true);
 
+  // A passcode in the address has done its work: take it out, without reloading.
   useEffect(() => {
-    // 1. Check local storage
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === "authorized") {
-      setIsUnlocked(true);
-      setIsChecking(false);
-      return;
-    }
-
-    // 2. Check URL query parameters for instant one-click VIP access: ?passcode=ICON-LIVIN or ?vip=true
     try {
       const params = new URLSearchParams(window.location.search);
-      const urlCode = params.get("passcode") || params.get("code") || params.get("key");
-      const isVipParam = params.get("vip") === "true" || params.get("vip") === "1";
-
-      if (isVipParam || (urlCode && VALID_PASSCODES.includes(urlCode.trim().toUpperCase()))) {
-        localStorage.setItem(STORAGE_KEY, "authorized");
-        setIsUnlocked(true);
-        // Clean URL without reloading
-        const cleanUrl = window.location.pathname + window.location.hash;
-        window.history.replaceState({}, document.title, cleanUrl);
+      if (["passcode", "code", "key", "vip"].some(key => params.has(key))) {
+        window.history.replaceState(window.history.state, document.title, window.location.pathname + window.location.hash);
       }
     } catch {
-      // Ignore URL parsing fallback
+      // Ignore an address that cannot be read.
     }
-
-    setIsChecking(false);
   }, []);
 
   const handleUnlock = (e: React.FormEvent) => {
@@ -65,10 +36,6 @@ export default function VIPGatekeeper({ children }: VIPGatekeeperProps) {
       setTimeout(() => setError(false), 2500);
     }
   };
-
-  if (isChecking) {
-    return <div className="min-h-screen bg-[#FFFFFF]" />;
-  }
 
   if (isUnlocked) {
     return <>{children}</>;

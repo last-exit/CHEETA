@@ -22,6 +22,8 @@
   inset: -4svh 0;
   z-index: -1;
   background: url("/gun/ornament/palampore.webp") 50% 50% / max(100vw, 64svh) auto no-repeat;
+  /* Printed into the paper: the tree's white ground drops away in the multiply. */
+  mix-blend-mode: multiply;
   opacity: 0.3;
 }
 
@@ -31,6 +33,25 @@
 }
 .gun-case .collector-case-stage {
   background: transparent;
+}
+/* Pointing at the closed case: the room leans a little closer and the arch's
+   gilt edge deepens, before the click that opens it. */
+.gun-case .collector-case-world {
+  transition: scale 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gun-case .collector-case:not([data-inspecting="true"]):has(.collector-case-inspect:hover) .collector-case-world {
+  scale: 1.03;
+}
+.gun-case .collector-case-arch path {
+  transition: stroke-width 600ms ease;
+}
+.gun-case .collector-case:has(.collector-case-inspect:hover) .collector-case-arch path {
+  stroke-width: 2.6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gun-case .collector-case-world {
+    transition: none;
+  }
 }
 
 /* The niche: a wide cusped arch, edged in gilt, with shade under its crown. */

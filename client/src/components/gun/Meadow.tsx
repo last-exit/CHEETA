@@ -112,7 +112,8 @@ export function Gutter({ seed, className = "" }: { seed: number; className?: str
   const tall: Flower[] = ["iris", "tulip", "hyacinth", "anemone"];
   const plants = [0, 1, 2].map(i => {
     const flower = tall[Math.floor(r() * tall.length)];
-    return { flower, scale: [1, 0.72, 0.56][i] * (0.9 + r() * 0.2), x: [50, 22, 78][i] + (r() - 0.5) * 8, flip: r() > 0.5 };
+    // Kept inside the gap, clear of the museum labels on either side.
+    return { flower, scale: [1, 0.72, 0.56][i] * (0.9 + r() * 0.2), x: [50, 33, 67][i] + (r() - 0.5) * 4, flip: r() > 0.5 };
   });
   return (
     <div className={`lin-gutter ${className}`.trim()} aria-hidden="true">

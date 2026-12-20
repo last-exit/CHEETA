@@ -412,6 +412,8 @@
 
 /* ---------- The plaques on the wall below ---------- */
 .lin-plaques {
+  position: relative;
+  z-index: 1;
   display: flex;
   gap: calc(var(--h) * 0.04);
   margin-top: 1.8svh;
@@ -619,7 +621,11 @@
   .lin-end {
     width: 100%;
     justify-content: space-between;
+    align-items: flex-end;
     padding: 24px 20px 0;
+  }
+  .lin:not([data-travel]) .lin-end .lin-vine {
+    height: 200px;
   }
   .lin .lin-folio[data-layout] {
     width: calc(100% - 32px);

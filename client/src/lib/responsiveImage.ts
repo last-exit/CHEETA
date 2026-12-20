@@ -54,8 +54,11 @@ const COPIES: Record<string, Array<[path: string, width: number]>> = {
   ],
   "/gun/hunt/hunt-1600.webp": [
     ["/gun/hunt/hunt-900.webp", 900],
+    ["/gun/hunt/hunt-1300.webp", 1300],
     ["/gun/hunt/hunt-1600.webp", 1600],
   ],
+  // The campaign portrait in the album, as WebP.
+  "/gun/maharaja-close.jpg": [["/gun/maharaja-close.webp", 800]],
   "/gun/worn/close-1920.webp": [
     ["/gun/worn/close-960.webp", 960],
     ["/gun/worn/close-1920.webp", 1920],

@@ -8,6 +8,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/collection/barrel",
+      "destination": "/collection/barrel.html"
+    },
+    {
       "source": "/collection/:id",
       "destination": "/index.html"
     },

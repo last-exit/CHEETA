@@ -2,6 +2,7 @@ import { Fragment, useEffect, useMemo, useRef } from "react";
 import ArchNiche from "@/components/ArchNiche";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { CREDIT, CUT, FOLIOS, LINEAGE, MEADOW_ANIMALS, STILL_SIZE, STILLS, labelLine } from "@/lib/gunLineage";
+import { PLACEHOLDER, placeholder } from "@/lib/placeholders";
 import { responsiveImage } from "@/lib/responsiveImage";
 import GoldVine from "./GoldVine";
 import Meadow, { Gutter, meadowItems } from "./Meadow";
@@ -23,29 +24,32 @@ function Piece({ piece, cut }: { piece: PieceKey; cut?: keyof typeof CUT }) {
   const image = cut
     ? { src: CUT[cut].src, width: CUT[cut].width, height: CUT[cut].height }
     : {
-        src: p.src,
-        srcSet: `${p.small} 1200w, ${p.src} 2400w`,
+        src: p.small,
+        srcSet: `${p.small.replace("-1200.webp", "-700.webp")} 700w, ${p.small} 1200w, ${p.src} 2400w`,
         sizes: "(max-width: 767px) 88vw, 50vh",
         width: p.width,
         height: p.height,
       };
   return (
     <span className="lin-object" data-cut={cut ? "" : undefined} data-piece={piece}>
-      <img {...image} alt={p.alt} loading="lazy" decoding="async" />
+      <img {...image} alt={p.alt} loading="lazy" decoding="async" style={cut ? undefined : placeholder(p.src)} />
     </span>
   );
 }
 
 /** Part of a still life enlarged in an octagonal loupe, the shape of the lens. */
-function Detail({ src, x, y, zoom }: { src: string; x: number; y: number; zoom: number }) {
+function Detail({ src, x, y, zoom, travel }: { src: string; x: number; y: number; zoom: number; travel: boolean }) {
   return (
     <span className="lin-detail" aria-hidden="true">
       <span className="lin-detail-glass">
         <img
-          src={responsiveImage(src, "1px").src}
+          {...responsiveImage(src, "(max-width: 767px) 420px, 720px")}
+          width={STILL_SIZE.width}
+          height={STILL_SIZE.height}
           alt=""
-          // Lazy loading never fires for a picture clipped inside a moving track.
-          loading="eager"
+          // Lazy loading never fires for a picture clipped inside the moving
+          // album, so there it loads at once; in a column it waits its turn.
+          loading={travel ? "eager" : "lazy"}
           fetchPriority="low"
           decoding="async"
           style={{
@@ -59,27 +63,35 @@ function Detail({ src, x, y, zoom }: { src: string; x: number; y: number; zoom: 
   );
 }
 
-function Maharajah({ folio }: { folio: Folio }) {
+function Maharajah({ folio, travel }: { folio: Folio; travel: boolean }) {
   if ("still" in folio) {
     const still = STILLS[folio.still];
     return (
       <span className="lin-maharajah lin-still" data-product>
         <img
           {...responsiveImage(still.src, "(max-width: 767px) 80vw, 40vh")}
+          style={placeholder(still.src)}
           alt={still.alt}
           width={STILL_SIZE.width}
           height={STILL_SIZE.height}
           loading="lazy"
           decoding="async"
         />
-        {"detail" in folio && <Detail src={still.src} {...folio.detail} />}
+        {"detail" in folio && <Detail src={still.src} {...folio.detail} travel={travel} />}
       </span>
     );
   }
   const image = "film" in folio ? folio.film : folio.portrait;
   return (
     <span className="lin-maharajah lin-arch" data-product>
-      <ArchNiche src={responsiveImage(image.src, "30vh").src} alt={image.alt} ornate />
+      <ArchNiche
+        src={responsiveImage(image.src, "30vh").src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        placeholder={PLACEHOLDER[image.src]}
+        ornate
+      />
     </span>
   );
 }
@@ -132,7 +144,7 @@ function Plaques({ folio }: { folio: Folio }) {
   );
 }
 
-function Plate({ folio }: { folio: Folio }) {
+function Plate({ folio, travel }: { folio: Folio; travel: boolean }) {
   const cuts = "cut" in folio ? (folio.cut as readonly (keyof typeof CUT)[]) : [];
   return (
     <article className="lin-folio" data-layout={folio.layout} aria-labelledby={`lin-line-${folio.id}`}>
@@ -156,7 +168,7 @@ function Plate({ folio }: { folio: Folio }) {
                 </span>
               </h3>
             </div>
-            <Maharajah folio={folio} />
+            <Maharajah folio={folio} travel={travel} />
           </div>
         </div>
       </div>
@@ -334,7 +346,7 @@ export default function GunLineage() {
           {FOLIOS.map((folio, i) => (
             <Fragment key={folio.id}>
               <Gutter seed={i * 31 + 5} />
-              <Plate folio={folio} />
+              <Plate folio={folio} travel={travel} />
             </Fragment>
           ))}
           <Gutter seed={211} />

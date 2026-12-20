@@ -239,7 +239,18 @@ function vitePluginStorageProxy(): Plugin {
   };
 }
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector(), vitePluginStorageProxy()];
+// The Manus editor's helpers (source locations on every element, and its
+// runtime bridge, a whole second React inlined ahead of the page) serve the
+// editor's dev server only; a production build ships without them.
+const editorOnly = (plugin: Plugin): Plugin => ({ ...plugin, apply: "serve" });
+const plugins = [
+  react(),
+  tailwindcss(),
+  editorOnly(jsxLocPlugin() as Plugin),
+  editorOnly(vitePluginManusRuntime() as Plugin),
+  vitePluginManusDebugCollector(),
+  vitePluginStorageProxy(),
+];
 
 export default defineConfig(({ mode }) => {
   Object.assign(process.env, loadEnv(mode, PROJECT_ROOT, ""));
@@ -258,6 +269,8 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir: path.resolve(import.meta.dirname, "dist/public"),
       emptyOutDir: true,
+      // Lets the prerender find each page's own scripts and styles.
+      manifest: true,
     },
     server: {
       port: 3000,

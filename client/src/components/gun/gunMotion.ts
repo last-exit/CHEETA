@@ -94,7 +94,7 @@ export function arrive(
   { start = "top 90%", delay = 0, stagger = 0.12, y = 18, trigger }: { start?: string; delay?: number; stagger?: number; y?: number; trigger?: Element } = {}
 ) {
   if (!targets.length) return;
-  gsap.from(targets, {
+  const tween = gsap.from(targets, {
     y,
     opacity: 0,
     duration: 1.2,
@@ -105,6 +105,8 @@ export function arrive(
     clearProps: "transform,opacity",
     scrollTrigger: { trigger: trigger ?? targets[0], start, once: true },
   });
+  // Reached by the keyboard before its moment: it arrives at once.
+  for (const target of targets) target.addEventListener("focusin", () => tween.progress(1), { once: true });
 }
 
 /**
