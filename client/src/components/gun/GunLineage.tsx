@@ -5,6 +5,7 @@ import { CREDIT, CUT, FOLIOS, LINEAGE, MEADOW_ANIMALS, STILL_SIZE, STILLS, label
 import { responsiveImage } from "@/lib/responsiveImage";
 import GoldVine from "./GoldVine";
 import Meadow, { Gutter, meadowItems } from "./Meadow";
+import { breeze, riseLines, SETTLE, useGunMotion } from "./gunMotion";
 import "./GunLineage.css";
 
 type PieceKey = keyof typeof LINEAGE;
@@ -150,7 +151,9 @@ function Plate({ folio }: { folio: Folio }) {
             <div className="lin-words">
               <Divider />
               <h3 className="lin-line" id={`lin-line-${folio.id}`}>
-                {folio.line}
+                <span className="lin-line-mask">
+                  <span className="lin-line-rise">{folio.line}</span>
+                </span>
               </h3>
             </div>
             <Maharajah folio={folio} />
@@ -185,6 +188,8 @@ export default function GunLineage() {
     const plates = Array.from(el.querySelectorAll<HTMLElement>(".lin-folio")).map(folio => ({
       folio,
       pieces: folio.querySelector<HTMLElement>(".lin-pieces")!,
+      portrait: folio.querySelector<HTMLElement>(".lin-maharajah")!,
+      line: folio.querySelector<HTMLElement>(".lin-line-rise")!,
       centre: 0,
     }));
     let distance = 0;
@@ -207,10 +212,15 @@ export default function GunLineage() {
       meadowBack.style.transform = `translate3d(${-x * 1.12}px, 0, 0)`;
       meadowFront.style.transform = `translate3d(${-x * 1.24}px, 0, 0)`;
       rule.style.transform = `scaleX(${p})`;
-      // Each plate as it passes: its treasure sits a little forward of the page.
+      // Each plate as it passes: its treasure sits a little forward of the
+      // page and Maharajah a little behind it; its line rises from behind its
+      // edge as the plate comes to the middle of the screen.
       for (const plate of plates) {
         const n = Math.max(-1.5, Math.min(1.5, (plate.centre - x - vw / 2) / vw));
         plate.pieces.style.transform = `translate3d(${-n * 26}px, 0, 0)`;
+        plate.portrait.style.transform = `translate3d(${n * 14}px, 0, 0)`;
+        const rise = Math.min(1, Math.max(0, (0.72 - n) / 0.42));
+        plate.line.style.transform = `translate3d(0, ${(1 - rise * rise * (3 - 2 * rise)) * 118}%, 0)`;
       }
       // The cheetah gains on the deer as the album turns; the deer bound.
       const run: Record<string, [number, number, number, number]> = {
@@ -269,9 +279,30 @@ export default function GunLineage() {
       el.removeEventListener("focusin", onFocus);
       el.style.height = "";
       track.style.transform = "";
-      for (const plate of plates) plate.pieces.style.transform = "";
+      for (const plate of plates) {
+        plate.pieces.style.transform = "";
+        plate.portrait.style.transform = "";
+        plate.line.style.transform = "";
+      }
     };
   }, [travel]);
+
+  // The room's title rises as it comes into view; on a phone, where the album
+  // is a column, each plate's line rises as it is reached. The painted
+  // flowers of the meadow and the gutters stir in a breeze.
+  useGunMotion(
+    root,
+    (motion, el) => {
+      riseLines(motion, el.querySelector("#lin-title"), { start: "top 85%" });
+      if (!travel) {
+        for (const line of Array.from(el.querySelectorAll(".lin-line-rise"))) {
+          motion.gsap.from(line, { yPercent: 118, duration: 1.35, ease: SETTLE, scrollTrigger: { trigger: line.parentElement, start: "top 90%", once: true } });
+        }
+      }
+      return breeze(motion, el, Array.from(el.querySelectorAll<HTMLElement>(".meadow-item:has(img), .lin-gutter img")));
+    },
+    [travel]
+  );
 
   return (
     <section ref={root} className="lin" data-chrome="paper" aria-labelledby="lin-title" data-scroll="pin" data-travel={travel || undefined}>

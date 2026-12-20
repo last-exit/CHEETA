@@ -67,6 +67,17 @@
   color: var(--album-ink);
   text-wrap: balance;
 }
+/* Each line sits behind its own edge until the camera arrives. */
+.gun-lenses-mask {
+  display: block;
+  overflow: clip;
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+}
+.gun-lenses-rise {
+  display: block;
+  will-change: transform;
+}
 .gun-lenses-line[data-stop="1"] {
   left: 50%;
   top: clamp(90px, 13svh, 128px);

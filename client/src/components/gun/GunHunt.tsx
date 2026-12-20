@@ -120,8 +120,19 @@ export default function GunHunt() {
       <div className="gun-hunt-stage">
         <header className="gun-hunt-words">
           <div>
-            <p className="gun-hunt-label">The Gun Collection</p>
-            <h1 id="gun-hunt-title">Maharajah</h1>
+            <p className="gun-hunt-label">
+              <span className="gun-hunt-rise">The Gun Collection</span>
+            </p>
+            {/* The name rises letter by letter as the page opens; it is read as one word. */}
+            <h1 id="gun-hunt-title" aria-label="Maharajah">
+              <span className="gun-hunt-letters" aria-hidden="true">
+                {Array.from("Maharajah", (letter, i) => (
+                  <span key={i} style={{ ["--i" as string]: i }}>
+                    {letter}
+                  </span>
+                ))}
+              </span>
+            </h1>
           </div>
           <p className="gun-hunt-line">Gold eyewear drawn from the double-barrel guns of the Mughal hunt.</p>
         </header>

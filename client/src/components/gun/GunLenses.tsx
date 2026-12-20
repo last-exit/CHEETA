@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { riseLines, useGunMotion } from "./gunMotion";
 import "./GunLenses.css";
 
 /** Maharajah photographed front on, cut out (1983 x 793). */
@@ -29,12 +30,19 @@ export default function GunLenses() {
   const root = useRef<HTMLElement>(null);
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
 
+  // The opening line rises as the room comes into view.
+  useGunMotion(root, (motion, el) => riseLines(motion, el.querySelector(".gun-lenses-head"), { start: "top 88%" }), [reduced]);
+
   useEffect(() => {
     const el = root.current;
     if (!el || reduced) return;
     const plate = el.querySelector<HTMLElement>(".gun-lenses-plate")!;
     const head = el.querySelector<HTMLElement>(".gun-lenses-head")!;
-    const lines = Array.from(el.querySelectorAll<HTMLElement>("[data-stop]"));
+    const lines = Array.from(el.querySelectorAll<HTMLElement>("[data-stop]")).map(line => ({
+      line,
+      rise: line.querySelector<HTMLElement>(".gun-lenses-rise")!,
+      stop: STOPS[Number(line.dataset.stop)],
+    }));
 
     /** Where the camera is between two stops: its point, zoom and place, blended. */
     const camera = (p: number) => {
@@ -81,10 +89,13 @@ export default function GunLenses() {
       plate.style.transformOrigin = `${x}px ${y}px`;
       plate.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${zoom})`;
       head.style.opacity = String(1 - ease(clamp((p - 0.2) / 0.08)));
-      for (const line of lines) {
-        const s = STOPS[Number(line.dataset.stop)];
-        const on = ease(clamp((p - s.at[0]) / 0.05)) * (1 - ease(clamp((p - s.at[1]) / 0.05)));
-        line.style.opacity = String(s.at[1] >= 1 ? ease(clamp((p - s.at[0]) / 0.05)) : on);
+      // Each line rises from behind its own edge as the camera arrives, and
+      // lifts away as it moves on.
+      for (const { line, rise, stop } of lines) {
+        const enter = ease(clamp((p - stop.at[0]) / 0.05));
+        const exit = stop.at[1] >= 1 ? 0 : ease(clamp((p - stop.at[1]) / 0.05));
+        line.style.opacity = String(enter * (1 - exit));
+        rise.style.transform = `translate3d(0, ${(1 - enter) * 118 - exit * 50}%, 0)`;
       }
     };
     render(0);
@@ -130,7 +141,9 @@ export default function GunLenses() {
         {STOPS.map((stop, i) =>
           stop.words ? (
             <p key={i} className="gun-lenses-line" data-stop={i} data-last={i === STOPS.length - 1 || undefined} style={reduced ? undefined : { opacity: 0 }}>
-              {stop.words}
+              <span className="gun-lenses-mask">
+                <span className="gun-lenses-rise">{stop.words}</span>
+              </span>
             </p>
           ) : null
         )}

@@ -111,6 +111,56 @@
   text-align: right;
 }
 
+/* ---------- The page opening: the name rises, the painting is laid down ---------- */
+.gun-hunt-label,
+.gun-hunt-letters {
+  display: block;
+  overflow: clip;
+  padding-block: 0.12em 0.2em;
+  margin-block: -0.12em -0.2em;
+}
+.gun-hunt-label {
+  margin-bottom: calc(6px - 0.2em);
+}
+.gun-hunt-rise,
+.gun-hunt-letters > span {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gun-hunt-rise {
+    animation: gun-hunt-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards;
+  }
+  .gun-hunt-letters > span {
+    animation: gun-hunt-rise 1.5s cubic-bezier(0.16, 1, 0.3, 1) calc(0.3s + var(--i) * 55ms) backwards;
+  }
+  .gun-hunt-line {
+    animation: gun-hunt-arrive 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.95s backwards;
+  }
+  .gun-hunt-figure {
+    animation: gun-hunt-lay 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards;
+  }
+  .gun-hunt-credit {
+    animation: gun-hunt-arrive 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.3s backwards;
+  }
+}
+@keyframes gun-hunt-rise {
+  from {
+    transform: translateY(118%);
+  }
+}
+@keyframes gun-hunt-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+/* The painting comes down onto the page and settles flat. */
+@keyframes gun-hunt-lay {
+  from {
+    transform: translateY(42px) scale(0.975);
+  }
+}
+
 /* ---------- Phones: the chase in close-up ---------- */
 @media (max-width: 767px) {
   .gun-hunt {

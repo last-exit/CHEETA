@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { responsiveImage } from "@/lib/responsiveImage";
+import { CURTAIN, riseLines, useGunMotion } from "./gunMotion";
 import "./GunWorn.css";
 
 /**
@@ -50,6 +51,23 @@ const ease = (v: number) => 1 - Math.pow(1 - v, 3);
 export default function GunWorn() {
   const root = useRef<HTMLElement>(null);
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
+
+  // Arriving: the words rise line by line, and a curtain lifts off each
+  // photograph from its foot, the picture itself holding still behind it.
+  useGunMotion(
+    root,
+    (motion, el) => {
+      riseLines(motion, el.querySelector(".gun-worn-words h2"), { start: "top 86%" });
+      riseLines(motion, el.querySelector(".gun-worn-words p"), { start: "top 90%", delay: 0.3, stagger: 0.07 });
+      for (const figure of Array.from(el.querySelectorAll(".gun-worn-photo"))) {
+        motion.gsap
+          .timeline({ scrollTrigger: { trigger: figure, start: "top 94%", once: true } })
+          .from(figure.querySelector(".gun-worn-veil"), { yPercent: 100, duration: 1.8, ease: CURTAIN })
+          .from(figure.querySelector(".gun-worn-pane"), { yPercent: -100, duration: 1.8, ease: CURTAIN }, 0);
+      }
+    },
+    [reduced]
+  );
 
   useEffect(() => {
     const el = root.current;
@@ -103,14 +121,18 @@ export default function GunWorn() {
       </header>
       {PHOTOS.map(photo => (
         <figure key={photo.id} className="gun-worn-photo" data-photo={photo.id}>
-          <img
-            {...responsiveImage(photo.src, photo.sizes)}
-            width={photo.width}
-            height={photo.height}
-            alt={photo.alt}
-            loading="lazy"
-            decoding="async"
-          />
+          <span className="gun-worn-veil">
+            <span className="gun-worn-pane">
+              <img
+                {...responsiveImage(photo.src, photo.sizes)}
+                width={photo.width}
+                height={photo.height}
+                alt={photo.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+          </span>
         </figure>
       ))}
     </section>

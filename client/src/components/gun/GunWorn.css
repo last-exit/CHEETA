@@ -45,8 +45,17 @@
   position: relative;
   margin: 0;
   overflow: clip;
-  background: color-mix(in srgb, var(--album-gold) 14%, var(--album-paper));
   will-change: transform;
+}
+/* The curtain and the picture behind it: the curtain lifts, the picture holds still. */
+.gun-worn-veil,
+.gun-worn-pane {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.gun-worn-veil {
+  overflow: clip;
 }
 .gun-worn-photo img {
   display: block;

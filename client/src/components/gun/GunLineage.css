@@ -399,6 +399,17 @@
   width: 76%;
 }
 
+/* The plate's line waits behind its own edge until the plate is reached. */
+.lin-line-mask {
+  display: block;
+  overflow: clip;
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+}
+.lin-line-rise {
+  display: block;
+}
+
 /* ---------- The plaques on the wall below ---------- */
 .lin-plaques {
   display: flex;

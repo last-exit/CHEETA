@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import Lace from "@/components/Lace";
 import { CHEETA_EMAIL, CHEETA_PHONE_DISPLAY, CHEETA_PHONE_HREF } from "@/lib/cheetaContact";
 import { responsiveImage } from "@/lib/responsiveImage";
+import { arrive, breeze, riseLines, useGunMotion } from "./gunMotion";
 import "./GunInvitation.css";
 
 /** The Davis Album flowers (CC0), gilded in the house golds for the night. */
@@ -125,6 +126,14 @@ export default function GunInvitation() {
     seen.observe(el);
     return () => seen.disconnect();
   }, []);
+  // The invitation is spoken as the garden comes in: the label, then the
+  // title line by line, then the way to book. The gold flowers stir.
+  useGunMotion(root, (motion, el) => {
+    arrive(motion, Array.from(el.querySelectorAll(".gun-invite-label")), { start: "top 70%", trigger: el });
+    riseLines(motion, el.querySelector("#gun-invite-title"), { start: "top 70%", delay: 0.2, trigger: el });
+    arrive(motion, Array.from(el.querySelectorAll(".gun-invite-cta, .gun-invite-contact")), { start: "top 70%", delay: 0.75, trigger: el });
+    return breeze(motion, el, Array.from(el.querySelectorAll<HTMLElement>(".gun-invite-growth img")), 1.1);
+  });
   const still = responsiveImage("/stills/masquerade-still-2.jpg", "(max-width: 767px) 40vw, 300px");
 
   return (

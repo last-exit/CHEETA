@@ -12,7 +12,18 @@ html:has(.collection-barrel) {
   position: relative;
   z-index: 6;
   height: 0;
+}
+.gun-seam-rule {
+  position: absolute;
+  inset: 0 0 auto;
   border-top: 1px solid color-mix(in srgb, var(--album-gold) 55%, transparent);
+}
+
+/* A line set to rise from behind its own edge keeps room for its ascenders and
+   descenders, so the edge never cuts a letter. */
+.gm-line-mask {
+  padding-block: 0.14em;
+  margin-block: -0.14em;
 }
 
 /* ---------- Keyboard: a skip link first, one gold ring everywhere ---------- */
