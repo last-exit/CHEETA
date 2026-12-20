@@ -1,81 +1,92 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { GUN_LENSES } from "@/lib/gunJourney";
+import PageRules from "./PageRules";
 import "./GunLenses.css";
 
 /** Maharajah photographed front on, cut out (1983 x 793). */
 const FRAME = { src: "/campaigns/gun/folio/maharajah-front-v2.webp", width: 1983, height: 793 };
-/** The glass, lifted from the photograph's own pixels: everything ruby inside the rims. */
-const GLASS_MASK = "/campaigns/gun/folio/maharajah-front-v2-glass.png";
-/** The two small barrels at the right temple, where the camera closes in. */
-const BARRELS = { x: 1834, y: 361 };
+
+/**
+ * The stops of a slow look at the frame: a point on the photograph, how close
+ * to come, where that point sits on the screen, and the line said there.
+ * On a phone the point sits higher and the line goes beneath.
+ */
+const STOPS = [
+  { at: [0.04, 0.2], point: [991, 396], zoom: 1, place: [0.5, 0.47], words: null },
+  { at: [0.3, 0.46], point: [1402, 120], zoom: 1.55, place: [0.5, 0.66], words: "The engraving runs the whole way round each rim." },
+  { at: [0.56, 0.7], point: [1728, 352], zoom: 1.6, place: [0.4, 0.5], words: "Two red stones are set at each hinge." },
+  { at: [0.8, 1], point: [1834, 361], zoom: 1.6, place: [0.36, 0.5], words: "Two barrels. Two octagons." },
+] as const;
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const ease = (v: number) => v * v * (3 - 2 * v);
 
-/** Which study shows, and how strongly, at each point of the scroll. */
-function studyAt(p: number) {
-  // ruby, then smoke, then amber, then back to ruby for the close-up
-  const smoke = ease(clamp((p - 0.26) / 0.08)) * (1 - ease(clamp((p - 0.5) / 0.08)));
-  const amber = ease(clamp((p - 0.5) / 0.08)) * (1 - ease(clamp((p - 0.72) / 0.07)));
-  const ruby = 1 - smoke - amber;
-  return { ruby, smoke, amber };
-}
-
 /**
- * Scene 2, the lenses. Maharajah itself, large on the ivory page, light
- * falling through its glass onto the paper. Scrolling changes the glass from
- * ruby to smoke to amber, then closes in on the two barrels at the temple.
+ * Scene 2, the frame. Maharajah itself, large on the album page; scrolling
+ * comes close to its engraved rims, the stones at its hinges and the barrels
+ * at its temples.
  */
 export default function GunLenses() {
   const root = useRef<HTMLElement>(null);
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
-  const clip = `lens-${useId().replace(/[^a-zA-Z0-9-]/g, "")}`;
-  const [current, setCurrent] = useState<"ruby" | "smoke" | "amber">("ruby");
 
   useEffect(() => {
     const el = root.current;
     if (!el || reduced) return;
     const plate = el.querySelector<HTMLElement>(".gun-lenses-plate")!;
-    const studies = el.querySelector<HTMLElement>(".gun-lenses-studies")!;
-    const line = el.querySelector<HTMLElement>(".gun-lenses-line")!;
     const head = el.querySelector<HTMLElement>(".gun-lenses-head")!;
-    const tints = Array.from(el.querySelectorAll<SVGElement>("[data-tint]"));
-    const lights = Array.from(el.querySelectorAll<HTMLElement>("[data-light]"));
-    let shown = "ruby";
+    const lines = Array.from(el.querySelectorAll<HTMLElement>("[data-stop]"));
 
-    /** The one driver: scroll progress → the glass, the light, the words, the close-up. */
-    const render = (p: number) => {
-      const s = studyAt(p);
-      for (const t of tints) t.style.opacity = String(s[t.dataset.tint as keyof typeof s]);
-      for (const l of lights) l.style.opacity = String(s[l.dataset.light as keyof typeof s]);
-      const name = s.amber > 0.5 ? "amber" : s.smoke > 0.5 ? "smoke" : "ruby";
-      if (name !== shown) {
-        shown = name;
-        setCurrent(name);
+    /** Where the camera is between two stops: its point, zoom and place, blended. */
+    const camera = (p: number) => {
+      let a: (typeof STOPS)[number] = STOPS[0];
+      let b: (typeof STOPS)[number] = STOPS[0];
+      let t = 0;
+      for (let i = 0; i < STOPS.length; i++) {
+        if (p >= STOPS[i].at[0]) {
+          a = STOPS[i];
+          b = STOPS[i];
+          t = 0;
+        }
+        const next = STOPS[i + 1];
+        if (next && p > STOPS[i].at[1] && p < next.at[0]) {
+          a = STOPS[i];
+          b = next;
+          t = ease((p - STOPS[i].at[1]) / (next.at[0] - STOPS[i].at[1]));
+        }
       }
-      // The close-up: the camera moves in on the barrels at the right temple.
-      const z = ease(clamp((p - 0.78) / 0.2));
-      const box = plate.getBoundingClientRect();
+      const mix = (x: number, y: number) => x + (y - x) * t;
+      return {
+        px: mix(a.point[0], b.point[0]),
+        py: mix(a.point[1], b.point[1]),
+        zoom: mix(a.zoom, b.zoom),
+        sx: mix(a.place[0], b.place[0]),
+        sy: mix(a.place[1], b.place[1]),
+      };
+    };
+
+    /** The one driver: scroll progress → the camera on the frame and the line at each stop. */
+    const render = (p: number) => {
       const phone = window.innerWidth < 768;
-      const scale = 1 + z * (phone ? 1.1 : 0.45);
-      const bx = (BARRELS.x / FRAME.width) * box.width;
-      const by = (BARRELS.y / FRAME.height) * box.height;
-      const left = plate.offsetLeft;
-      const top = plate.offsetTop;
-      const targetX = window.innerWidth * (phone ? 0.62 : 0.74);
-      const targetY = window.innerHeight * (phone ? 0.42 : 0.44);
-      const dx = (targetX - (left + bx)) * z;
-      const dy = (targetY - (top + by)) * z;
-      plate.style.transformOrigin = `${(BARRELS.x / FRAME.width) * 100}% ${(BARRELS.y / FRAME.height) * 100}%`;
-      plate.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`;
-      const quiet = 1 - ease(clamp((p - 0.74) / 0.08));
-      studies.style.opacity = String(quiet);
-      head.style.opacity = String(quiet);
-      for (const l of lights) l.style.opacity = String(Number(l.style.opacity) * quiet);
-      const words = ease(clamp((p - 0.88) / 0.1));
-      line.style.opacity = String(words);
-      line.style.transform = `translate3d(0, ${(1 - words) * 14}px, 0)`;
+      const c = camera(p);
+      const zoom = phone ? 1 + (c.zoom - 1) * 2.1 : c.zoom;
+      const w = plate.offsetWidth;
+      const h = plate.offsetHeight;
+      // The point on the photograph, in the plate's own pixels.
+      const x = (c.px / FRAME.width) * w;
+      const y = (c.py / FRAME.height) * h;
+      const sx = phone ? 0.5 : c.sx;
+      const sy = phone ? Math.min(c.sy, 0.44) : c.sy;
+      const tx = sx * window.innerWidth - plate.offsetLeft - x;
+      const ty = sy * window.innerHeight - plate.offsetTop - y;
+      plate.style.transformOrigin = `${x}px ${y}px`;
+      plate.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${zoom})`;
+      head.style.opacity = String(1 - ease(clamp((p - 0.2) / 0.08)));
+      for (const line of lines) {
+        const s = STOPS[Number(line.dataset.stop)];
+        const on = ease(clamp((p - s.at[0]) / 0.05)) * (1 - ease(clamp((p - s.at[1]) / 0.05)));
+        line.style.opacity = String(s.at[1] >= 1 ? ease(clamp((p - s.at[0]) / 0.05)) : on);
+      }
     };
     render(0);
     let kill = () => {};
@@ -103,55 +114,29 @@ export default function GunLenses() {
   return (
     <section ref={root} className="gun-lenses" data-chrome="paper" data-scroll="pin" aria-labelledby="gun-lenses-title">
       <div className="gun-lenses-stage">
+        <PageRules />
         <h2 id="gun-lenses-title" className="gun-lenses-head">
-          The same octagons, in ruby, smoke and amber.
+          Two engraved gold octagons, and two barrels at each hinge.
         </h2>
         <div className="gun-lenses-plate" data-product>
-          {/* Light through the glass, falling on the paper below. */}
-          {GUN_LENSES.map(study => (
-            <span key={study.id} className="gun-lenses-light" data-light={study.id} aria-hidden="true" style={{ opacity: study.id === "ruby" ? 1 : 0 }}>
-              <span />
-              <span />
-            </span>
-          ))}
           <span className="gun-lenses-shadow" aria-hidden="true" />
           <img
             className="gun-lenses-frame"
             src={FRAME.src}
             width={FRAME.width}
             height={FRAME.height}
-            alt="Maharajah seen front on: an octagonal gold frame with engraved rims and ruby lenses, two red stones and two small gold barrels at each hinge"
+            alt="Maharajah seen front on: an octagonal gold frame with engraved rims, two red stones and two small gold barrels at each hinge"
             loading="lazy"
             decoding="async"
           />
-          {/* The other lens studies: the same glass, tinted, cross-faded over the ruby. */}
-          <svg className="gun-lenses-glass" viewBox={`0 0 ${FRAME.width} ${FRAME.height}`} aria-hidden="true" focusable="false">
-            <defs>
-              <mask id={clip} maskUnits="userSpaceOnUse" x="0" y="0" width={FRAME.width} height={FRAME.height} style={{ maskType: "alpha" }}>
-                <image href={GLASS_MASK} width={FRAME.width} height={FRAME.height} />
-              </mask>
-            </defs>
-            {GUN_LENSES.filter(study => study.filter !== "none").map(study => (
-              <g key={study.id} data-tint={study.id} style={{ opacity: 0, filter: study.filter }}>
-                <image href={FRAME.src} width={FRAME.width} height={FRAME.height} mask={`url(#${clip})`} />
-              </g>
-            ))}
-          </svg>
         </div>
-        <div className="gun-lenses-studies" aria-live="polite">
-          <p className="gun-lenses-name">{GUN_LENSES.find(study => study.id === current)?.label}</p>
-          <ul aria-label="Lens studies">
-            {GUN_LENSES.map(study => (
-              <li key={study.id} data-current={study.id === current || undefined}>
-                <span className="gun-lenses-swatch" data-lens={study.id} aria-hidden="true" />
-                {study.label}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <p className="gun-lenses-line" style={reduced ? undefined : { opacity: 0 }}>
-          Two barrels. Two octagons.
-        </p>
+        {STOPS.map((stop, i) =>
+          stop.words ? (
+            <p key={i} className="gun-lenses-line" data-stop={i} data-last={i === STOPS.length - 1 || undefined} style={reduced ? undefined : { opacity: 0 }}>
+              {stop.words}
+            </p>
+          ) : null
+        )}
       </div>
     </section>
   );

@@ -25,19 +25,6 @@
   background: url("/gun/ornament/illumination.webp") 50% 50% / auto 300px repeat;
   opacity: 0.22;
 }
-/* The album page's rules: a gold band, a maroon line, a fine gold line. */
-.gun-hunt-rules {
-  position: absolute;
-  inset: clamp(12px, 1.6vw, 24px);
-  pointer-events: none;
-  border: 3px solid var(--album-gold);
-  box-shadow:
-    inset 0 0 0 2px var(--album-paper),
-    inset 0 0 0 3px var(--album-maroon),
-    inset 0 0 0 6px var(--album-paper),
-    inset 0 0 0 7px var(--album-gold-deep);
-}
-
 /* The title, written on the page above the painting. */
 .gun-hunt-words {
   position: absolute;

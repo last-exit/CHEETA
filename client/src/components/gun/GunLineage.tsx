@@ -5,6 +5,7 @@ import { CREDIT, CUT, FOLIOS, LINEAGE, MEADOW_ANIMALS, STILL_SIZE, STILLS, label
 import { responsiveImage } from "@/lib/responsiveImage";
 import GoldVine from "./GoldVine";
 import Meadow, { Gutter, meadowItems } from "./Meadow";
+import PageRules from "./PageRules";
 import "./GunLineage.css";
 
 type PieceKey = keyof typeof LINEAGE;
@@ -277,6 +278,7 @@ export default function GunLineage() {
     <section ref={root} className="lin" data-chrome="paper" aria-labelledby="lin-title" data-scroll="pin" data-travel={travel || undefined}>
       <div className="lin-stage">
         <div className="lin-room" aria-hidden="true" />
+        <PageRules className="lin-rules" />
         <Meadow items={back} className="lin-meadow-back" />
         <div className="lin-chase" aria-hidden="true">
           {(["cheetah", "buck", "does"] as const).map(name => (

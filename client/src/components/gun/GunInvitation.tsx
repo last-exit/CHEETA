@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 import Lace from "@/components/Lace";
+import PageRules from "./PageRules";
 import { CHEETA_EMAIL, CHEETA_PHONE_DISPLAY, CHEETA_PHONE_HREF } from "@/lib/cheetaContact";
 import { responsiveImage } from "@/lib/responsiveImage";
 import "./GunInvitation.css";
@@ -104,7 +105,7 @@ function Growth({ side }: { side: "left" | "right" }) {
 }
 
 /**
- * Scene 5, the invitation. A night garden in gold: a garland hung from the
+ * Scene 5, the invitation. A garden in gold on the album's paper: a garland hung from the
  * top, flowers growing in from the corners, the invitation to the showroom
  * between them; then the way on to the Masquerade.
  */
@@ -132,17 +133,18 @@ export default function GunInvitation() {
       <section
         ref={root}
         className="gun-invite"
-        data-chrome="night"
+        data-chrome="paper"
         data-campaign-chapter="the-showroom"
         aria-labelledby="gun-invite-title"
       >
+        <PageRules />
         <Garland />
         <Growth side="left" />
         <Growth side="right" />
         <div className="gun-invite-words">
           <p className="gun-invite-label">The Gun Collection is shown only at our showroom</p>
           <h2 id="gun-invite-title">See Maharajah in person</h2>
-          <Link href="/contact?collection=barrel" className="house-cartouche gun-invite-cta" data-tone="gold">
+          <Link href="/contact?collection=barrel" className="house-cartouche gun-invite-cta">
             Book a visit
           </Link>
           <p className="gun-invite-contact">
@@ -152,11 +154,11 @@ export default function GunInvitation() {
           </p>
         </div>
       </section>
-      <nav id="collection-next" className="gun-next" data-chrome="night" aria-label="Next collection">
+      <nav id="collection-next" className="gun-next" data-chrome="paper" aria-label="Next collection">
         <Link href="/collection/masquerade" className="gun-next-link">
           <span className="gun-next-label">Next</span>
           <span className="gun-next-title">
-            <span className="house-cartouche" data-tone="gold">The Masquerade</span>
+            <span className="house-cartouche">The Masquerade</span>
           </span>
           <span className="gun-next-still" aria-hidden="true">
             <img {...still} alt="" width={810} height={1013} loading="lazy" decoding="async" />

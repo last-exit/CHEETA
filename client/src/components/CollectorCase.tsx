@@ -26,7 +26,10 @@ export default function CollectorCase({
   niche = false,
   title = "Maharajah",
   onLens,
+  lenses = true,
 }: {
+  /** Offer the lens colour studies (their tints and selector). */
+  lenses?: boolean;
   /** Show the case through a cusped arch, as a niche in a wall. */
   niche?: boolean;
   title?: string;
@@ -163,6 +166,7 @@ export default function CollectorCase({
       frameButton.current?.focus({ preventScroll: true });
     } else if (
       open &&
+      lenses &&
       [
         "ArrowLeft",
         "ArrowRight",
@@ -255,7 +259,7 @@ export default function CollectorCase({
               </>
             )}
             {/* One tinted glass per lens study; switching cross-fades them. */}
-            {GUN_LENSES.filter(study => study.filter !== "none").map(study => (
+            {lenses && GUN_LENSES.filter(study => study.filter !== "none").map(study => (
               <svg
                 key={study.id}
                 className="collector-case-lens-tint"
@@ -317,6 +321,7 @@ export default function CollectorCase({
               </p>
             )}
           </header>
+          {lenses && (
           <div className="collector-case-selection" hidden={!open}>
             <span className="collector-case-lenses-label" id={`${filterId}-lenses-label`}>
               Lenses
@@ -351,6 +356,7 @@ export default function CollectorCase({
               {open ? `${selected.label} lenses` : ""}
             </span>
           </div>
+          )}
           {(failed || stillFailed) && (
             <div className="collector-case-error" role="status">
               <span>
@@ -366,9 +372,9 @@ export default function CollectorCase({
         </div>
         <p id="collector-case-instructions" className="sr-only">
           {!stillView && "Scroll to open the case, or activate it to open. "}
-          One pair is shown at a time. Choose Ruby, Smoke or Amber lenses.
-          Select the frame for a closer view. Arrow keys, Home and End change
-          the lenses; Escape returns to the full case.
+          One pair is shown at a time.{" "}
+          {lenses && "Choose Ruby, Smoke or Amber lenses; arrow keys, Home and End change them. "}
+          Select the frame for a closer view; Escape returns to the full case.
         </p>
       </section>
     </>

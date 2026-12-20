@@ -62,7 +62,7 @@ describe("Gun campaign", () => {
       expect(markup).toContain('data-static="true"');
       expect(markup).not.toContain("<video");
       expect(markup).toContain(GUN_JOURNEY.closing);
-      expect(markup).toContain('role="radiogroup"');
+      expect(markup).not.toContain('role="radiogroup"');
       expect(markup).toContain("See Maharajah in person");
     } finally {
       media.reduced = false;

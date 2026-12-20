@@ -54,7 +54,10 @@ export function InformationFooter({ lace = true }: { lace?: boolean }) {
 export function HouseFooter({
   compact = false,
   lace = true,
+  tone,
 }: {
+  /** "paper" closes the page in the album's paper instead of near-black. */
+  tone?: "paper";
   /** The paper's lace edge and a fallen rose over the join; off after a dark room. */
   lace?: boolean;
   /** Kept for existing callers; the footer is always the dark close now. */
@@ -62,7 +65,12 @@ export function HouseFooter({
   compact?: boolean;
 }) {
   return (
-    <footer className={compact ? "information-footer" : "house-footer"} data-lace={lace}>
+    <footer
+      className={compact ? "information-footer" : "house-footer"}
+      data-lace={lace}
+      data-tone={tone}
+      data-chrome={tone === "paper" ? "paper" : undefined}
+    >
       {lace && (
         <>
           <Lace hang="down" />
@@ -73,7 +81,7 @@ export function HouseFooter({
         <CheetahCrest />
         <Link href="/" className="house-footer-signature" aria-label="Cheeta Jewels home">
           <img
-            src="/brand/icon-livin-white.png"
+            src={tone === "paper" ? "/brand/icon-livin-black.png" : "/brand/icon-livin-white.png"}
             width="1024"
             height="258"
             alt="Icon livin’."

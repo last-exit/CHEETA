@@ -51,7 +51,7 @@ describe("The single-case Gun journey", () => {
     for (let n = 0; n < 11; n++) i = gunLensIndex(i, "ArrowRight");
     expect(GUN_LENSES[i].id).toBe("amber");
   });
-  it("keeps one pair in its complete scene and colours only the glass", () => {
+  it("keeps one pair in its complete scene, its glass as photographed", () => {
     const markup = renderToStaticMarkup(
       createElement(
         Router,
@@ -64,10 +64,11 @@ describe("The single-case Gun journey", () => {
     expect(markup).not.toContain("collector-case-chest");
     expect(markup).not.toContain("collector-case-piece");
     expect(markup).not.toContain("collector-case-frame");
-    expect(markup).toContain('clip-path="url(');
+    expect(markup).not.toContain("collector-case-lens-tint");
     expect(markup).toContain("One pair is shown at a time");
-    expect(markup).toContain('role="radiogroup"');
-    expect(markup).toContain('role="radio"');
+    // Maharajah has no lens options: the Gun page's case offers none.
+    expect(markup).not.toContain('role="radiogroup"');
+    expect(markup).not.toMatch(/Ruby|Smoke|Amber/);
     expect(markup.indexOf('id="collectors-case"')).toBeLessThan(
       markup.indexOf('data-campaign-chapter="the-showroom"')
     );

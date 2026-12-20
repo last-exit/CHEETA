@@ -1,4 +1,4 @@
-/* Scene 5: the invitation. A night garden in gold around the way in. */
+/* Scene 5: the invitation. A garden in gold on the album's paper. */
 .gun-invite {
   --garland-h: 24svh;
   --grow-h: 50svh;
@@ -9,21 +9,21 @@
   padding: calc(var(--garland-h) + 2svh) var(--album-gutter) 14svh;
   overflow: clip;
   isolation: isolate;
-  background:
-    radial-gradient(60% 50% at 50% 48%, color-mix(in srgb, var(--album-gold) 14%, transparent), transparent 70%),
-    radial-gradient(120% 90% at 50% 110%, color-mix(in srgb, var(--album-maroon) 38%, transparent), transparent 60%),
-    var(--album-night);
-  color: var(--album-paper);
+  background: url("/brand/folio/paper.svg"), var(--album-paper);
+  color: var(--album-ink);
 }
-/* Gold dust, as on sprinkled album paper. */
+/* The gold birds of the album paper, faint, as on every page of the book. */
 .gun-invite::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("/mughal/zar-afshan.svg") 0 0 / 420px auto;
-  opacity: 0.16;
-  mix-blend-mode: screen;
+  background: url("/gun/ornament/illumination.webp") 50% 50% / auto 300px repeat;
+  opacity: 0.22;
+}
+/* The gilded flowers sit on paper like the gold painting of an album margin. */
+.gun-invite-flower {
+  filter: drop-shadow(0 1px 0 color-mix(in srgb, var(--album-gold-deep) 35%, transparent));
 }
 .gun-invite-flower {
   display: block;
@@ -137,14 +137,14 @@
 .gun-invite-label {
   margin: 0;
   font: 400 clamp(17px, 1.4vw, 21px) / 1.4 var(--font-serif);
-  color: var(--album-gold);
+  color: var(--album-gold-deep);
   text-wrap: balance;
 }
 .gun-invite h2 {
   margin: 22px 0 0;
   font: 300 clamp(48px, 6vw, 92px) / 0.98 var(--font-serif);
   letter-spacing: -0.025em;
-  color: var(--album-paper);
+  color: var(--album-ink);
   text-wrap: balance;
 }
 .gun-invite-cta.house-cartouche {
@@ -158,13 +158,13 @@
   height: 32px;
 }
 .gun-invite-cta:focus-visible {
-  outline: 2px solid var(--album-gold);
+  outline: 2px solid var(--album-gold-deep);
   outline-offset: 10px;
 }
 .gun-invite-contact {
   margin: 30px 0 0;
   font: 400 15px / 1.7 var(--font-sans);
-  color: color-mix(in srgb, var(--album-paper) 66%, transparent);
+  color: var(--album-ink-muted);
 }
 .gun-invite-contact a {
   display: inline-block;
@@ -178,11 +178,11 @@
 }
 .gun-invite-contact a:hover,
 .gun-invite-contact a:focus-visible {
-  color: var(--album-paper);
+  color: var(--album-ink);
   background-size: 100% 1px;
 }
 .gun-invite-contact a:focus-visible {
-  outline: 2px solid var(--album-gold);
+  outline: 2px solid var(--album-gold-deep);
   outline-offset: 2px;
 }
 
@@ -190,9 +190,8 @@
 .gun-next {
   position: relative;
   isolation: isolate;
-  background: var(--album-night);
-  border-top: 1px solid color-mix(in srgb, var(--album-gold) 38%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--album-gold) 38%, transparent);
+  background: url("/brand/folio/paper.svg"), var(--album-paper);
+  border-top: 1px solid color-mix(in srgb, var(--album-gold) 60%, transparent);
 }
 .gun-next::before {
   content: "";
@@ -200,7 +199,7 @@
   inset: 0;
   z-index: -1;
   background: url("/gun/ornament/illumination.webp") 0 0 / auto 240px repeat;
-  opacity: 0.16;
+  opacity: 0.22;
 }
 .gun-next-link {
   position: relative;
@@ -210,13 +209,13 @@
   gap: clamp(24px, 4vw, 64px);
   min-height: clamp(180px, 28svh, 280px);
   padding: 0 var(--album-gutter);
-  color: var(--album-paper);
+  color: var(--album-ink);
   text-decoration: none;
   overflow: hidden;
 }
 .gun-next-label {
   font: 400 clamp(17px, 1.4vw, 21px) / 1 var(--font-serif);
-  color: var(--album-gold);
+  color: var(--album-gold-deep);
 }
 .gun-next-title .house-cartouche {
   font-size: clamp(40px, 5.4vw, 84px);
@@ -229,14 +228,14 @@
 }
 .gun-next-link:hover .house-cartouche,
 .gun-next-link:focus-visible .house-cartouche {
-  color: var(--album-paper);
+  color: var(--album-maroon);
 }
 .gun-next-link:hover .house-cartouche::after,
 .gun-next-link:focus-visible .house-cartouche::after {
   transform: rotate(90deg) scale(1.12);
 }
 .gun-next-link:focus-visible {
-  outline: 2px solid var(--album-gold);
+  outline: 2px solid var(--album-gold-deep);
   outline-offset: -8px;
 }
 /* The Masquerade's own night shows through as the pointer arrives. */

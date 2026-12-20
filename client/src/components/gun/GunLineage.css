@@ -26,8 +26,6 @@
   inset: 0;
   z-index: 0;
   background:
-    linear-gradient(to top, color-mix(in srgb, var(--album-gold) 20%, transparent), transparent 24%),
-    radial-gradient(120% 85% at 50% 30%, transparent 50%, color-mix(in srgb, var(--album-gold-deep) 16%, transparent)),
     url("/brand/folio/paper.svg"),
     var(--album-paper);
 }
@@ -37,6 +35,14 @@
   inset: 0;
   background: url("/gun/ornament/illumination.webp") 0 0 / auto 320px repeat;
   opacity: 0.3;
+}
+
+/* The page's rules sit behind the album, the meadow grows in front of them. */
+.lin-rules {
+  z-index: 0;
+}
+.lin:not([data-travel]) .lin-rules {
+  display: none;
 }
 
 /* ---------- The album, travelling left ---------- */

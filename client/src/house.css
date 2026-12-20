@@ -947,6 +947,43 @@ body::after {
   }
 }
 
+/* The close in the album's paper, for pages that stay light to the end. */
+.house-footer[data-tone="paper"] {
+  isolation: isolate;
+  background: url("/brand/folio/paper.svg"), var(--album-paper);
+  color: var(--album-ink);
+  border-top: 1px solid color-mix(in srgb, var(--album-gold) 55%, transparent);
+}
+.house-footer[data-tone="paper"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/gun/ornament/illumination.webp") 50% 0 / auto 300px repeat;
+  opacity: 0.22;
+}
+.house-footer[data-tone="paper"] .house-footer-columns {
+  border-top-color: color-mix(in srgb, var(--album-gold) 60%, transparent);
+}
+.house-footer[data-tone="paper"] .house-footer-columns h2 {
+  color: var(--album-gold-deep);
+}
+.house-footer[data-tone="paper"] .house-footer-columns ul,
+.house-footer[data-tone="paper"] .house-footer-columns a {
+  color: var(--album-ink);
+}
+.house-footer[data-tone="paper"] .house-footer-columns a:hover,
+.house-footer[data-tone="paper"] .house-footer-fine a:hover {
+  color: var(--album-maroon);
+}
+.house-footer[data-tone="paper"] .house-footer-fine {
+  color: var(--album-ink-muted);
+  border-top-color: color-mix(in srgb, var(--album-gold) 40%, transparent);
+}
+.house-footer[data-tone="paper"] .cheetah-crest-vine {
+  color: var(--album-gold-deep);
+}
+
 /* The paw steps out of the way while content passes beneath it. */
 .house-navigation[data-veiled]:not(:focus-within) {
   opacity: 0;

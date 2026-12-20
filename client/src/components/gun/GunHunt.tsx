@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { responsiveImage } from "@/lib/responsiveImage";
+import PageRules from "./PageRules";
 import "./GunHunt.css";
 
 /**
@@ -118,7 +119,7 @@ export default function GunHunt() {
     <section ref={root} id="gun-collection" className="gun-hunt" data-chrome="paper" data-scroll="pin" aria-labelledby="gun-hunt-title">
       <link rel="preload" as="image" href={painting.src} imageSrcSet={painting.srcSet} imageSizes={painting.sizes} fetchPriority="high" />
       <div className="gun-hunt-stage">
-        <div className="gun-hunt-rules" aria-hidden="true" />
+        <PageRules />
         <header className="gun-hunt-words">
           <div>
             <p className="gun-hunt-label">The Gun Collection</p>

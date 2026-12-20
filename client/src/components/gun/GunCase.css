@@ -1,9 +1,9 @@
-/* Scene 4: the case, seen through a palace arch in an ivory wall where a
+/* Scene 4: the case, seen through a palace arch in an album page where a
    flowering tree is printed faintly, as on the Met's white-ground palampore
-   (17.98, CC0). The room takes the colour of the lenses chosen. */
+   (17.98, CC0). */
 .gun-case {
   position: relative;
-  background: var(--album-paper);
+  background: url("/brand/folio/paper.svg"), var(--album-paper);
   color: var(--album-ink);
 }
 /* The room stays on screen while the case scrolls open in front of it. */
@@ -13,48 +13,16 @@
   height: 100svh;
   margin-bottom: -100svh;
   overflow: clip;
-  background:
-    url("/brand/folio/paper.svg"),
-    var(--album-paper);
+  isolation: isolate;
+  background: url("/brand/folio/paper.svg"), var(--album-paper);
 }
 .gun-case-room::before {
   content: "";
   position: absolute;
   inset: -4svh 0;
+  z-index: -1;
   background: url("/gun/ornament/palampore.webp") 50% 50% / max(100vw, 64svh) auto no-repeat;
-  opacity: 0.42;
-}
-.gun-case-room::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(60% 60% at 50% 50%, color-mix(in srgb, var(--album-paper) 65%, transparent), transparent 75%),
-    radial-gradient(32% 40% at 10% 22%, color-mix(in srgb, var(--album-paper) 92%, transparent), transparent 80%),
-    radial-gradient(120% 100% at 50% 45%, transparent 55%, color-mix(in srgb, var(--album-gold-deep) 20%, transparent));
-}
-/* One glow per lens, cross-faded: the ivory takes the colour of the glass. */
-.gun-case-room [data-glow] {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  opacity: 0;
-  mix-blend-mode: multiply;
-  transition: opacity 600ms ease;
-}
-.gun-case-room [data-glow="ruby"] {
-  background: radial-gradient(70% 66% at 50% 50%, color-mix(in srgb, var(--album-maroon) 26%, transparent) 30%, transparent 78%);
-}
-.gun-case-room [data-glow="smoke"] {
-  background: radial-gradient(70% 66% at 50% 50%, color-mix(in srgb, var(--album-ink-muted) 30%, transparent) 30%, transparent 78%);
-}
-.gun-case-room [data-glow="amber"] {
-  background: radial-gradient(70% 66% at 50% 50%, color-mix(in srgb, var(--album-gold) 42%, transparent) 30%, transparent 78%);
-}
-.gun-case[data-lens="ruby"] [data-glow="ruby"],
-.gun-case[data-lens="smoke"] [data-glow="smoke"],
-.gun-case[data-lens="amber"] [data-glow="amber"] {
-  opacity: 1;
+  opacity: 0.3;
 }
 
 .gun-case .collector-case,
@@ -77,15 +45,7 @@
   height: var(--arch-h);
   translate: -50% 0;
 }
-.gun-case .collector-case-window::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to bottom, color-mix(in srgb, var(--album-night) 45%, transparent), transparent 28%),
-    linear-gradient(to top, color-mix(in srgb, var(--album-night) 30%, transparent), transparent 18%);
-  pointer-events: none;
-}
+
 .gun-case .collector-case-world {
   width: max(100cqw, calc(100cqh * 16 / 9));
 }
