@@ -1,9 +1,8 @@
-/* Scene 2: the frame. Maharajah large on the album page; one unbroken camera
-   move from the whole frame to its hinge, then round to its barrels. */
+/* Scene 2: the frame. Maharajah turned once by the scroll through its four
+   sides, front, right rifle, back, left rifle, on the album page. */
 .gun-lenses {
-  --fw: min(84vw, 1440px, calc(100svh * 1983 / 793 * 0.6));
   position: relative;
-  height: 420svh;
+  height: 520svh;
   background: url("/brand/folio/paper.svg"), var(--album-paper);
   color: var(--album-ink);
 }
@@ -14,7 +13,7 @@
   min-height: 560px;
   overflow: clip;
   isolation: isolate;
-  /* The paper itself, inside the stage, so the picture is printed onto it. */
+  /* The paper itself, inside the stage, so the turn is printed onto it. */
   background: url("/brand/folio/paper.svg"), var(--album-paper);
 }
 /* The gold birds of the album paper, faint, as on every page of the book. */
@@ -42,7 +41,7 @@
   text-wrap: balance;
 }
 
-/* The photograph and the film share one layer, printed into the paper: its
+/* The film and its stills share one layer, printed into the paper: its
    white (the multiply's identity, not a colour of the page) drops away and
    the paper and its gold birds show through. */
 .gun-lenses-picture {
@@ -52,34 +51,6 @@
   mix-blend-mode: multiply;
   isolation: isolate;
 }
-
-/* At rest (before the page's script, or without it): the whole frame, front on. */
-.gun-lenses-plate {
-  position: absolute;
-  left: 50%;
-  top: 47%;
-  width: var(--fw);
-  aspect-ratio: 1983 / 793;
-  translate: -50% -50%;
-}
-/* Live: the camera places the photograph at its own size. */
-.gun-lenses[data-live] .gun-lenses-plate {
-  left: 0;
-  top: 0;
-  width: 1983px;
-  height: 793px;
-  aspect-ratio: auto;
-  translate: none;
-  transform-origin: 0 0;
-  will-change: transform;
-}
-.gun-lenses-frame {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
 .gun-lenses-film {
   position: absolute;
   inset: 0;
@@ -87,17 +58,33 @@
   height: 100%;
   pointer-events: none;
 }
-/* The film's last frame, for a page that keeps still. */
-.gun-lenses-still {
+/* At rest, before the page's script: the front still where the turn begins. */
+.gun-lenses-sides img {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: min(94vw, calc(92svh * 16 / 9));
+  height: auto;
+  translate: -50% -50%;
+}
+.gun-lenses-sides img + img {
+  display: none;
+}
+.gun-lenses[data-live] .gun-lenses-sides {
   display: none;
 }
 
-/* The line said along the way, on clear paper beside the frame. */
+/* The words said along the turn, on clear paper below the frame. */
 .gun-lenses-line {
   position: absolute;
   z-index: 2;
+  left: 50%;
+  bottom: clamp(40px, 8svh, 84px);
+  width: min(80vw, 760px);
   margin: 0;
-  font: 300 clamp(28px, 2.6vw, 42px) / 1.15 var(--font-serif);
+  translate: -50% 0;
+  text-align: center;
+  font: 300 clamp(26px, 2.4vw, 40px) / 1.15 var(--font-serif);
   letter-spacing: -0.01em;
   color: var(--album-ink);
   text-wrap: balance;
@@ -113,55 +100,34 @@
   display: block;
   will-change: transform;
 }
-.gun-lenses-line[data-line="0"] {
-  left: 50%;
-  bottom: clamp(36px, 7svh, 72px);
-  width: min(80vw, 640px);
-  translate: -50% 0;
-  text-align: center;
-}
-.gun-lenses-line[data-line="1"] {
-  left: 60%;
-  top: 50%;
-  width: min(30vw, 420px);
-  translate: 0 -50%;
-}
 .gun-lenses-line[data-last] {
-  left: auto;
-  right: var(--album-gutter);
-  bottom: clamp(36px, 7svh, 72px);
-  text-align: right;
-  font-size: clamp(44px, 4.6vw, 76px);
+  font-size: clamp(40px, 4.2vw, 68px);
   line-height: 1;
 }
 
 @media (max-width: 767px) {
   .gun-lenses {
-    --fw: 94vw;
-    height: 380svh;
+    height: 460svh;
   }
   .gun-lenses-head {
     top: 100px;
     font-size: 23px;
   }
-  .gun-lenses-plate {
+  .gun-lenses-sides img {
+    width: 108vw;
     top: 44%;
   }
-  .gun-lenses-line[data-line] {
-    left: 50%;
-    top: auto;
+  .gun-lenses-line {
     bottom: 12svh;
     width: 86vw;
-    translate: -50% 0;
-    text-align: center;
-    font-size: 26px;
+    font-size: 24px;
   }
   .gun-lenses-line[data-last] {
-    font-size: clamp(38px, 11vw, 46px);
+    font-size: clamp(36px, 10vw, 44px);
   }
 }
 
-/* Still: the whole frame, the words, and the film's last frame below them. */
+/* Still: the four sides one after another, with their words. */
 @media (prefers-reduced-motion: reduce) {
   .gun-lenses {
     height: auto;
@@ -175,30 +141,28 @@
   .gun-lenses-picture {
     position: relative;
     inset: auto;
-    padding-top: 32svh;
-  }
-  .gun-lenses-plate {
-    position: relative;
-    left: auto;
-    top: auto;
-    translate: none;
-    margin: 0 auto;
+    padding-top: 28svh;
   }
   .gun-lenses-film {
     display: none;
   }
-  .gun-lenses-still {
-    display: block;
-    width: min(84vw, 1100px);
-    height: auto;
-    margin: 48px auto 0;
+  .gun-lenses-sides {
+    display: grid;
+    gap: 24px;
+    justify-items: center;
   }
-  .gun-lenses-line[data-line] {
+  .gun-lenses-sides img,
+  .gun-lenses-sides img + img {
+    position: static;
+    display: block;
+    width: min(84vw, 1000px);
+    translate: none;
+  }
+  .gun-lenses-line {
     position: static;
     translate: none;
     width: auto;
     max-width: 30ch;
-    margin: 56px auto 0;
-    text-align: center;
+    margin: 48px auto 0;
   }
 }
