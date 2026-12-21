@@ -22,7 +22,7 @@ Eyewear and jewellery framed through Mughal court luxury: the hunting cheetah of
 ## Capabilities and Constraints
 
 - **Showroom collections:** The Gun Collection and The Masquerade are bought only in person at the showroom. Their pages are campaigns: no prices, no bag, no add-to-bag, nothing that reads as a shop.
-- **The Gun Collection** is one frame: **Maharajah**, the octagonal frame in the supplied photographs, inspired by vintage double-barrel sporting guns. There are no lens options: never present lens colours, lens studies or choices (corrected by the owner, 2026-12-21).
+- **The Gun Collection** is one frame: **Maharajah**, the octagonal frame in the supplied photographs, inspired by vintage double-barrel sporting guns. Each temple is a whole rifle: the two barrels at the hinge, an engraved lock with its trigger guard, and a carved wooden stock as the temple tip (stated by the owner, 2026-12-21; see the launch study). There are no lens options: never present lens colours, lens studies or choices (corrected by the owner, 2026-12-21).
 - **The Treasury** (`/retail`) is the online shop: Savanah, Zumurrud, Darbar and Atrium, priced around AED 5,000 to 6,500, ordered through the Bag by email request. Card payment is not set up.
 - No showroom street address, opening hours or appointment availability is confirmed. Do not invent location details, materials, editions or manufacturing claims.
 - The private-viewing gate (`VIPGatekeeper`) guards the site; routes and cart logic are fixed.
