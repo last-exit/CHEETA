@@ -129,17 +129,27 @@ theirs. No picture sits above it: a painting must belong to a scene, never fill 
 
 ### The homepage paintings
 
-`HomePainting` shows one real Mughal painting edge to edge with one small eight-sided
-night card on it (the Maharajah's lenses are octagons). Between paintings the rooms stand
-on full-width album paper, and the change from one to the other is a clean cut. Only
+`HomePainting` shows one real Mughal painting edge to edge with one small
+night card on it. The card is a page of its own, inside the painted gold border of a Mughal
+album page (`mughal/album/gold-frame.webp`), and a band of the same border finishes every
+painting above and below, so a painting never meets paper with a bare cut. Only
 real, credited paintings: no 3D scenes, no code-modelled pictures. The painting drifts a
-little with the scroll; the card never moves. Over a painting the menu paw takes a small plaque of the same shape
-and the monogram steps back. Phones get their own tall crop
+little with the scroll; the card never moves. Over a painting the menu paw takes a small plaque
+and the monogram steps back; on paper the plaque is paper, so a vine never tangles with it. Phones get their own tall crop
 (`*-tall.webp`) with the subject above the card. The valley behind the Gun album is the
 one picture still made by `scripts/painting/`.
 
 `AlbumMount` mounts a photograph in the real painted flower margin of a Mughal
-album page. It is the only frame the site uses.
+album page. Photographs use it; cards on paintings use the gold border.
+
+### The painted garden
+
+Plain paper is never left empty. `Garden` stands real flowers and birds, lifted whole from
+Shah Jahan's album pages, on one ground line at the foot of a room; they come up from the
+root once. `Vine` grows in from the edge of the page, its cut side on that edge. Rules:
+flowers stand on a ground line or grow from an edge, never float; no flower or vine runs
+behind words; a phone gets its own planting (`phone`, `wide`); nothing is redrawn. Every
+piece is credited in `docs/art-credits.md`.
 
 ### Hayrat, Philosophy and the Gun album
 
@@ -149,11 +159,11 @@ album page. It is the only frame the site uses.
 - **Philosophy** is "turn it over". Mughal jewellers enamelled the hidden back of a jewel
   as richly as its front. Idea: the best side is the one nobody sees. Signature: a real
   object, photographed from both sides, turns over as the page scrolls. Motion verb:
-  turn, and nothing else on the page moves. Screenshot: the emerald bracelet across the
+  turn. As the bracelet shows its enamel flowers, painted ones come up from the paper. Screenshot: the emerald bracelet across the
   whole page. Three objects turn: the bracelet, a jade mirror whose glass holds the
   Masquerade portrait, and Maharajah coming round to its rifle. One sheet of ivory paper
-  from top to footer: no dark sections, no section edges, much empty space, one object
-  at a time. Museum pieces are always captioned as the museum's. With reduced motion both
+  from top to footer: no dark sections, no section edges, one object at a time, with
+  the painted garden and vine in the space round it. Museum pieces are always captioned as the museum's. With reduced motion both
   sides show at once.
 - **The Gun album** hangs the museum pieces unframed and Maharajah in album mounts,
   before a pale painted valley. The meadow and the chase stay.

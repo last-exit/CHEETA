@@ -1,3 +1,4 @@
+import Garden from "@/components/Garden";
 import { Link } from "wouter";
 import { RETAIL_PRODUCTS } from "@/data/retailCatalog";
 import Lace from "./Lace";
@@ -46,6 +47,22 @@ export default function HomeRetail() {
           ))}
         </ol>
       </div>
+      <Garden
+        className="home-retail-garden"
+        plants={[
+          { name: "tulip", h: 23, x: 5 },
+          { name: "daisy", h: 15, x: 13, wide: true },
+          { name: "lily", h: 22, x: 21, wide: true },
+          { name: "quails", h: 11, x: 30 },
+          { name: "mallow", h: 18, x: 39, wide: true },
+          { name: "anemone", h: 12, x: 48 },
+          { name: "lily-yellow", h: 18, x: 57, wide: true },
+          { name: "wagtails", h: 11, x: 67 },
+          { name: "lily-scarlet", h: 23, x: 77, wide: true },
+          { name: "daisy", h: 16, x: 86, flip: true, wide: true },
+          { name: "tulip", h: 23, x: 95, flip: true },
+        ]}
+      />
       <div className="home-retail-frieze" aria-hidden="true" />
     </section>
   );

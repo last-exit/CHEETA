@@ -210,11 +210,43 @@
 }
 
 .ph-belief {
-  padding: clamp(110px, 18vh, 200px) var(--album-gutter) clamp(40px, 6vh, 72px);
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  align-items: center;
+  /* Room for the marigold to stand whole. */
+  min-height: calc(62 * clamp(6.4px, 0.7vw, 11px) + 90px);
+  padding: clamp(90px, 14vh, 160px) var(--album-gutter) clamp(90px, 14vh, 160px);
+}
+/* The words and the jewels always stand in front of the painted margins. */
+.ph-stage > :is(h1, h2, .ph-words, .ph-lift, .ph-glasses) {
+  z-index: 1;
+}
+.ph .ph-phone-garden {
+  display: none;
+}
+/* These come up from the root as the bracelet shows its own flowers. */
+.ph-hidden-garden img {
+  clip-path: inset(calc((1 - var(--turn)) * 100%) -10% 0 -10%);
+}
+.ph-bracelet .vine {
+  bottom: 46%;
+  --vine: clamp(150px, 23vw, 400px);
+  --vine-from: -14vw;
+}
+.ph-mirror .vine {
+  --vine: clamp(150px, 17vw, 300px);
+}
+.ph-revival .vine {
+  --vine: clamp(130px, 16vw, 280px);
+  --vine-from: -52vw;
+  bottom: clamp(120px, 21svh, 220px);
+  mask: linear-gradient(90deg, black 94%, transparent), linear-gradient(black 82%, transparent);
+  mask-composite: intersect;
 }
 .ph-page .ph-belief p {
-  max-width: 25ch;
-  margin-left: 40%;
+  max-width: 23ch;
+  margin-left: 44%;
   font-size: clamp(30px, 3.7vw, 64px);
   line-height: 1.12;
   letter-spacing: -0.03em;
@@ -299,7 +331,7 @@
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(40px, 6vw, 112px);
-  padding: clamp(100px, 18vh, 200px) var(--album-gutter);
+  padding: clamp(100px, 18vh, 200px) var(--album-gutter) clamp(260px, 26vw, 420px);
 }
 .ph-eisa blockquote {
   max-width: 24ch;
@@ -333,6 +365,38 @@
   }
   .ph-page .ph-belief p {
     margin-left: 0;
+  }
+  .ph-belief {
+    align-items: start;
+    padding-bottom: 440px;
+  }
+  /* On a phone the vine keeps to the clear paper, never behind the words. */
+  .ph-bracelet .vine {
+    --vine: 150px;
+    --vine-from: -20px;
+    top: 196px;
+    mask: linear-gradient(90deg, black 94%, transparent), linear-gradient(transparent, black 60px);
+    mask-composite: intersect;
+  }
+  .ph-mirror .vine {
+    --vine: 120px;
+    bottom: 54%;
+    mask: linear-gradient(90deg, black 94%, transparent), linear-gradient(black 80%, transparent);
+    mask-composite: intersect;
+  }
+  .ph-mirror .garden {
+    --bloom: 4.4px;
+  }
+  .ph-mirror .ph-stage {
+    padding-bottom: 96px;
+  }
+  .ph-revival .vine {
+    display: none;
+  }
+  .ph .ph-phone-garden {
+    display: block;
+    inset: 0 0 auto;
+    translate: 0 -10px;
   }
   .ph-bracelet .ph-words {
     left: var(--album-gutter);
@@ -369,6 +433,9 @@
 @media (prefers-reduced-motion: reduce) {
   .ph :is(.ph-side, .ph-edge, .ph-shadow) {
     display: none;
+  }
+  .ph-hidden-garden img {
+    clip-path: none;
   }
   .ph .ph-back {
     position: relative;
@@ -409,6 +476,11 @@
     height: auto;
   }
   .ph .ph-glasses canvas {
+    display: none;
+  }
+}
+@media (max-width: 767px) and (max-height: 740px) {
+  .ph :is(.ph-mirror .garden, .ph-revival .ph-phone-garden) {
     display: none;
   }
 }

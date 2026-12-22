@@ -1,5 +1,7 @@
 /* A real Mughal painting, edge to edge, with one small card on it. */
 .painting {
+  --band: clamp(28px, 2.9vw, 46px);
+  box-sizing: border-box;
   position: relative;
   display: grid;
   place-items: center;
@@ -7,6 +9,10 @@
   overflow: clip;
   background: var(--album-night);
   color: var(--album-paper);
+}
+.painting > picture {
+  position: absolute;
+  inset: 0;
 }
 .painting > picture img {
   position: absolute;
@@ -17,21 +23,38 @@
   height: 116%;
   object-fit: cover;
 }
-/* Eight sides, like the Maharajah's lenses. */
+/* The illuminated band of an album page finishes the painting above and below. */
+.painting::before,
+.painting::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  height: var(--band);
+  background: url("/mughal/album/gold-band.webp") 50% 0 / auto 100% repeat-x;
+  pointer-events: none;
+}
+.painting::after {
+  top: auto;
+  bottom: 0;
+}
+.painting::before {
+  transform: scaleY(-1);
+}
+/* A small page of its own, inside the same painted gold border. */
 .painting-card {
-  --cut: 22px;
   position: relative;
   display: grid;
   justify-items: center;
   gap: 20px;
   box-sizing: border-box;
-  width: min(400px, calc(100vw - 48px));
-  padding: 44px 40px 40px;
-  background: var(--album-night);
-  clip-path: polygon(
-    var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)),
-    calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)
-  );
+  width: min(440px, calc(100vw - 48px));
+  padding: 40px 34px 36px;
+  background: var(--album-night) padding-box;
+  border: 34px solid var(--album-gold);
+  border-image: url("/mughal/album/gold-frame.webp") 66 round;
   text-align: center;
 }
 .painting-card :is(h2, p) {
@@ -52,31 +75,19 @@
 .painting-card .painting-crest {
   --crest: 120px;
 }
+/* The princess and her musicians keep the lower half to themselves. */
+.painting[data-painting="terrace"] {
+  align-items: start;
+  padding-top: 88px;
+}
 @media (max-aspect-ratio: 9/10) {
   .painting {
     place-items: end center;
-    padding-bottom: 36px;
+    padding-bottom: calc(var(--band) + 28px);
   }
   .painting-card {
-    padding: 34px 28px 30px;
+    border-width: 24px;
+    padding: 28px 18px 26px;
     gap: 16px;
-  }
-}
-/* The menu paw over a painting: a small plaque of the same shape. */
-.home-page .house-paw-artwork::before {
-  content: "";
-  position: absolute;
-  inset: -8px;
-  background: var(--album-night);
-  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
-  opacity: 0;
-  transition: opacity 240ms ease;
-}
-.home-page[data-paw-plaque] .house-paw-artwork::before {
-  opacity: 1;
-}
-@media (max-width: 767px) {
-  .home-page .house-paw-artwork::before {
-    inset: 0;
   }
 }

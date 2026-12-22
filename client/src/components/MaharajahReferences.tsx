@@ -9,7 +9,6 @@ const STILL_SIZES = "(max-width: 767px) 92vw, 1100px";
 const REFERENCES = [
   {
     id: "manani",
-    numeral: "I",
     label: "Manani reference",
     src: "/home/still-life/manani-v1.webp",
     width: 1448,
@@ -18,7 +17,6 @@ const REFERENCES = [
   },
   {
     id: "cominazzo-mariani",
-    numeral: "II",
     label: "Cominazzo-Mariani reference",
     src: "/home/still-life/cominazzo-mariani-v1.webp",
     width: 1448,
@@ -27,7 +25,6 @@ const REFERENCES = [
   },
   {
     id: "florentine",
-    numeral: "III",
     label: "Florentine reference",
     src: "/home/still-life/florentine-v1.webp",
     width: 1448,
@@ -146,13 +143,13 @@ export default function MaharajahReferences({ caption }: { caption?: string }) {
                 buttons.current[index] = node;
               }}
               type="button"
-              aria-label={`${reference.numeral}, ${reference.label}`}
+              aria-label={reference.label}
               aria-pressed={selected === index && ready.has(index)}
               aria-controls="maharajah-reference-object"
               onClick={event => select(index, event.detail === 0)}
               onKeyDown={event => navigate(event, index)}
             >
-              {reference.numeral}
+              <img {...responsiveImage(reference.src, "160px")} alt="" loading="lazy" decoding="async" />
             </button>
           ))}
         </div>

@@ -7,10 +7,12 @@ import HomeCinema from "@/components/HomeCinema";
 import HomeObjectStudy from "@/components/HomeObjectStudy";
 import HomeMasquerade from "@/components/HomeMasquerade";
 import HomeRetail from "@/components/HomeRetail";
+import Garden, { Vine } from "@/components/Garden";
 import HomePainting from "@/components/HomePainting";
 import CheetahCrest from "@/components/CheetahCrest";
 import { useEditorialMotion } from "@/hooks/useEditorialMotion";
 import { readBrandAnchors } from "@/lib/brandChrome";
+import "@/components/pawPlaque.css";
 import "./Home.css";
 import "./HomeGallery.css";
 
@@ -42,7 +44,9 @@ export default function Home() {
           return r.left <= x && r.right >= x && r.top <= y && r.bottom >= y;
         });
       const { paw, monogram } = readBrandAnchors();
-      setLightPaw(dark(paw.x, paw.y));
+      const onDark = dark(paw.x, paw.y);
+      setLightPaw(onDark);
+      root?.toggleAttribute("data-paw-paper", !onDark);
       // Over a painting the paw takes a small plaque of its own, like the cards.
       root?.toggleAttribute(
         "data-paw-plaque",
@@ -62,7 +66,7 @@ export default function Home() {
         Boolean(mark && mark.width > 0) &&
           Array.from(
             root?.querySelectorAll<HTMLElement>(
-              ".painting, .home-sheet :is(h2, p, a, img, figure, .home-masquerade-arcade, .home-masquerade-pendant, .home-retail-ledge)"
+              ".painting, .home-sheet :is(h2, p, a, img, figure, .home-masquerade-arcade, .home-masquerade-pendant, .home-retail-ledge, .garden img)"
             ) ?? []
           ).some(item => {
             const r = item.getBoundingClientRect();
@@ -121,7 +125,25 @@ export default function Home() {
       </HomePainting>
 
       <Sheet>
+        <Vine side="left" />
+        <Vine side="right" />
         <HomeObjectStudy />
+        <Garden
+          plants={[
+            { name: "marigold", h: 40, x: 7, phone: 14 },
+            { name: "lily", h: 23, x: 15.5, wide: true },
+            { name: "daisy", h: 16, x: 22, wide: true },
+            { name: "pheasants", h: 11, x: 30, phone: 38 },
+            { name: "mallow", h: 19, x: 39, wide: true },
+            { name: "anemone", h: 13, x: 46.5, phone: 54 },
+            { name: "tulip", h: 22, x: 54, wide: true },
+            { name: "wagtails", h: 11, x: 62, wide: true },
+            { name: "lily-yellow", h: 19, x: 70, phone: 67 },
+            { name: "daisy", h: 16, x: 77.5, flip: true, wide: true },
+            { name: "lily-scarlet", h: 23, x: 85, wide: true },
+            { name: "marigold", h: 40, x: 93, phone: 86, flip: true },
+          ]}
+        />
       </Sheet>
 
       <HomePainting
@@ -142,7 +164,7 @@ export default function Home() {
       <HomePainting
         name="terrace"
         labelledBy="home-house-title"
-        alt="A Mughal painting of a pavilion on a lake terrace at night, under curling clouds."
+        alt="A Mughal painting of a princess on a palace terrace at night, listening to musicians by candlelight."
       >
         <h2 id="home-house-title">Diamonds are made in the rough.</h2>
         <Link href="/philosophy" className="house-cartouche" data-tone="gold">

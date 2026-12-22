@@ -1,0 +1,24 @@
+/* The menu paw over a painting: a small plaque of the same shape. */
+/* On paper the same plaque is paper, so a vine never tangles with the paw. */
+:is(.home-page, .ph) .house-paw-artwork::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  background: var(--album-night);
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+[data-paw-paper] .house-paw-artwork::before {
+  background: var(--album-paper) url("/brand/folio/paper.svg") 0 0 / 240px 240px;
+  opacity: 1;
+}
+.home-page[data-paw-plaque] .house-paw-artwork::before {
+  background: var(--album-night);
+  opacity: 1;
+}
+@media (max-width: 767px) {
+  :is(.home-page, .ph) .house-paw-artwork::before {
+    inset: 0;
+  }
+}

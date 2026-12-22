@@ -1,11 +1,13 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { Link } from "wouter";
 import AlbumMount from "@/components/AlbumMount";
+import Garden, { Vine } from "@/components/Garden";
 import CheetahBar from "@/components/CheetahBar";
 import HeaderWordmark from "@/components/HeaderWordmark";
 import { HouseFooter } from "@/components/HouseFooter";
 import { useGunMotion } from "@/components/gun/gunMotion";
 import { useVeiledMark } from "@/hooks/useVeiledMark";
+import "@/components/pawPlaque.css";
 import "./Philosophy.css";
 
 const ART = "/philosophy/turn";
@@ -59,7 +61,7 @@ function Jewel({ name, front, back, width, height, eager }: {
  */
 export default function Philosophy() {
   const page = useRef<HTMLElement>(null);
-  const veiled = useVeiledMark(page, ".ph-page :is(h1, h2), .ph-belief p, .ph-words, .ph-jewel, .ph-glasses, .cheetah-crest");
+  const veiled = useVeiledMark(page, ".ph-page :is(h1, h2), .garden img, .ph-belief p, .ph-words, .ph-jewel, .ph-glasses, .cheetah-crest");
 
   useEffect(() => {
     const before = document.title;
@@ -109,7 +111,7 @@ export default function Philosophy() {
   });
 
   return (
-    <main ref={page} className="ph">
+    <main ref={page} className="ph" data-paw-paper="">
       <a className="ph-skip" href="#ph-belief">
         Skip to the text
       </a>
@@ -119,6 +121,24 @@ export default function Philosophy() {
       <div className="ph-page">
       <header className="ph-turn ph-bracelet">
         <div className="ph-stage">
+          <Vine side="right" />
+          {/* The flowers on the paper come up as the jewel shows its own. */}
+          <Garden
+            plants={[
+              { name: "tulip", h: 22, x: 5, wide: true },
+              { name: "anemone", h: 13, x: 14, wide: true },
+              { name: "mallow", h: 20, x: 32, wide: true },
+            ]}
+          />
+          <Garden
+            still
+            className="ph-hidden-garden"
+            plants={[
+              { name: "lily", h: 25, x: 23, wide: true },
+              { name: "daisy", h: 16, x: 41, wide: true },
+              { name: "pheasants", h: 10, x: 50, wide: true },
+            ]}
+          />
           <h1 id="philosophy-title">
             <span>Diamonds are made</span> <span>in the rough.</span>
           </h1>
@@ -138,6 +158,14 @@ export default function Philosophy() {
       </header>
 
       <section id="ph-belief" className="ph-belief" aria-label="What the house believes">
+        <Garden
+          plants={[
+            { name: "marigold", h: 62, x: 19, phone: 29 },
+            { name: "lily-yellow", h: 17, x: 6.5, phone: 64 },
+            { name: "anemone", h: 12, x: 31, wide: true },
+            { name: "pheasants", h: 10, x: 40, phone: 85 },
+          ]}
+        />
         <p>
           The jewellers of Mughal India finished the side that lies against the skin as richly as the side that shows.
           Only the wearer knew. That is our idea of luxury.
@@ -146,6 +174,16 @@ export default function Philosophy() {
 
       <section className="ph-turn ph-mirror" aria-labelledby="ph-mask-title">
         <div className="ph-stage">
+          <Vine side="left" />
+          <Garden
+            plants={[
+              { name: "mallow", h: 21, x: 63, phone: 13 },
+              { name: "lily-scarlet", h: 25, x: 73, phone: 38 },
+              { name: "daisy", h: 17, x: 82, phone: 63 },
+              { name: "tulip", h: 24, x: 91, flip: true, phone: 87 },
+              { name: "wagtails", h: 11, x: 97.5, y: 1, wide: true, flip: true },
+            ]}
+          />
           <Jewel
             name="mirror"
             width={1200}
@@ -165,6 +203,7 @@ export default function Philosophy() {
 
       <section className="ph-turn ph-revival" aria-labelledby="ph-rifle-title">
         <div className="ph-stage">
+          <Vine side="right" />
           <h2 id="ph-rifle-title">Glasses from the front. Rifles from the side.</h2>
           <div className="ph-glasses">
             <img
@@ -187,6 +226,16 @@ export default function Philosophy() {
             />
           </div>
           <div className="ph-words">
+            <Garden
+              className="ph-phone-garden"
+              plants={[
+                { name: "lily-scarlet", h: 17, x: 10 },
+                { name: "anemone", h: 9, x: 31 },
+                { name: "mallow", h: 15, x: 50 },
+                { name: "quails", h: 9, x: 70 },
+                { name: "tulip", h: 17, x: 90, flip: true },
+              ]}
+            />
             <p>Maharajah has octagonal lenses, and each of its temples is a rifle.</p>
             <p>Cheeta brings the shapes and details of the seventies and nineties into eyewear and jewellery.</p>
             <Link href="/collection/barrel" className="house-cartouche">
@@ -220,6 +269,21 @@ export default function Philosophy() {
             Meet Eisa Saidi
           </Link>
         </div>
+        <Garden
+          plants={[
+            { name: "lily", h: 25, x: 6 },
+            { name: "daisy", h: 17, x: 14, wide: true },
+            { name: "tulip", h: 24, x: 22, wide: true },
+            { name: "quails", h: 12, x: 31, wide: true },
+            { name: "mallow", h: 20, x: 40 },
+            { name: "anemone", h: 14, x: 49, wide: true },
+            { name: "lily-yellow", h: 20, x: 58, wide: true },
+            { name: "pheasants", h: 11, x: 68 },
+            { name: "lily-scarlet", h: 25, x: 78, wide: true },
+            { name: "daisy", h: 16, x: 86, flip: true, wide: true },
+            { name: "tulip", h: 24, x: 94, flip: true },
+          ]}
+        />
       </section>
 
       </div>

@@ -272,8 +272,8 @@
   background: radial-gradient(
     circle calc(var(--reach) * var(--flicker)) at var(--lx) var(--ly),
     color-mix(in srgb, var(--album-gold) 12%, transparent) 0%,
-    color-mix(in srgb, var(--album-night) 14%, transparent) 38%,
-    color-mix(in srgb, var(--album-night) 74%, transparent) 100%
+    color-mix(in srgb, var(--album-night) 6%, transparent) 42%,
+    color-mix(in srgb, var(--album-night) 46%, transparent) 100%
   );
 }
 .home-masquerade-hall[data-still="true"] {
@@ -314,7 +314,7 @@
   gap: 22px;
   width: min(var(--album-content), calc(100% - 2 * var(--album-gutter)));
   margin-inline: auto;
-  padding-block: clamp(120px, 13vw, 190px) clamp(88px, 9vw, 132px);
+  padding-block: clamp(84px, 8vw, 124px) clamp(88px, 9vw, 132px);
   color: var(--panel-ink);
 }
 .home-retail .panel-kicker {
@@ -711,7 +711,7 @@
   padding-bottom: clamp(112px, 10.5vw, 168px);
 }
 .home-retail .home-retail-inner {
-  padding-bottom: clamp(150px, 13vw, 210px);
+  padding-bottom: clamp(190px, 17vw, 290px);
 }
 @media (max-width: 767px) {
   .home-sheet .flower-bed {
@@ -756,5 +756,33 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 44px 22px;
+  }
+}
+
+/* ---------- Painted margins and gardens on the homepage paper ---------- */
+.home-sheet > .vine {
+  --vine: clamp(110px, 13.5vw, 230px);
+}
+.home-sheet > .vine[data-side="right"] {
+  --vine-from: -38vw;
+}
+.home-editorial .home-sheet > #characters.home-object-study {
+  position: relative;
+  padding-bottom: calc(40 * clamp(6.4px, 0.7vw, 11px) - 20px);
+}
+.home-retail > .home-retail-garden {
+  inset-inline: calc(var(--margin-w) + 1%);
+}
+@media (max-width: 767px) {
+  .home-sheet > .vine {
+    display: none;
+  }
+  .home-object-stage .maharajah-reference-caption {
+    gap: 12px 16px;
+    padding-block: 14px 6px;
+  }
+  .home-retail > .home-retail-garden {
+    inset-inline: 2%;
+    bottom: 72px;
   }
 }

@@ -5,7 +5,7 @@ import "./HomePainting.css";
 const PAINTINGS = {
   hunt: { width: 2185, height: 1420 },
   palace: { width: 2250, height: 1540 },
-  terrace: { width: 2230, height: 1420 },
+  terrace: { width: 2230, height: 1616 },
 };
 
 /**

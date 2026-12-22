@@ -63,7 +63,7 @@ Files in `client/public/home/paintings/`; `*-tall.webp` is a phone crop of the s
 | --- | --- | --- | --- |
 | hunt | The cheetah hunt credited above (Gun Collection page) | as above | as above |
 | palace | *Women bathing before an architectural panorama*, Lucknow, about 1765, The Cleveland Museum of Art 2013.344 (the palace and gardens only) | https://clevelandart.org/art/2013.344 | CC0 |
-| terrace | *A prince celebrating Holi with palace women on a terrace at night*, Farrukhabad, about 1760, The Cleveland Museum of Art 2013.342.a | https://clevelandart.org/art/2013.342.a | CC0 |
+| terrace | *A Princess on a Terrace with Attendants at Night*, about 1760, The Cleveland Museum of Art 2013.341.a | https://clevelandart.org/art/2013.341.a | CC0 |
 
 `client/public/world/valley.webp`, behind the end of the Gun album, is original to this site (`scripts/painting/`).
 
@@ -77,3 +77,15 @@ Files in `client/public/philosophy/turn/`. `*-phone.webp` is a lighter copy for 
 | mirror-flowers, mirror-glass | *Mirror*, jade with gold and enamel inlay, early 1700s, The Cleveland Museum of Art 1989.350. The reflection in the glass is the house's Masquerade still, added for this site and captioned as ours | https://clevelandart.org/art/1989.350 | CC0 |
 | bracelet-shadow, mirror-shadow | Soft shadows made from the outlines above | | |
 | eisa | A frame of the founder's identity film | | the house's own |
+
+
+## The painted garden (homepage and Philosophy)
+
+Files in `client/public/mughal/album/`, used by `components/Garden.tsx` and `HomePainting.css`. Each flower and bird is lifted whole from the page it was painted on; the old paper round it is removed and nothing is redrawn.
+
+| File | Source | Link | Licence |
+| --- | --- | --- | --- |
+| anemone, daisy, lily, lily-scarlet, lily-yellow, mallow, tulip, pheasants, quails, wagtails | The border of *Calligraphy framed by an ornamental border with poppies and pairs of birds*, from the Late Shah Jahan Album, about 1653, The Cleveland Museum of Art 1987.153.b | https://clevelandart.org/art/1987.153.b | CC0 |
+| vine, vine-phone | The border of *Persian calligraphy framed by an ornamental border of flowers, birds, and deer*, from the Late Shah Jahan Album, border about 1630-40, The Cleveland Museum of Art 1977.207. The deer are left out | https://clevelandart.org/art/1977.207 | CC0 |
+| marigold | *Flowering Marigold* (verso), about 1765, The Cleveland Museum of Art 2013.351.b | https://clevelandart.org/art/2013.351.b | CC0 |
+| gold-frame, gold-band | The gold border of *Princess and attendant in trompe l'oeil window*, about 1765, The Cleveland Museum of Art 1955.297, mirrored so the pattern joins | https://clevelandart.org/art/1955.297 | CC0 |
