@@ -12,6 +12,8 @@ export interface ProductItem {
   priceDisplay: string;
   productImage: string;
   altImage?: string;
+  /** The whole piece as it hangs on the page: cut out on white, or its own photograph. */
+  hung?: { src: string; width: number; height: number };
 }
 
 export const PRODUCTS: ProductItem[] = [
@@ -26,7 +28,8 @@ export const PRODUCTS: ProductItem[] = [
     lens: "Amber lenses",
     price: 5000,
     priceDisplay: "AED 5,000",
-    productImage: "/products/savanah-1.jpg",
+    productImage: "/manus-storage/cheeta-double-barrel-bronze.jpg",
+    hung: { src: "/treasury/savanah.webp", width: 1014, height: 602 },
   },
   {
     id: "zumurrud",
@@ -40,6 +43,7 @@ export const PRODUCTS: ProductItem[] = [
     price: 5500,
     priceDisplay: "AED 5,500",
     productImage: "/manus-storage/cheeta-emerald-signet-bone.jpg",
+    hung: { src: "/treasury/zumurrud.webp", width: 660, height: 690 },
   },
   {
     id: "darbar",
@@ -53,6 +57,7 @@ export const PRODUCTS: ProductItem[] = [
     price: 5250,
     priceDisplay: "AED 5,250",
     productImage: "/products/maharaja-1.jpg",
+    hung: { src: "/products/maharaja-1.jpg", width: 800, height: 800 },
   },
   {
     id: "atrium",
@@ -66,6 +71,7 @@ export const PRODUCTS: ProductItem[] = [
     price: 6000,
     priceDisplay: "AED 6,000",
     productImage: "/manus-storage/cheeta-atrium-necklace-bone.jpg",
+    hung: { src: "/treasury/atrium.webp", width: 936, height: 832 },
   },
 
   {

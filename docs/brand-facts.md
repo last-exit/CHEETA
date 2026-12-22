@@ -22,3 +22,17 @@ These confirmed decisions take precedence over older campaign metadata and histo
 - Collection pages should offer a substantial story with distinct chapters and concise text. Gentle Monster informs pacing and media variety, not public-facing comparisons or duplicated layouts.
 
 Do not derive new SKUs, prices, finishes or factual manufacturing claims from old generated metadata. Genuine GT America files, exact product imagery and online Retail checkout remain separate readiness requirements.
+
+## Decisions of December 2026
+
+- The four Treasury pictures (Savanah, Zumurrud, Darbar, Atrium) are placeholders until the client sends real photographs. Keep using them.
+- Never show or name Hayrat's emerald serpentine necklace, at the client's request.
+- The investor is not named anywhere on the site.
+- "Kept by emperors" and "made in the rough" are the founder's own phrases, used in his videos. Keep them.
+- The Masquerade model stays until the client's video arrives.
+- Maharajah's temples are rifles. The barrel mouths are black, not red; the smaller stones beside the lenses are red.
+
+## Hayrat
+
+- "Hayrat" means wonder in Urdu. The gallery belongs to Eisa Saidi's father. Hayrat's own site names Naved Saidi (Mughal antiques) and Zaheer Ansari (gemstones) as founders. That Naved Saidi is the father is inferred, not confirmed, so the page does not say it outright.
+- Address: Gallery 3, Al Khayat Avenue, Al Quoz 1, Dubai (from https://fine-arts.hayratdubai.com/contact-us/).

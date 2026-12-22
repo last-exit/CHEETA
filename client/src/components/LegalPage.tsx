@@ -4,7 +4,6 @@
  * accessibility, and contact.
  */
 import { motion } from "framer-motion";
-import Ornament from "@/components/Ornament";
 import { Link } from "wouter";
 import { InformationFooter } from "@/components/HouseFooter";
 import { collectionHeading } from "@/lib/collectionPresentation";
@@ -33,7 +32,6 @@ export default function LegalPage({
       <HeaderWordmark dark={false} />
 
       <article className="relative z-10 max-w-3xl mx-auto px-6 md:px-10 py-16 md:py-24">
-        <Ornament className="legal-ornament legal-ornament-top mb-6" />
         <p className="house-kicker mb-6">The house</p>
         {/* Title */}
         <motion.h1
@@ -60,8 +58,6 @@ export default function LegalPage({
             {intro}
           </motion.p>
         )}
-
-        <Ornament className="mt-10 md:mt-12 legal-ornament" />
 
         {/* Body */}
         <motion.div

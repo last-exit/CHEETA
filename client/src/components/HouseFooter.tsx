@@ -42,8 +42,9 @@ export function InformationLinks() {
   );
 }
 
-export function InformationFooter({ lace = true }: { lace?: boolean }) {
-  return <HouseFooter compact lace={lace} />;
+/** The short close of the plain pages: on their own paper, no bed, no crest. */
+export function InformationFooter({ lace = true, tone = lace ? "paper" : undefined }: { lace?: boolean; tone?: "paper" }) {
+  return <HouseFooter compact lace={false} tone={tone} />;
 }
 
 /**
@@ -66,7 +67,7 @@ export function HouseFooter({
 }) {
   return (
     <footer
-      className={compact ? "information-footer" : "house-footer"}
+      className={compact ? "house-footer information-footer" : "house-footer"}
       data-lace={lace}
       data-tone={tone}
       data-chrome={tone === "paper" ? "paper" : undefined}
@@ -78,7 +79,7 @@ export function HouseFooter({
         </>
       )}
       <div className="house-container house-footer-inner">
-        <CheetahCrest />
+        {!compact && <CheetahCrest />}
         <Link href="/" className="house-footer-signature" aria-label="Cheeta Jewels home">
           <img
             src={tone === "paper" ? "/brand/icon-livin-black.png" : "/brand/icon-livin-white.png"}

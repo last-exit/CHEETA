@@ -200,7 +200,7 @@ export const FOLIOS = [
     id: "court",
     layout: "portraits",
     pieces: ["rider"],
-    portrait: { src: "/gun/maharaja-close.jpg", width: 800, height: 800, alt: "A turbaned maharaja wearing Maharajah with smoke lenses" },
+    portrait: { src: "/gun/maharaja-close.jpg", width: 800, height: 800, alt: "A turbaned maharaja wearing Maharajah" },
     line: "Amar Singh II needed a runner to carry his parasol.",
   },
   {

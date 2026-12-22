@@ -1,237 +1,226 @@
-import { useRef, type ReactNode } from "react";
-import { Link } from "wouter";
-import { InformationFooter } from "@/components/HouseFooter";
+import { useEffect, useRef, type CSSProperties } from "react";
 import CheetahBar from "@/components/CheetahBar";
 import HeaderWordmark from "@/components/HeaderWordmark";
-import HayratLoupe from "@/components/HayratLoupe";
-import Ornament from "@/components/Ornament";
-import { useEditorialMotion } from "@/hooks/useEditorialMotion";
+import { InformationFooter } from "@/components/HouseFooter";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import "./Hayrat.css";
 
 const HAYRAT_SITE = "https://fine-arts.hayratdubai.com/";
-const img = (name: string) => `/hayrat/${name}.webp`;
 
-/** A painting in a moulded gilt frame, the way it would hang in the gallery. */
-function Gilt({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return (
-    <div className={`hayrat-gilt ${className}`.trim()}>
-      <div className="hayrat-gilt-slip">{children}</div>
-    </div>
-  );
-}
+/** The ten descents of Vishnu, in order, as Hayrat's catalogue lists them. */
+const LEAVES = [
+  ["matsya", "Matsya", "the fish"],
+  ["kurma", "Kurma", "the tortoise"],
+  ["varaha", "Varaha", "the boar"],
+  ["narasimha", "Narasimha", "the man-lion"],
+  ["vamana", "Vamana", "the dwarf"],
+  ["parashurama", "Parashurama", "with his axe"],
+  ["rama", "Rama", "bow in hand"],
+  ["krishna", "Krishna", "with his flute"],
+  ["buddha", "Buddha", "in meditation"],
+  ["kalki", "Kalki", "yet to come"],
+] as const;
 
-/** A gilt flourish for the corner of a card: a scrolling tendril with a leaf and a bud. */
-function Corner({ at }: { at: "tl" | "br" | "tr" | "bl" }) {
-  return (
-    <svg className={`hayrat-corner hayrat-corner-${at}`} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <g fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round">
-        <path d="M4 60C4 30 14 12 40 8c10-1.5 16 3 14 9-1.6 4.6-8 5-9.4 1-1-3 2-5 4.2-3.6" />
-        <path d="M4 42C9 30 18 24 28 24" opacity="0.7" />
-        <path d="M22 6c-6 1-10 4-12 9" opacity="0.7" />
-      </g>
-      <g fill="currentColor">
-        <path d="M17 24c2-6 8-8.6 12-7.2-1.6 5.6-7 8.6-12 7.2Z" />
-        <path d="M30 12.5c4.6-2.6 9.4-1.4 11 1-3.8 2.8-8.6 2.6-11-1Z" opacity="0.85" />
-        <circle cx="4" cy="4" r="2.4" />
-        <circle cx="10.5" cy="4" r="1.3" />
-        <circle cx="4" cy="10.5" r="1.3" />
-      </g>
-    </svg>
-  );
-}
+/** Silver and glass; `h` is the height of each in centimetres, from the catalogue. */
+const SHELF = [
+  { src: "ewer", w: 700, height: 972, h: 38, name: "Ewer", from: "Mughal India, 18th century" },
+  { src: "bottle", w: 544, height: 1320, h: 20, name: "Glass bottle", from: "North India, 18th to 19th century" },
+  { src: "qashqool", w: 700, height: 436, h: 17, name: "Kashkul", from: "Kashmir, 1800s" },
+  { src: "sprinkler", w: 700, height: 1897, h: 38, name: "Rosewater sprinkler", from: "Awadh, 1800s" },
+  { src: "paan-dan", w: 700, height: 687, h: 13.5, name: "Betel box", from: "Probably Hyderabad, 18th century" },
+  { src: "teapot", w: 700, height: 803, h: 17.5, name: "Teapot", from: "Kashmir, 1800s" },
+  { src: "gulab-pash", w: 460, height: 1746, h: 29, name: "Rosewater sprinkler", from: "Cuttack, 1800s" },
+];
 
-/** A small ivory card floating over a painting. Wording follows Hayrat's catalogue. */
-function Card({ title, children, className = "" }: { title: string; children?: ReactNode; className?: string }) {
-  return (
-    <figcaption className={`hayrat-card ${className}`.trim()}>
-      <span className="hayrat-card-title">{title}</span>
-      {children}
-    </figcaption>
-  );
-}
+/** What hangs on the wall, in centimetres: from the middle of the screen, and from its top. */
+const WALL = [
+  { src: "carpet", w: 1400, height: 1649, x: -326, y: 50, cm: 322, alt: "An indigo Agra carpet of the 1800s, hung from a rail" },
+  { src: "cats-dhurrie", w: 886, height: 1600, x: 22, y: 166, cm: 118, alt: "A yellow-bordered cotton dhurrie with three spotted animals, early 1900s" },
+  { src: "saif-khan", w: 1300, height: 1886, x: 176, y: 178, cm: 22, alt: "Saiyyed Saif Khan Barha within a border of flowers, Mughal, 17th century" },
+  { src: "elephant", w: 1400, height: 1097, x: 214, y: 186, cm: 31, alt: "An elephant and rider drawn in calligraphy, Deccan, 18th century" },
+  { src: "warrior", w: 1200, height: 1500, x: 262, y: 182, cm: 23, alt: "A warrior in chainmail on horseback, Mewar" },
+];
+
+const clamp = (v: number) => Math.min(1, Math.max(0, v));
+const smooth = (v: number) => v * v * (3 - 2 * v);
+const cm = (n: number) => `calc(var(--cm) * ${n})`;
 
 /**
- * A tribute to Hayrat Fine Arts, the Dubai gallery of Eisa Saidi's father,
- * composed as a collage of its own collection: the name set across one of its
- * carpets with a framed painting hung over the letters, then whole paintings
- * used as worlds, with labels and smaller works layered over their edges.
+ * Hayrat, the Dubai gallery of Eisa Saidi's father. Its largest and smallest
+ * things hang on one wall at their true sizes; scrolling walks the visitor up
+ * to the smallest. Every picture and measurement is from Hayrat's catalogue.
  */
 export default function Hayrat() {
-  const page = useRef<HTMLElement>(null);
-  useEditorialMotion(page);
+  const room = useRef<HTMLElement>(null);
+  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
+
+  useEffect(() => {
+    const el = room.current;
+    if (!el || reduced) return;
+    const q = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
+    const wall = q(".hy-wall");
+    const small = q(".hy-small");
+    const words = q(".hy-words");
+    const leaves = q(".hy-leaves");
+    const list = q(".hy-leaves ol");
+    el.dataset.live = "";
+    let from = { x: 0, y: 0 };
+    let to = { x: 0, y: 0 };
+    let zoom = 1;
+    let frame = 0;
+    const measure = () => {
+      from = { x: small.offsetLeft, y: small.offsetTop };
+      to = { x: list.offsetLeft + leaves.offsetLeft, y: list.offsetTop + leaves.offsetTop };
+      zoom = list.offsetWidth / small.offsetWidth;
+    };
+    const render = () => {
+      frame = 0;
+      const box = el.getBoundingClientRect();
+      const p = clamp(-box.top / (box.height - window.innerHeight));
+      const e = smooth(clamp((p - 0.08) / 0.7));
+      const s = Math.exp(Math.log(zoom) * e);
+      // Walk straight at the ten leaves: they grow in place and end where the
+      // full-size ones are waiting.
+      const t = zoom === 1 ? 0 : (s - 1) / (zoom - 1);
+      const x = from.x + (to.x - from.x) * t - from.x * s;
+      const y = from.y + (to.y - from.y) * t - from.y * s;
+      wall.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+      words.style.opacity = String(1 - smooth(clamp((p - 0.06) / 0.14)));
+      const arrive = smooth(clamp((p - 0.76) / 0.08));
+      leaves.style.opacity = String(arrive);
+      leaves.style.visibility = arrive > 0 ? "visible" : "hidden";
+      wall.style.visibility = arrive === 1 ? "hidden" : "visible";
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(render);
+    };
+    const resize = () => {
+      measure();
+      schedule();
+    };
+    measure();
+    render();
+    const sizes = new ResizeObserver(resize);
+    sizes.observe(list);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", resize);
+    return () => {
+      cancelAnimationFrame(frame);
+      sizes.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", resize);
+      delete el.dataset.live;
+      for (const node of [wall, words, leaves]) node.removeAttribute("style");
+    };
+  }, [reduced]);
 
   return (
-    <main ref={page} className="hayrat-page">
-      <CheetahBar tone="light" />
-      <HeaderWordmark dark />
+    <main className="hy">
+      <CheetahBar tone="dark" />
+      <HeaderWordmark />
 
-      {/* The name across the carpet, a framed painting hung over its letters. */}
-      <section className="hayrat-hero" aria-labelledby="hayrat-title">
-        <div className="hayrat-hero-carpet" aria-hidden="true">
-          <img src="/hayrat/carpet.webp" alt="" width="1920" height="1080" decoding="async" fetchPriority="high" />
-        </div>
-        <div className="hayrat-hero-over">
-          <p>A tribute to</p>
-          <Ornament className="hayrat-ornament" />
-        </div>
-        <h1 id="hayrat-title" className="hayrat-hero-name">
-          <img src="/hayrat/hayrat-logo-ivory.webp" alt="Hayrat, fine gems and arts" width="1414" height="463" decoding="async" />
-        </h1>
-        <Gilt className="hayrat-hero-frame">
-          <img
-            src={img("vinoda-raga")}
-            alt="Vinoda Raga: a noble figure on a striped carpet with two companions, within a red margin."
-            width="1200"
-            height="1200"
-            decoding="async"
-          />
-        </Gilt>
-        <div className="hayrat-hero-aside">
-          <p>Jumeirah, Dubai</p>
-          <a href={HAYRAT_SITE} className="house-cartouche" data-tone="gold" target="_blank" rel="noopener noreferrer">
-            Visit the gallery
-          </a>
+      <section ref={room} className="hy-room" aria-labelledby="hayrat-title">
+        <div className="hy-stage">
+          <div className="hy-wall">
+            {WALL.map(piece => (
+              <img
+                key={piece.src}
+                className={`hy-${piece.src}`}
+                src={`/hayrat/wall/${piece.src}.webp`}
+                alt={piece.alt}
+                width={piece.w}
+                height={piece.height}
+                fetchPriority={piece.src === "carpet" ? "high" : undefined}
+                style={{ "--x": cm(piece.x), top: cm(piece.y), width: cm(piece.cm) } as CSSProperties}
+              />
+            ))}
+            <div className="hy-small hy-grid" aria-hidden="true">
+              {LEAVES.map(([file]) => (
+                <img key={file} src={`/hayrat/leaves/${file}.webp`} alt="" width={760} height={516} />
+              ))}
+            </div>
+          </div>
+          <div className="hy-words">
+            <h1 id="hayrat-title">
+              <img src="/hayrat/hayrat-wordmark.webp" alt="Hayrat" />
+            </h1>
+            <p>
+              The word means wonder in Urdu. It is the gallery of Eisa Saidi’s father, and everything on this wall hangs
+              at its true size.
+            </p>
+          </div>
+          <div className="hy-leaves">
+            <h2>Ten paintings, each smaller than a playing card</h2>
+            <ol className="hy-grid">
+              {LEAVES.map(([file, name, what]) => (
+                <li key={file}>
+                  <img src={`/hayrat/leaves/${file}.webp`} alt="" width={760} height={516} />
+                  <span>
+                    <b>{name}</b> {what}
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <p>The ten descents of Vishnu. Kangra, 1800s, gouache on paper, each leaf 7.8 × 6 cm.</p>
+          </div>
         </div>
       </section>
 
-      {/* A whole painting as the world, the gallery's words floating on it. */}
-      <section className="hayrat-world" aria-labelledby="hayrat-world-title">
-        <div className="hayrat-world-panel">
-          <img
-            src={img("jama-masjid")}
-            alt="The Jama Masjid, its domes and minarets above a street of figures, horses and carts."
-            width="1200"
-            height="826"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <blockquote className="hayrat-card hayrat-world-quote" data-editorial-reveal>
-          <Corner at="tl" />
-          <Corner at="br" />
-          <h2 id="hayrat-world-title">
-            Where the beauty of art lies not only in its craft but in the
-            centuries it has survived.
-          </h2>
-          <cite>Hayrat Fine Arts</cite>
-        </blockquote>
-        <div className="hayrat-card hayrat-world-note" data-editorial-reveal>
-          <Corner at="tr" />
-          <p>
-            The gallery of Eisa Saidi’s father, where Mughal and Rajput
-            paintings, carpets, glass and silver are kept.
-          </p>
-        </div>
-        <figure className="hayrat-world-tag">
-          <Card title="View of the Jama Masjid" />
+      <section className="hy-paintings" aria-label="Two paintings">
+        <figure>
+          <img src="/hayrat/wall/saif-khan.webp" alt="A nobleman in a saffron turban with a red staff, set in a wide border of flowers" width={1300} height={1886} loading="lazy" decoding="async" />
+          <figcaption>
+            <b>Saiyyed Saif Khan Barha</b>
+            A noble of Emperor Jahangir’s court. 17th century, gouache and gold, 33 × 22 cm.
+          </figcaption>
         </figure>
-        <Gilt className="hayrat-world-inset">
-          <img src={img("holi")} alt="Holi in two registers: a royal figure drenched in colour above, women spraying coloured water below." width="1200" height="1497" loading="lazy" decoding="async" />
-        </Gilt>
-      </section>
-
-      {/* Ragamala: the word itself filled with the painting, the folios hung either side. */}
-      <section className="hayrat-raga" aria-labelledby="hayrat-raga-title">
-        <Ornament className="hayrat-ornament" />
-        <h2 id="hayrat-raga-title" className="hayrat-filled" style={{ backgroundImage: `url(${img("ragamala-1")})` }}>
-          Ragamala
-        </h2>
-        <p className="hayrat-raga-sub">Paintings of the musical modes, each raga given a scene.</p>
-        <div className="hayrat-raga-hang">
-          <figure className="hayrat-raga-left">
-            <Gilt>
-              <HayratLoupe src={img("ragamala-1")} width={1200} height={1798} alt="A Ragamala folio: women in a palace chamber, a garden beyond." />
-            </Gilt>
-            <Card title="Ragamala series">
-              <span>North Deccan, likely Aurangabad, about 1750</span>
-              <span>Gouache on paper</span>
-            </Card>
-          </figure>
-          <figure className="hayrat-raga-right">
-            <Gilt>
-              <HayratLoupe src={img("ragamala-2")} width={1200} height={1798} alt="A Ragamala folio: a noblewoman seated within a palace, an attendant beside her." />
-            </Gilt>
-            <Card title="Ragamala series">
-              <span>North Deccan, likely Aurangabad, about 1750</span>
-              <span>Gouache on paper</span>
-            </Card>
-          </figure>
-        </div>
-      </section>
-
-      {/* The album, opened on its spread on the carpet. */}
-      <section className="hayrat-album" aria-labelledby="hayrat-dashavatara">
-        <div className="hayrat-spread">
-          <HayratLoupe src={img("dashavatara-1")} width={1200} height={876} alt="A folio from a Dashavatara series: figures in a green landscape beneath trees." />
-          <HayratLoupe src={img("dashavatara-2")} width={1200} height={858} alt="A folio from a Dashavatara series: a battle at the water's edge." />
-        </div>
-        <div className="hayrat-card hayrat-album-card" data-editorial-reveal>
-          <Corner at="tl" />
-          <Corner at="br" />
-          <h2 id="hayrat-dashavatara" className="hayrat-card-title">Dashavatara series</h2>
-          <span>Kangra, 1800s</span>
-          <span>Gouache on paper, each leaf 7.8 × 6 cm</span>
-        </div>
-      </section>
-
-      {/* Madinah as the second world, the objects set into it. */}
-      <section className="hayrat-world hayrat-world-two" aria-labelledby="hayrat-objects">
-        <div className="hayrat-world-panel">
-          <img
-            src={img("madinah")}
-            alt="Al-Masjid an-Nabawi in Madinah with the Green Dome, a courtyard of worshippers before it."
-            width="1200"
-            height="819"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <figure className="hayrat-world-tag hayrat-world-tag-right">
-          <Card title="Al-Masjid an-Nabawi, Madinah">
-            <span>Before the modern renovations</span>
-          </Card>
+        <figure>
+          <img src="/hayrat/wall/warrior.webp" alt="A rider in grey chainmail on a dark horse in a pink and white coat, against green" width={1200} height={1500} loading="lazy" decoding="async" />
+          <figcaption>
+            <b>Warrior on horseback</b>
+            Mewar, late 18th to early 19th century, gouache on paper, 28 × 23 cm.
+          </figcaption>
         </figure>
-        <h2 id="hayrat-objects" className="hayrat-visually-hidden">Glass, silver and carpets</h2>
-        <div className="hayrat-objects">
-          {[
-            { src: "glass", title: "Glass", alt: "A painted and gilded glass bottle." },
-            { src: "carpet-piece", title: "Carpets, rugs and dhurries", alt: "A hand-woven carpet with a central medallion." },
-            { src: "silver", title: "Silver", alt: "A chased silver ewer." },
-          ].map(object => (
-            <figure key={object.src} className="hayrat-object">
-              <img src={img(object.src)} alt={object.alt} width="1200" height="1023" loading="lazy" decoding="async" />
-              <Card title={object.title} />
-            </figure>
+      </section>
+
+      <section className="hy-silver" aria-labelledby="hy-silver-title">
+        <h2 id="hy-silver-title">Silver and glass, to the same scale</h2>
+        <ul>
+          {SHELF.map(piece => (
+            <li key={piece.src}>
+              <img
+                src={`/hayrat/silver/${piece.src}.webp`}
+                alt=""
+                width={piece.w}
+                height={piece.height}
+                loading="lazy"
+                decoding="async"
+                style={{ height: `calc(var(--scm) * ${piece.h})` }}
+              />
+              <p>
+                <b>{piece.name}</b>
+                {piece.from}
+              </p>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      {/* The masks, and the way on to The Masquerade. */}
-      <section className="hayrat-close" aria-labelledby="hayrat-close-title">
-        <Gilt className="hayrat-close-mask hayrat-close-mask-one">
-          <img src="/hayrat/hayrat-mask-1.webp" alt="A dark sculpted mask with gold eyes against a terracotta wall" width="589" height="760" loading="lazy" decoding="async" />
-        </Gilt>
-        <div className="hayrat-close-text">
-          <Ornament className="hayrat-ornament" />
-          <h2 id="hayrat-close-title" className="hayrat-close-line">
-            From sculpted masks to the openwork eyewear of The Masquerade.
-          </h2>
-          <Ornament className="hayrat-ornament hayrat-ornament-flip" />
-        </div>
-        <Gilt className="hayrat-close-mask hayrat-close-mask-two">
-          <img src="/hayrat/hayrat-mask-2.webp" alt="A bronze-toned mask with a deeply sculpted brow and an open mouth" width="589" height="768" loading="lazy" decoding="async" />
-        </Gilt>
-        <div className="hayrat-links">
-          <Link href="/collection/masquerade" className="house-cartouche" data-tone="gold">
-            The Masquerade
-          </Link>
-          <a href={HAYRAT_SITE} className="house-cartouche" data-tone="gold" target="_blank" rel="noopener noreferrer">
+      <section className="hy-visit" aria-labelledby="hy-visit-title">
+        <img src="/hayrat/wall/gallery.webp" alt="The gallery’s front desk, the name Hayrat lit on the wall behind it" width={1635} height={842} loading="lazy" decoding="async" />
+        <div>
+          <h2 id="hy-visit-title">Gallery 3, Al Khayat Avenue, Al Quoz 1, Dubai</h2>
+          <p>
+            Naved Saidi keeps the paintings, carpets and silver. His partner Zaheer Ansari keeps the coloured gemstones
+            beside them.
+          </p>
+          <a href={HAYRAT_SITE} className="house-cartouche" target="_blank" rel="noopener noreferrer">
             Visit Hayrat Fine Arts
           </a>
         </div>
       </section>
 
-      <InformationFooter lace={false} />
+      <InformationFooter lace={false} tone="paper" />
     </main>
   );
 }

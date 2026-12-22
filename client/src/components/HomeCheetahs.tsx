@@ -1,6 +1,5 @@
 import { Link } from "wouter";
 import CheetahCrest from "./CheetahCrest";
-import FlowerBed from "./FlowerBed";
 import Lace from "./Lace";
 import { responsiveImage } from "@/lib/responsiveImage";
 
@@ -29,7 +28,7 @@ export default function HomeCheetahs() {
         <div className="home-cheetahs-text" data-editorial-reveal>
           <CheetahCrest className="home-cheetahs-crest" />
           <h2 id="home-cheetahs-title" className="panel-title">
-            Kept by <em>emperors.</em>
+            Kept by emperors.
           </h2>
           <p className="home-cheetahs-copy">
             The Mughal emperors hunted with trained cheetahs, and had them
@@ -46,7 +45,6 @@ export default function HomeCheetahs() {
         </div>
       </div>
       <Lace hang="down" className="lace-below" />
-      <FlowerBed place="inside" className="home-cheetahs-bed" />
     </section>
   );
 }

@@ -1,5 +1,4 @@
 import NumberFlow from "@number-flow/react";
-import Ornament from "@/components/Ornament";
 import { ArrowLeft, Minus, Plus, Trash2 } from "lucide-react";
 import { Link } from "wouter";
 import { InformationFooter } from "@/components/HouseFooter";
@@ -51,7 +50,6 @@ export default function Cart() {
         </div>
 
         {/* Header */}
-        <Ornament className="page-ornament mb-5" />
         <header className="mb-8 flex items-baseline justify-between">
           <h1 className="font-serif text-[length:var(--album-heading)] font-normal leading-none tracking-[-0.052em]">
             Bag

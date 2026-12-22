@@ -44,7 +44,6 @@
   --founder-exit-x: 0.46em;
   --founder-closed-mask: inset(-18% -15% -26% 100%);
   margin-inline-start: 0.12em;
-  font-style: italic;
 }
 
 @media (prefers-reduced-motion: no-preference) {

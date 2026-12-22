@@ -1,8 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef } from "react";
-import ArchNiche from "@/components/ArchNiche";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { CREDIT, CUT, FOLIOS, LINEAGE, MEADOW_ANIMALS, STILL_SIZE, STILLS, labelLine } from "@/lib/gunLineage";
-import { PLACEHOLDER, placeholder } from "@/lib/placeholders";
+import { placeholder } from "@/lib/placeholders";
 import { responsiveImage } from "@/lib/responsiveImage";
 import GoldVine from "./GoldVine";
 import Meadow, { Gutter, meadowItems } from "./Meadow";
@@ -14,9 +13,6 @@ type Folio = (typeof FOLIOS)[number];
 
 /** How many pixels the album travels for each pixel scrolled. */
 const SPEED = 1.25;
-
-/** Shah Jahan's shamsa (The Met, 55.121.10.39, CC0), crowning every plate. */
-const SHAMSA = "/gun/ornament/shamsa.webp";
 
 /** A real piece, lifted off its museum ground if there is a cut-out, else mounted. */
 function Piece({ piece, cut }: { piece: PieceKey; cut?: keyof typeof CUT }) {
@@ -37,33 +33,7 @@ function Piece({ piece, cut }: { piece: PieceKey; cut?: keyof typeof CUT }) {
   );
 }
 
-/** Part of a still life enlarged in an octagonal loupe, the shape of the lens. */
-function Detail({ src, x, y, zoom, travel }: { src: string; x: number; y: number; zoom: number; travel: boolean }) {
-  return (
-    <span className="lin-detail" aria-hidden="true">
-      <span className="lin-detail-glass">
-        <img
-          {...responsiveImage(src, "(max-width: 767px) 420px, 720px")}
-          width={STILL_SIZE.width}
-          height={STILL_SIZE.height}
-          alt=""
-          // Lazy loading never fires for a picture clipped inside the moving
-          // album, so there it loads at once; in a column it waits its turn.
-          loading={travel ? "eager" : "lazy"}
-          fetchPriority="low"
-          decoding="async"
-          style={{
-            width: `${zoom * 100}%`,
-            left: `${50 - (x / STILL_SIZE.width) * zoom * 100}%`,
-            top: `${50 - (y / STILL_SIZE.width) * zoom * 100}%`,
-          }}
-        />
-      </span>
-    </span>
-  );
-}
-
-function Maharajah({ folio, travel }: { folio: Folio; travel: boolean }) {
+function Maharajah({ folio }: { folio: Folio }) {
   if ("still" in folio) {
     const still = STILLS[folio.still];
     return (
@@ -77,35 +47,13 @@ function Maharajah({ folio, travel }: { folio: Folio; travel: boolean }) {
           loading="lazy"
           decoding="async"
         />
-        {"detail" in folio && <Detail src={still.src} {...folio.detail} travel={travel} />}
       </span>
     );
   }
   const image = "film" in folio ? folio.film : folio.portrait;
   return (
-    <span className="lin-maharajah lin-arch" data-product>
-      <ArchNiche
-        src={responsiveImage(image.src, "30vh").src}
-        alt={image.alt}
-        width={image.width}
-        height={image.height}
-        placeholder={PLACEHOLDER[image.src]}
-        ornate
-      />
-    </span>
-  );
-}
-
-/** A small gilt rosette between two fine rules, above each line. */
-function Divider() {
-  return (
-    <span className="lin-divider" aria-hidden="true">
-      <svg viewBox="-12 -12 24 24" focusable="false">
-        {Array.from({ length: 8 }, (_, k) => (
-          <ellipse key={k} cy="-5.6" rx="2.1" ry="5.2" transform={`rotate(${k * 45})`} />
-        ))}
-        <circle r="2.1" />
-      </svg>
+    <span className="lin-maharajah lin-still" data-product>
+      <img {...responsiveImage(image.src, "40vh")} alt={image.alt} width={image.width} height={image.height} style={placeholder(image.src)} loading="lazy" decoding="async" />
     </span>
   );
 }
@@ -144,16 +92,12 @@ function Plaques({ folio }: { folio: Folio }) {
   );
 }
 
-function Plate({ folio, travel }: { folio: Folio; travel: boolean }) {
+function Plate({ folio }: { folio: Folio }) {
   const cuts = "cut" in folio ? (folio.cut as readonly (keyof typeof CUT)[]) : [];
   return (
     <article className="lin-folio" data-layout={folio.layout} aria-labelledby={`lin-line-${folio.id}`}>
       <div className="lin-plate">
-        <img className="lin-crown" src={SHAMSA} width={480} height={480} alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <div className="lin-margin">
-          {(["tl", "tr", "bl", "br"] as const).map(c => (
-            <span key={c} className="lin-corner" data-corner={c} aria-hidden="true" />
-          ))}
           <div className="lin-field">
             <div className="lin-pieces">
               {(folio.pieces as readonly PieceKey[]).map((piece, i) => (
@@ -161,14 +105,13 @@ function Plate({ folio, travel }: { folio: Folio; travel: boolean }) {
               ))}
             </div>
             <div className="lin-words">
-              <Divider />
               <h3 className="lin-line" id={`lin-line-${folio.id}`}>
                 <span className="lin-line-mask">
                   <span className="lin-line-rise">{folio.line}</span>
                 </span>
               </h3>
             </div>
-            <Maharajah folio={folio} travel={travel} />
+            <Maharajah folio={folio} />
           </div>
         </div>
       </div>
@@ -179,8 +122,8 @@ function Plate({ folio, travel }: { folio: Folio; travel: boolean }) {
 
 /**
  * Scene 3, the lineage. A paper room sprinkled with gold, where an album of
- * real Mughal and Rajput treasures passes by, each plate crowned with Shah
- * Jahan's rosette and set beside Maharajah, over a meadow where the painted
+ * real Mughal and Rajput treasures passes by, each hung unframed beside
+ * Maharajah, over a meadow where the painted
  * cheetah of the Shah Jahan hunt runs after its blackbuck.
  */
 export default function GunLineage() {
@@ -346,7 +289,7 @@ export default function GunLineage() {
           {FOLIOS.map((folio, i) => (
             <Fragment key={folio.id}>
               <Gutter seed={i * 31 + 5} />
-              <Plate folio={folio} travel={travel} />
+              <Plate folio={folio} />
             </Fragment>
           ))}
           <Gutter seed={211} />

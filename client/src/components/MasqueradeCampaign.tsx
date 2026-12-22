@@ -80,7 +80,7 @@ export default function MasqueradeCampaign({
         <h2 id="masquerade-openwork-title">
           A mask,
           <br />
-          <em>left open.</em>
+          left open.
         </h2>
         <div>
           <p>{copy.openwork.body}</p>
@@ -123,7 +123,7 @@ export default function MasqueradeCampaign({
             data-editorial-reveal
           >
             <h2 id="masquerade-night-title">
-              After <em>dark.</em>
+              After dark.
             </h2>
             <p>{copy.night.body}</p>
             <p data-campaign-chapter="the-campaign">{copy.campaign.body}</p>

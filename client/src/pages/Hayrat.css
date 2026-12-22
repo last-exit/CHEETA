@@ -1,727 +1,291 @@
-/*
- * Hayrat: a collage of the gallery's own collection. The name is set across
- * one of its carpets with a framed painting hung over the letters; whole
- * paintings then become worlds, with labels, frames and objects layered over
- * their edges. Everything hangs straight: layered, never tilted or torn.
- */
-.hayrat-page {
-  --wall: var(--album-night);
-  --ivory: var(--album-paper);
-  --soft: color-mix(in srgb, var(--album-paper) 72%, transparent);
-  --card: var(--album-paper);
-  --ink: var(--album-ink);
-  --ink-soft: color-mix(in srgb, var(--album-ink-muted) 60%, var(--album-gold-deep));
-  --gold: var(--album-gold);
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  display: flex;
-  flex-direction: column;
-  min-height: 100svh;
-  overflow-x: clip;
-  background:
-    linear-gradient(color-mix(in srgb, var(--album-night) 88%, transparent), color-mix(in srgb, var(--album-night) 88%, transparent)),
-    url("/hayrat/carpet.webp") 50% 0 / 1500px auto repeat fixed;
-  background-color: var(--wall);
-  color: var(--ivory);
+/* Hayrat: one plain gallery wall. Nothing is framed or decorated by us; the
+   pieces are Hayrat's own photographs, hung at their true sizes. */
+.hy {
+  background: url("/brand/folio/paper.svg"), var(--album-paper);
+  color: var(--album-ink);
 }
-.hayrat-page figure,
-.hayrat-page blockquote {
+.hy > section :is(h2, p) {
   margin: 0;
 }
-.hayrat-visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* ---- The gilt frame: a moulded gold edge and a beaded inner slip ---- */
-.hayrat-gilt {
-  position: relative;
-  padding: clamp(10px, 1.3vw, 20px);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--album-gold-deep) 90%, var(--album-maroon)) 0%, color-mix(in srgb, var(--album-paper) 15%, var(--album-gold)) 14%, color-mix(in srgb, var(--album-gold) 60%, var(--album-gold-deep)) 30%, color-mix(in srgb, var(--album-paper) 40%, var(--album-gold)) 46%, color-mix(in srgb, var(--album-gold) 45%, var(--album-gold-deep)) 62%, color-mix(in srgb, var(--album-paper) 10%, var(--album-gold)) 80%, color-mix(in srgb, var(--album-gold-deep) 75%, var(--album-night)) 100%);
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, color-mix(in srgb, var(--album-paper) 70%, var(--album-gold)) 70%, transparent),
-    inset 0 -2px 3px color-mix(in srgb, color-mix(in srgb, var(--album-gold-deep) 40%, var(--album-night)) 60%, transparent),
-    0 2px 4px color-mix(in srgb, var(--album-night) 50%, transparent),
-    0 34px 70px -24px color-mix(in srgb, var(--album-night) 85%, transparent);
-}
-.hayrat-gilt-slip {
-  padding: clamp(5px, 0.6vw, 9px);
-  background:
-    radial-gradient(circle, color-mix(in srgb, var(--album-paper) 15%, var(--album-gold)) 1.5px, transparent 2px) 0 0 / 6px 6px,
-    color-mix(in srgb, var(--album-gold-deep) 40%, var(--album-night));
-  box-shadow: inset 0 2px 6px color-mix(in srgb, var(--album-night) 60%, transparent);
-}
-.hayrat-gilt img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.hayrat-gilt .hayrat-loupe {
-  box-shadow: none;
-}
-
-/* Gilt bosses on the corners of every frame. */
-.hayrat-gilt::before {
-  content: "";
-  position: absolute;
-  inset: -5px;
-  z-index: 2;
-  --boss: radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--album-paper) 65%, var(--album-gold)) 0 1.5px, var(--album-gold) 2.5px, var(--album-gold-deep) 6px, transparent 6.5px);
-  background:
-    var(--boss) 0 0 / 14px 14px no-repeat,
-    var(--boss) 100% 0 / 14px 14px no-repeat,
-    var(--boss) 0 100% / 14px 14px no-repeat,
-    var(--boss) 100% 100% / 14px 14px no-repeat;
-  filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--album-night) 50%, transparent));
-  pointer-events: none;
-}
-
-/* ---- Ornament: the house rosette and vine, in gold leaf ---- */
-.hayrat-ornament {
-  width: clamp(180px, 17vw, 250px);
-  color: var(--gold);
-  filter: drop-shadow(0 1px 6px color-mix(in srgb, var(--album-night) 50%, transparent));
-}
-.hayrat-ornament-flip {
-  transform: scaleY(-1);
-}
-.hayrat-hero-over {
-  display: grid;
-  justify-items: center;
-  gap: 12px;
-}
-.hayrat-hero-over p {
-  margin: 0;
-}
-.hayrat-raga > .hayrat-ornament {
-  margin-bottom: clamp(20px, 2.4vw, 36px);
-}
-.hayrat-close-text {
-  display: grid;
-  gap: clamp(20px, 2.4vw, 32px);
-}
-/* Gilt tendrils in the corners of the ivory cards. */
-.hayrat-card {
-  position: relative;
-}
-.hayrat-corner {
-  position: absolute;
-  width: 48px;
-  height: 48px;
-  color: color-mix(in srgb, var(--album-gold) 50%, var(--album-gold-deep));
-  pointer-events: none;
-}
-.hayrat-corner-tl { top: 7px; left: 7px; }
-.hayrat-corner-tr { top: 7px; right: 7px; transform: scaleX(-1); }
-.hayrat-corner-bl { bottom: 7px; left: 7px; transform: scaleY(-1); }
-.hayrat-corner-br { right: 7px; bottom: 7px; transform: scale(-1); }
-/* Room for the tendrils inside cards that carry them. */
-.hayrat-card:has(> .hayrat-corner) {
-  padding: 34px 40px 32px;
-}
-
-/* ---- The ivory card ---- */
-.hayrat-card {
-  display: grid;
-  gap: 4px;
-  width: fit-content;
-  max-width: 100%;
-  padding: 20px 26px 22px;
-  background: var(--card);
-  color: var(--ink-soft);
-  font: 400 13px / 1.5 var(--font-sans);
-  box-shadow:
-    0 1px 2px color-mix(in srgb, var(--album-night) 30%, transparent),
-    0 24px 50px -18px color-mix(in srgb, var(--album-night) 70%, transparent);
-}
-.hayrat-card-title {
-  margin: 0;
-  color: var(--ink);
-  font: 400 19px / 1.25 var(--font-serif);
-  letter-spacing: -0.01em;
-}
-
-/* ---- The loupe ---- */
-.hayrat-loupe {
-  --lens: clamp(150px, 15vw, 230px);
-  position: relative;
-  display: block;
-  cursor: zoom-in;
-  touch-action: pan-y;
-  box-shadow: 0 1px 3px color-mix(in srgb, color-mix(in srgb, var(--album-gold-deep) 40%, var(--album-night)) 35%, transparent);
-}
-.hayrat-loupe > img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.hayrat-loupe-lens {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 3;
-  width: var(--lens);
-  height: var(--lens);
-  border-radius: 50%;
-  background-repeat: no-repeat;
-  background-size: var(--bw, 260%) auto;
-  background-position:
-    calc(var(--bx, 0px) + var(--lens) / 2)
-    calc(var(--by, 0px) + var(--lens) / 2);
-  box-shadow:
-    0 0 0 3px var(--album-gold),
-    0 0 0 5px var(--album-gold-deep),
-    0 0 0 6px color-mix(in srgb, color-mix(in srgb, var(--album-paper) 55%, var(--album-gold)) 50%, transparent),
-    0 18px 40px color-mix(in srgb, var(--album-night) 55%, transparent),
-    inset 0 0 24px color-mix(in srgb, var(--album-night) 35%, transparent);
-  opacity: 0;
-  transform: translate(calc(var(--lx, 0px) - 50%), calc(var(--ly, 0px) - 50%)) scale(0.6);
-  transition:
-    opacity 260ms var(--ease),
-    transform 260ms var(--ease);
-  pointer-events: none;
-  will-change: transform;
-}
-.hayrat-loupe-lens::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(60% 40% at 32% 22%, color-mix(in srgb, var(--album-paper) 22%, transparent), transparent 70%);
-}
-.hayrat-loupe[data-active] .hayrat-loupe-lens {
-  opacity: 1;
-  transform: translate(calc(var(--lx) - 50%), calc(var(--ly) - 50%)) scale(1);
-  transition:
-    opacity 260ms var(--ease),
-    transform 90ms linear;
-}
-
-/* ---- Hero: the name across the carpet, a framed painting over it ---- */
-.hayrat-hero {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  justify-items: center;
-  align-content: end;
-  --logo-w: clamp(320px, 62vw, 1040px);
-  --name-size: calc(var(--logo-w) / 3.054);
-  --name-pad: clamp(56px, 9vh, 110px);
-  min-height: max(100svh, 720px);
-  padding-bottom: var(--name-pad);
-  isolation: isolate;
-}
-.hayrat-hero-carpet {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  animation: hayrat-unroll 1.9s var(--ease) both;
-}
-.hayrat-hero-carpet img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  animation: hayrat-settle 2.6s var(--ease) both;
-}
-.hayrat-hero-carpet::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(70% 60% at 50% 40%, color-mix(in srgb, var(--album-night) 30%, transparent), color-mix(in srgb, var(--album-night) 78%, transparent) 100%),
-    linear-gradient(transparent 60%, var(--wall));
-}
-.hayrat-hero-over {
-  position: absolute;
-  top: clamp(84px, 11vh, 120px);
-  left: 50%;
-  margin: 0;
-  translate: -50% 0;
-  color: var(--soft);
-  font: 400 clamp(18px, 1.6vw, 24px) / 1 var(--font-serif);
-  white-space: nowrap;
-  animation: hayrat-rise 1.4s 0.6s var(--ease) both;
-}
-/* Hayrat's own logo, set as large as the carpet allows. */
-.hayrat-hero-name {
-  position: relative;
-  z-index: 1;
-  width: var(--logo-w);
-  margin: 0;
-  line-height: 0;
-  filter: drop-shadow(0 10px 40px color-mix(in srgb, var(--album-night) 55%, transparent));
-  animation: hayrat-rise 1.6s 0.4s var(--ease) both;
-}
-.hayrat-hero-name img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-/* The frame hangs in front of the letters and over the seam below. */
-.hayrat-hero-frame {
-  position: absolute;
-  left: 50%;
-  /* Hung so it covers only the tops of the letters. */
-  bottom: calc(var(--name-pad) + var(--name-size) * 0.94);
-  z-index: 2;
-  width: clamp(200px, 20vw, 330px);
-  translate: -50% 0;
-  animation: hayrat-hang 1.8s 0.9s var(--ease) both;
-}
-.hayrat-hero-aside {
-  position: absolute;
-  right: var(--album-gutter);
-  bottom: calc(var(--name-pad) + var(--name-size) * 1.25);
-  z-index: 3;
-  display: grid;
-  justify-items: end;
-  gap: 14px;
-  text-align: right;
-  animation: hayrat-rise 1.4s 1.2s var(--ease) both;
-}
-.hayrat-hero-aside p {
-  margin: 0;
-  color: var(--soft);
-  font: 400 16px / 1.4 var(--font-serif);
-}
-@keyframes hayrat-unroll {
-  from { clip-path: inset(48% 0 48% 0); }
-  to { clip-path: inset(0); }
-}
-@keyframes hayrat-settle {
-  from { transform: scale(1.18); }
-  to { transform: scale(1); }
-}
-@keyframes hayrat-rise {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes hayrat-hang {
-  from { opacity: 0; transform: translateY(-40px); }
-  to { opacity: 1; transform: none; }
-}
-
-/* ---- A painting as a world, cards and frames over its edges ---- */
-.hayrat-world {
-  position: relative;
-  width: min(var(--album-content), calc(100% - 2 * var(--album-gutter)));
-  margin: clamp(180px, 18vw, 280px) auto clamp(150px, 15vw, 230px);
-}
-.hayrat-world-panel {
-  overflow: hidden;
-  box-shadow: 0 40px 90px -30px color-mix(in srgb, var(--album-night) 85%, transparent);
-}
-.hayrat-world-panel img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.hayrat-world-quote {
-  position: absolute;
-  top: clamp(-90px, -6vw, -50px);
-  left: clamp(-60px, -4vw, -20px);
-  z-index: 2;
-  width: min(520px, 46%);
-  padding: 50px 56px 48px;
-}
-.hayrat-world-quote h2 {
-  margin: 0;
-  color: var(--ink);
-  font: 400 clamp(22px, 2.2vw, 32px) / 1.2 var(--font-serif);
+.hy > section h2 {
+  font: 400 clamp(26px, 2.6vw, 40px) / 1.1 var(--font-serif);
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-.hayrat-world-quote cite {
-  margin-top: 14px;
-  color: var(--album-gold-deep);
-  font: 400 16px / 1 var(--font-serif);
-  font-style: normal;
+.hy > section :is(p, figcaption, li) {
+  font: 400 16px / 1.5 var(--font-sans);
 }
-.hayrat-world-note {
-  position: absolute;
-  right: clamp(-60px, -4vw, -20px);
-  bottom: 22%;
-  z-index: 2;
-  width: min(300px, 30%);
-}
-.hayrat-world-note p {
-  margin: 0;
-  color: var(--ink);
-  font: 400 15px / 1.6 var(--font-sans);
-}
-.hayrat-world-tag {
-  position: absolute;
-  left: 5%;
-  bottom: -34px;
-  z-index: 2;
-}
-.hayrat-world-tag-right {
-  right: 5%;
-  left: auto;
-  top: -34px;
-  bottom: auto;
-}
-.hayrat-world-inset {
-  position: absolute;
-  top: -14%;
-  right: 7%;
-  z-index: 1;
-  width: 20%;
+.hy > section b {
+  font: 400 1.15em / 1.3 var(--font-serif);
 }
 
-/* ---- Ragamala: the word filled with the painting ---- */
-.hayrat-raga {
-  display: grid;
-  justify-items: center;
-  width: min(var(--album-content), calc(100% - 2 * var(--album-gutter)));
-  margin: 0 auto clamp(140px, 14vw, 220px);
-  text-align: center;
-}
-.hayrat-filled {
-  margin: 0;
-  font: 400 clamp(84px, 17vw, 280px) / 0.85 var(--font-serif);
-  letter-spacing: -0.05em;
-  background-position: 50% 45%;
-  background-size: cover;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: saturate(1.25) contrast(1.05);
-}
-.hayrat-raga-sub {
-  margin: 22px 0 0;
-  color: var(--soft);
-  font: 400 18px / 1.5 var(--font-serif);
-}
-.hayrat-raga-hang {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(40px, 10vw, 180px);
-  width: min(900px, 100%);
-  margin-top: clamp(56px, 6vw, 90px);
-}
-.hayrat-raga-hang figure {
-  display: grid;
-  justify-items: start;
-}
-.hayrat-raga-right {
-  margin-top: clamp(80px, 12vw, 200px);
-}
-.hayrat-raga-hang .hayrat-gilt {
-  width: 100%;
-}
-.hayrat-raga-hang .hayrat-card {
+/* ---------- The wall: one centimetre is one length everywhere on it ---------- */
+.hy-room {
+  --cm: 0.2273svh;
   position: relative;
-  z-index: 4;
-  margin: -44px 0 0 clamp(20px, 3vw, 44px);
-  text-align: left;
 }
-
-/* ---- The album, opened on its spread ---- */
-.hayrat-album {
+.hy-stage {
   position: relative;
-  width: min(var(--album-content), calc(100% - 2 * var(--album-gutter)));
-  margin: 0 auto clamp(120px, 12vw, 180px);
 }
-.hayrat-spread {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(18px, 2.4vw, 36px);
-  padding: clamp(28px, 4vw, 64px);
-  background:
-    linear-gradient(90deg, transparent 47%, color-mix(in srgb, color-mix(in srgb, var(--album-gold-deep) 40%, var(--album-night)) 28%, transparent) 50%, transparent 53%),
-    radial-gradient(120% 120% at 50% 50%, color-mix(in srgb, var(--album-paper) 75%, var(--album-gold)), color-mix(in srgb, var(--album-paper) 50%, var(--album-gold)));
-  box-shadow:
-    0 3px 6px color-mix(in srgb, var(--album-night) 40%, transparent),
-    0 50px 100px -30px color-mix(in srgb, var(--album-night) 85%, transparent);
+.hy-wall,
+.hy-room:not([data-live]) .hy-words {
+  position: relative;
 }
-.hayrat-album-card {
+.hy-wall {
+  height: 100svh;
+  overflow: clip;
+}
+.hy-wall > * {
   position: absolute;
-  top: clamp(-70px, -5vw, -40px);
-  right: clamp(-40px, -3vw, -16px);
-  z-index: 4;
+  left: calc(50% + var(--x));
 }
-.hayrat-album-card h2 {
-  font-size: clamp(22px, 2vw, 28px);
+.hy-wall > img {
+  height: auto;
+  max-width: none;
 }
-
-/* ---- Madinah, with the objects rising into it ---- */
-.hayrat-world-two {
-  margin-top: clamp(140px, 14vw, 220px);
-}
-.hayrat-objects {
-  position: relative;
-  z-index: 2;
+.hy-grid {
+  --leaf: 18.4%;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(20px, 3vw, 48px);
-  width: 86%;
-  margin: clamp(-150px, -12vw, -80px) auto 0;
+  grid-template-columns: repeat(5, 1fr);
+  column-gap: 2%;
 }
-.hayrat-object {
-  padding: 12px 12px 0;
-  background: var(--card);
-  box-shadow:
-    0 1px 2px color-mix(in srgb, var(--album-night) 30%, transparent),
-    0 30px 60px -20px color-mix(in srgb, var(--album-night) 75%, transparent);
-  transition: transform 900ms var(--ease);
-}
-.hayrat-object:nth-child(2) {
-  margin-top: clamp(40px, 5vw, 80px);
-}
-.hayrat-object img {
+.hy-grid img {
   display: block;
   width: 100%;
   height: auto;
 }
-.hayrat-object .hayrat-card {
-  width: 100%;
-  padding: 14px 4px 16px;
-  background: none;
-  box-shadow: none;
-  text-align: center;
+.hy-small {
+  --x: calc(var(--cm) * 218);
+  top: calc(var(--cm) * 262);
+  width: calc(var(--cm) * 44);
+  row-gap: calc(var(--cm) * 3.2);
 }
-.hayrat-object .hayrat-card-title {
-  font-size: 17px;
+.hy-words {
+  padding: 48px var(--album-gutter);
 }
-@media (hover: hover) {
-  .hayrat-object:hover {
-    transform: translateY(-8px);
-  }
-}
-
-/* ---- Close: two masks in frames either side of the line ---- */
-.hayrat-close {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) minmax(0, 0.8fr);
-  align-items: center;
-  gap: clamp(28px, 4vw, 64px);
-  width: min(var(--album-content), calc(100% - 2 * var(--album-gutter)));
-  margin: clamp(80px, 8vw, 130px) auto clamp(130px, 13vw, 200px);
-  text-align: center;
-}
-.hayrat-close-mask-two {
-  margin-top: clamp(80px, 10vw, 160px);
-}
-.hayrat-close-line {
+.hy-words h1 {
   margin: 0;
-  font: 400 clamp(30px, 3.2vw, 50px) / 1.12 var(--font-serif);
-  letter-spacing: -0.03em;
-  text-wrap: balance;
 }
-.hayrat-links {
-  grid-column: 1 / -1;
+.hy-words h1 img {
+  display: block;
+  width: min(100%, 460px);
+  height: auto;
+  filter: brightness(0) opacity(0.86);
+}
+.hy > section .hy-words p {
+  max-width: 34ch;
+  margin-top: 18px;
+}
+.hy-leaves {
+  padding: 40px var(--album-gutter);
+}
+.hy-leaves ol {
+  margin: clamp(20px, 4svh, 44px) 0 clamp(14px, 3svh, 32px);
+  padding: 0;
+  list-style: none;
+  row-gap: clamp(8px, 1.6svh, 18px);
+}
+.hy > section .hy-leaves li span {
+  display: block;
+  padding-top: 8px;
+  font-size: 15px;
+}
+.hy > section .hy-leaves > p {
+  color: var(--album-ink-muted);
+}
+.hy-room[data-live] {
+  height: 380svh;
+}
+.hy-room[data-live] .hy-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+.hy-room[data-live] .hy-wall {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  transform-origin: 0 0;
+}
+.hy-room[data-live] .hy-words {
+  position: absolute;
+  top: calc(var(--cm) * 40);
+  left: calc(50% + var(--cm) * 24);
+  padding: 0;
+  width: min(calc(50% - var(--cm) * 24 - 32px), 460px);
+}
+.hy-room[data-live] .hy-leaves {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(1180px, calc(100vw - 2 * var(--album-gutter)), 150svh);
+  margin-left: calc(min(1180px, 100vw - 2 * var(--album-gutter), 150svh) / -2);
+  height: 80svh;
+  margin-top: -40svh;
+  padding: 0;
+  display: grid;
+  align-content: center;
+}
+
+/* ---------- Two paintings, large and unframed ---------- */
+.hy-paintings {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  align-items: end;
+  gap: clamp(28px, 7vw, 120px);
+  padding: clamp(80px, 11vw, 170px) clamp(24px, 9vw, 150px);
+}
+.hy-paintings figure {
+  margin: 0;
+}
+.hy-paintings img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--album-ink) 40%, transparent);
+}
+.hy > section.hy-paintings figcaption {
+  max-width: 44ch;
+  padding-top: 16px;
+}
+.hy-paintings b,
+.hy-silver li b {
+  display: block;
+}
+
+/* ---------- The shelf ---------- */
+.hy-silver {
+  --scm: min(1.15svh, 0.56vw);
+  padding: 0 clamp(24px, 5vw, 80px) clamp(80px, 10vw, 150px);
+}
+.hy-silver ul {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 18px 48px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hy-silver li {
+  display: grid;
+  justify-items: start;
+}
+.hy-silver img {
+  display: block;
+  width: auto;
+  max-width: none;
+  mix-blend-mode: multiply;
+}
+.hy > section.hy-silver p {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 118px;
+  max-width: 150px;
+  height: 104px;
+  padding-top: 14px;
+  font-size: 14px;
+  line-height: 1.4;
 }
 
-/* ---- Scroll motion, where the browser supports it ---- */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .hayrat-world-panel img {
-      animation: hayrat-drift linear both;
-      animation-timeline: view();
-    }
-    @keyframes hayrat-drift {
-      from { transform: scale(1.14) translateX(-3%); }
-      to { transform: scale(1.04) translateX(3%); }
-    }
-    .hayrat-world-inset,
-    .hayrat-raga-right {
-      animation: hayrat-float linear both;
-      animation-timeline: view();
-    }
-    @keyframes hayrat-float {
-      from { transform: translateY(70px); }
-      to { transform: translateY(-50px); }
-    }
-    .hayrat-filled {
-      animation: hayrat-pan linear both;
-      animation-timeline: view();
-    }
-    @keyframes hayrat-pan {
-      from { background-position: 50% 20%; }
-      to { background-position: 50% 80%; }
-    }
-  }
+/* ---------- Where it is ---------- */
+.hy-visit {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  align-items: end;
+}
+.hy-visit img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hy-visit div {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  padding: clamp(28px, 4vw, 64px);
 }
 
-/* ---- Tablet and phone ---- */
 @media (max-width: 900px) {
-  .hayrat-page {
-    background-attachment: scroll;
+  .hy-room {
+    --cm: 0.176svh;
   }
-  /* On a phone the hero reads top to bottom: the tribute, the painting
-     hung over the name, then where to find the gallery. */
-  .hayrat-hero {
-    --logo-w: calc(100vw - 48px);
-    align-content: center;
-    min-height: 100svh;
-    padding: 104px 0 64px;
-  }
-  .hayrat-hero-over {
-    position: relative;
-    top: auto;
-    left: auto;
-    translate: none;
-    order: 1;
-    margin-bottom: 30px;
-  }
-  .hayrat-hero-frame {
-    position: relative;
-    left: auto;
-    bottom: auto;
-    translate: none;
-    order: 2;
-    width: min(56vw, 280px);
-    margin-bottom: calc(var(--name-size) * -0.05);
-  }
-  .hayrat-hero-name {
-    order: 3;
-  }
-  .hayrat-hero-aside {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    order: 4;
-    margin-top: 34px;
-    justify-items: center;
-    text-align: center;
-  }
-  /* The worlds closer together, so the page never falls into empty dark. */
-  .hayrat-world {
-    display: flex;
-    flex-direction: column;
-    margin: 120px auto 96px;
-  }
-  .hayrat-world-two {
-    margin-top: 88px;
-  }
-  .hayrat-raga {
-    margin-bottom: 96px;
-  }
-  .hayrat-album {
-    margin-bottom: 0;
-  }
-  .hayrat-close {
-    margin: 96px auto 104px;
-  }
-  .hayrat-world-quote,
-  .hayrat-world-note,
-  .hayrat-world-tag,
-  .hayrat-world-tag-right,
-  .hayrat-album-card {
-    position: relative;
-    inset: auto;
-    width: auto;
-  }
-  /* The label hangs on the painting's foot; the quote and the note follow,
-     each stepped in, none covering another's words. */
-  .hayrat-world-panel {
-    order: 1;
-  }
-  .hayrat-world-tag {
-    order: 2;
-    z-index: 2;
-    align-self: flex-start;
-    margin: -26px 0 0 14px;
-  }
-  .hayrat-world-quote {
-    order: 3;
-    margin: 22px 0 0;
-  }
-  .hayrat-world-note {
-    order: 4;
-    align-self: flex-end;
-    max-width: 86%;
-    margin: 18px 0 0;
-  }
-  .hayrat-world-tag-right {
-    align-self: flex-end;
-    margin: -26px 14px 0 0;
-    width: fit-content;
-  }
-  .hayrat-objects {
-    order: 5;
-  }
-  .hayrat-world-inset {
-    top: -90px;
-    right: 16px;
-    width: 30%;
-  }
-  .hayrat-album-card {
-    margin: -24px 16px 0 auto;
-    width: fit-content;
-  }
-  .hayrat-spread {
-    grid-template-columns: 1fr;
-    background: radial-gradient(120% 120% at 50% 50%, color-mix(in srgb, var(--album-paper) 75%, var(--album-gold)), color-mix(in srgb, var(--album-paper) 50%, var(--album-gold)));
-  }
-  .hayrat-objects {
-    width: 100%;
-    margin-top: 40px;
-    grid-template-columns: 1fr 1fr;
-  }
-  .hayrat-object:nth-child(2) {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    width: 70%;
-    margin: 0 auto;
-  }
-  .hayrat-close {
-    grid-template-columns: 1fr 1fr;
-  }
-  .hayrat-close-text {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-  .hayrat-close-mask-two {
-    margin-top: 56px;
-  }
-}
-@media (max-width: 560px) {
-  .hayrat-raga-hang {
-    gap: 20px;
-  }
-  .hayrat-raga-hang .hayrat-card {
-    margin: -24px 0 0 10px;
-    padding: 12px 14px;
-  }
-  .hayrat-raga-hang .hayrat-card-title {
-    font-size: 16px;
-    white-space: nowrap;
-  }
-  .hayrat-card:has(> .hayrat-corner) {
-    padding: 30px 28px 28px;
-  }
-  .hayrat-world-quote h2 {
-    font-size: 21px;
-  }
-  .hayrat-raga-hang .hayrat-card span:not(.hayrat-card-title) {
+  .hy-cats-dhurrie {
     display: none;
   }
-  .hayrat-loupe {
-    --lens: 120px;
+  .hy-carpet {
+    --x: calc(var(--cm) * -262) !important;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hayrat-hero-carpet,
-  .hayrat-hero-carpet img,
-  .hayrat-hero-over,
-  .hayrat-hero-name,
-  .hayrat-hero-frame,
-  .hayrat-hero-aside {
-    animation: none;
+  .hy-saif-khan {
+    --x: calc(var(--cm) * 72) !important;
   }
-  .hayrat-loupe-lens,
-  .hayrat-object {
-    transition: opacity 200ms linear;
+  .hy-elephant,
+  .hy-warrior {
+    display: none;
+  }
+  .hy-grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 4%;
+  }
+  .hy-small {
+    --x: calc(var(--cm) * 74);
+    top: calc(var(--cm) * 236);
+    width: calc(var(--cm) * 16.3);
+    row-gap: calc(var(--cm) * 1.2);
+  }
+  .hy-room[data-live] .hy-words {
+    top: auto;
+    bottom: 5svh;
+    left: 24px;
+    width: calc(100% - 48px);
+  }
+  .hy-words h1 img {
+    width: 210px;
+  }
+  .hy > section .hy-words p {
+    margin-top: 10px;
+    max-width: none;
+    font-size: 15px;
+  }
+  .hy-room[data-live] .hy-leaves {
+    height: 92svh;
+    margin-top: -45svh;
+    width: min(calc(100vw - 48px), 40svh);
+    margin-left: calc(min(100vw - 48px, 40svh) / -2);
+  }
+  .hy > section .hy-leaves h2 {
+    font-size: 21px;
+  }
+  .hy-leaves ol {
+    margin: 12px 0;
+    row-gap: 6px;
+  }
+  .hy > section .hy-leaves li span {
+    padding-top: 2px;
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+  .hy > section .hy-leaves > p {
+    font-size: 13px;
+  }
+  .hy-paintings {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+  .hy-paintings figure + figure {
+    margin-left: 18%;
+  }
+  .hy-silver {
+    --scm: 1.9vw;
+  }
+  .hy-silver ul {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 36px 28px;
+  }
+  .hy-visit {
+    grid-template-columns: 1fr;
   }
 }

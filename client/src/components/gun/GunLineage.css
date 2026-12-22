@@ -105,91 +105,32 @@
   max-width: none;
 }
 
-/* ---------- A plate: gilt edge, illuminated margin, jadval, field ---------- */
+/* ---------- A folio: the pieces themselves on the wall, no frame round them ---------- */
 .lin-folio {
-  --aspect: 0.82;
+  --aspect: 0.98;
   position: relative;
   display: flex;
   flex-direction: column;
   width: calc(var(--h) * var(--aspect));
 }
-.lin-folio[data-layout="round"] { --aspect: 1.18; }
-.lin-folio[data-layout="scene"] { --aspect: 1.28; }
-.lin-folio[data-layout="portraits"] { --aspect: 1.5; }
+.lin-folio[data-layout="round"] { --aspect: 1.72; }
+.lin-folio[data-layout="scene"] { --aspect: 1.9; }
+.lin-folio[data-layout="portraits"] { --aspect: 2.06; }
 
 .lin-plate {
   position: relative;
   height: var(--h);
-  padding: 3px;
-  /* Beaten gold, catching the light along one edge. */
-  background: linear-gradient(
-    135deg,
-    var(--album-gold-deep),
-    var(--album-gold) 26%,
-    color-mix(in srgb, var(--album-paper) 50%, var(--album-gold)) 48%,
-    var(--album-gold) 66%,
-    var(--album-gold-deep)
-  );
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--album-gold-deep) 55%, transparent),
-    0 2px 3px color-mix(in srgb, var(--album-ink) 16%, transparent),
-    0 34px 54px -32px color-mix(in srgb, var(--album-ink) 50%, transparent),
-    0 80px 110px -70px color-mix(in srgb, var(--album-gold-deep) 70%, transparent);
-}
-/* Shah Jahan's rosette, set on the plate like the jewel of a clasp. */
-.lin-crown {
-  position: absolute;
-  z-index: 4;
-  left: 50%;
-  top: calc(var(--h) * -0.09);
-  width: calc(var(--h) * 0.18);
-  height: auto;
-  max-width: none;
-  transform: translate(-50%, 0);
-  filter: drop-shadow(0 6px 8px color-mix(in srgb, var(--album-ink) 22%, transparent));
 }
 .lin-margin {
   position: relative;
   height: 100%;
-  padding: calc(var(--h) * 0.06);
-  background:
-    url("/gun/ornament/illumination.webp") 50% 50% / auto calc(var(--h) * 0.3) repeat,
-    url("/brand/folio/paper.svg"),
-    var(--album-paper);
 }
-/* A gilt diamond on each corner of the margin. */
-.lin-corner {
-  position: absolute;
-  z-index: 2;
-  width: calc(var(--h) * 0.036);
-  aspect-ratio: 1;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--album-paper) 40%, var(--album-gold)), var(--album-gold) 45%, var(--album-gold-deep));
-  rotate: 45deg;
-  box-shadow: 0 0 0 2px var(--album-paper), 0 0 0 3px var(--album-gold);
-}
-.lin-corner[data-corner="tl"] { top: calc(var(--h) * 0.03 - var(--h) * 0.018); left: calc(var(--h) * 0.03 - var(--h) * 0.018); }
-.lin-corner[data-corner="tr"] { top: calc(var(--h) * 0.03 - var(--h) * 0.018); right: calc(var(--h) * 0.03 - var(--h) * 0.018); }
-.lin-corner[data-corner="bl"] { bottom: calc(var(--h) * 0.03 - var(--h) * 0.018); left: calc(var(--h) * 0.03 - var(--h) * 0.018); }
-.lin-corner[data-corner="br"] { bottom: calc(var(--h) * 0.03 - var(--h) * 0.018); right: calc(var(--h) * 0.03 - var(--h) * 0.018); }
-
 .lin-field {
   position: relative;
   height: 100%;
-  padding: calc(var(--h) * 0.05);
   display: grid;
   column-gap: calc(var(--h) * 0.05);
   row-gap: calc(var(--h) * 0.03);
-  background:
-    url("/brand/folio/paper.svg"),
-    color-mix(in srgb, var(--album-paper) 90%, var(--album-gold));
-  /* The jadval: a gilt rule, a broad gold rule, a ruled maroon line, gold. */
-  box-shadow:
-    0 0 0 1px var(--album-gold-deep),
-    0 0 0 4px var(--album-gold),
-    0 0 0 5px var(--album-maroon),
-    0 0 0 7px color-mix(in srgb, var(--album-gold) 80%, var(--album-paper)),
-    0 0 0 8px var(--album-gold-deep),
-    inset 0 0 calc(var(--h) * 0.06) color-mix(in srgb, var(--album-gold-deep) 16%, transparent);
 }
 /* ---------- Inside a plate ---------- */
 .lin-pieces {
@@ -215,13 +156,9 @@
     drop-shadow(0 2px 1px color-mix(in srgb, var(--album-ink) 22%, transparent))
     drop-shadow(0 18px 16px color-mix(in srgb, var(--album-ink) 24%, transparent));
 }
-/* A painting is mounted: a paper mat and a gilt line. */
+/* A painting is a sheet of paper: only the thin shadow of its own edge. */
 .lin-object:not([data-cut]) img {
-  padding: calc(var(--h) * 0.012);
-  background: var(--album-paper);
-  box-shadow:
-    0 0 0 1px var(--album-gold),
-    0 16px 28px -14px color-mix(in srgb, var(--album-ink) 45%, transparent);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--album-ink) 38%, transparent);
 }
 .lin-words {
   grid-area: words;
@@ -231,39 +168,15 @@
   text-align: center;
   align-self: center;
 }
-.lin-divider {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--album-gold);
-}
-.lin-divider::before,
-.lin-divider::after {
-  content: "";
-  width: calc(var(--h) * 0.08);
-  height: 1px;
-  background: currentColor;
-}
-.lin-divider svg {
-  width: calc(var(--h) * 0.032);
-  height: calc(var(--h) * 0.032);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1;
-}
-.lin-divider circle {
-  fill: currentColor;
-  stroke: none;
-}
 .lin-line {
   margin: 0;
-  font: 300 calc(var(--h) * 0.037) / 1.22 var(--font-serif);
+  font: 300 calc(var(--h) * 0.046) / 1.18 var(--font-serif);
   letter-spacing: -0.01em;
   color: var(--album-ink);
   text-wrap: balance;
 }
 
-/* Maharajah: a still life in a double gilt rule, or a picture in an arch. */
+/* Maharajah: the photograph itself. */
 .lin-maharajah {
   grid-area: maharajah;
   position: relative;
@@ -276,46 +189,7 @@
   display: block;
   width: 100%;
   height: auto;
-  box-shadow:
-    0 0 0 1px var(--album-gold-deep),
-    0 0 0 5px var(--album-paper),
-    0 0 0 6px var(--album-gold),
-    0 18px 30px -18px color-mix(in srgb, var(--album-ink) 55%, transparent);
 }
-.lin-arch {
-  padding: 22px 20px 0;
-}
-
-/* The loupe: part of the still life, enlarged in the shape of the lens. */
-.lin-detail {
-  --oct: polygon(29.3% 0, 70.7% 0, 100% 29.3%, 100% 70.7%, 70.7% 100%, 29.3% 100%, 0 70.7%, 0 29.3%);
-  position: absolute;
-  top: calc(var(--h) * -0.06);
-  left: calc(var(--h) * -0.08);
-  width: calc(var(--h) * 0.19);
-  aspect-ratio: 1;
-  filter: drop-shadow(0 10px 12px color-mix(in srgb, var(--album-ink) 35%, transparent));
-}
-.lin-detail::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  clip-path: var(--oct);
-  background: linear-gradient(135deg, color-mix(in srgb, var(--album-paper) 40%, var(--album-gold)), var(--album-gold) 40%, var(--album-gold-deep));
-}
-.lin-detail-glass {
-  position: absolute;
-  inset: 5px;
-  overflow: hidden;
-  clip-path: var(--oct);
-  background: var(--album-paper);
-}
-.lin-detail-glass img {
-  position: absolute;
-  max-width: none;
-  height: auto;
-}
-
 /* ---------- The plate layouts ---------- */
 /* Portrait: the long gun laid across the whole plate, the line, the still life. */
 .lin-folio[data-layout="long"] .lin-field {
@@ -323,22 +197,15 @@
   grid-template-areas: "pieces" "words" "maharajah";
 }
 .lin-folio[data-layout="long"] .lin-object {
-  width: 132%;
-  margin: calc(var(--h) * 0.01) -16% 0;
+  width: 124%;
+  margin: 0 -12%;
 }
 .lin-folio[data-layout="long"] .lin-maharajah {
-  width: 88%;
-}
-/* Here the loupe sits low, clear of the line above. */
-.lin-folio[data-layout="long"] .lin-detail {
-  top: auto;
-  bottom: calc(var(--h) * -0.04);
-  left: auto;
-  right: calc(var(--h) * -0.09);
+  width: 78%;
 }
 /* Wide: the shield beside the still life, the line beneath. */
 .lin-folio[data-layout="round"] .lin-field {
-  grid-template-columns: calc(var(--h) * 0.42) 1fr;
+  grid-template-columns: calc(var(--h) * 0.72) 1fr;
   grid-template-rows: 1fr auto;
   grid-template-areas: "pieces maharajah" "words words";
 }
@@ -348,24 +215,25 @@
 .lin-folio[data-layout="round"] .lin-maharajah {
   width: 100%;
 }
-/* Wide: the hunt painting beside the film under an arch. */
+/* Wide: the hunt painting beside a still from the film. */
 .lin-folio[data-layout="scene"] .lin-field {
-  grid-template-columns: calc(var(--h) * 0.64) 1fr;
+  grid-template-columns: calc(var(--h) * 1.06) 1fr;
   grid-template-rows: 1fr auto;
   grid-template-areas: "pieces maharajah" "words words";
 }
 .lin-folio[data-layout="scene"] .lin-pieces {
-  align-items: center;
+  align-items: end;
 }
 .lin-folio[data-layout="scene"] .lin-object {
   width: 100%;
 }
 .lin-folio[data-layout="scene"] .lin-maharajah {
-  width: calc(var(--h) * 0.36);
+  align-self: end;
+  width: 100%;
 }
 /* Two portraits face each other; the line stands between them. */
 .lin-folio[data-layout="portraits"] .lin-field {
-  grid-template-columns: calc(var(--h) * 0.38) minmax(calc(var(--h) * 0.4), 1fr) calc(var(--h) * 0.36);
+  grid-template-columns: calc(var(--h) * 0.76) 1fr calc(var(--h) * 0.68);
   grid-template-areas: "pieces words maharajah";
 }
 .lin-folio[data-layout="portraits"] .lin-pieces {
@@ -386,7 +254,7 @@
   grid-template-areas: "pieces" "words" "maharajah";
 }
 .lin-folio[data-layout="kit"] .lin-pieces {
-  height: calc(var(--h) * 0.15);
+  height: calc(var(--h) * 0.19);
   align-items: center;
 }
 .lin-folio[data-layout="kit"] .lin-object {
@@ -397,7 +265,7 @@
   height: 100%;
 }
 .lin-folio[data-layout="kit"] .lin-maharajah {
-  width: 76%;
+  width: 72%;
 }
 
 /* The plate's line waits behind its own edge until the plate is reached. */
@@ -636,32 +504,15 @@
   .lin-plate {
     height: auto;
   }
-  .lin-crown {
-    top: -38px;
-    width: 78px;
-  }
   .lin-margin {
     height: auto;
-    padding: 18px;
-    background-size: auto 120px, auto, auto;
   }
-  .lin-corner {
-    width: 12px;
-  }
-  .lin-corner[data-corner] {
-    --c: 3px;
-  }
-  .lin-corner[data-corner="tl"] { top: 3px; left: 3px; }
-  .lin-corner[data-corner="tr"] { top: 3px; right: 3px; }
-  .lin-corner[data-corner="bl"] { bottom: 3px; left: 3px; }
-  .lin-corner[data-corner="br"] { bottom: 3px; right: 3px; }
   .lin .lin-folio[data-layout] .lin-field {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 22px;
     height: auto;
-    padding: 30px 18px 24px;
   }
   .lin-folio[data-layout] .lin-pieces {
     width: 100%;
@@ -700,10 +551,5 @@
   }
   .lin-plaque {
     flex: 1 1 140px;
-  }
-  .lin-detail {
-    top: -18px;
-    left: -12px;
-    width: 92px;
   }
 }

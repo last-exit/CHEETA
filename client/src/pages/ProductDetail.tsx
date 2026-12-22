@@ -1,11 +1,9 @@
 import { ArrowLeft } from "lucide-react";
-import Ornament from "@/components/Ornament";
 import { Link, Redirect, useParams } from "wouter";
 import { useHistoryState } from "wouter/use-browser-location";
 import CheetahBar from "@/components/CheetahBar";
 import HeaderWordmark from "@/components/HeaderWordmark";
 import { InformationFooter } from "@/components/HouseFooter";
-import RetailGalleryImage from "@/components/RetailGalleryImage";
 import RetailInspection from "@/components/RetailInspection";
 import { useCart } from "@/contexts/CartContext";
 import { useBagConfirmation } from "@/hooks/useBagConfirmation";
@@ -61,7 +59,6 @@ function RetailProduct({ product }: { product: ProductItem }) {
       <HeaderWordmark />
 
       <div className="album-page">
-        <img className="house-flower product-flower-iris" src="/mughal/flower-iris.webp" alt="" decoding="async" />
       <div className="catalogue-shell house-container">
         <nav className="product-breadcrumb" aria-label="Retail navigation">
           <Link
@@ -106,8 +103,7 @@ function RetailProduct({ product }: { product: ProductItem }) {
         </section>
         {related.length > 0 && (
           <section className="product-related" aria-labelledby="product-related-title">
-            <Ornament className="page-ornament" />
-            <h2 id="product-related-title">More from Retail</h2>
+            <h2 id="product-related-title">More from the Treasury</h2>
             <div className="product-related-grid">
               {related.map(item => (
                 <Link
@@ -115,11 +111,10 @@ function RetailProduct({ product }: { product: ProductItem }) {
                   href={`/product/${item.slug}`}
                   className="retail-piece-link"
                 >
-                  <RetailGalleryImage src={item.productImage} />
+                  <img {...item.hung} className="related-piece" data-piece={item.slug} alt="" loading="lazy" decoding="async" />
                   <span className="retail-piece-caption">
                     <span>{item.name}</span>
                     <span className="retail-piece-price">{item.priceDisplay}</span>
-                    <span className="retail-piece-discover" aria-hidden="true">Discover</span>
                   </span>
                 </Link>
               ))}

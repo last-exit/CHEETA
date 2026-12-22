@@ -995,3 +995,31 @@ body::after {
   opacity: 0;
   pointer-events: none;
 }
+
+/* The short close: the signature beside the directory, in one low band. */
+.information-footer {
+  padding-block: 44px 24px;
+}
+@media (min-width: 861px) {
+  .information-footer .house-footer-inner {
+    grid-template-columns: 190px minmax(0, 1fr);
+    justify-items: stretch;
+    align-items: start;
+    gap: 22px clamp(32px, 6vw, 110px);
+  }
+  .information-footer :is(.house-footer-columns, .house-footer-fine) {
+    grid-column: 2;
+    width: 100%;
+    margin: 0;
+  }
+  .information-footer .house-footer-columns {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .information-footer .house-footer-columns h2 {
+    margin-bottom: 6px;
+  }
+  .information-footer .house-footer-columns li {
+    min-height: 30px;
+  }
+}

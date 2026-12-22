@@ -103,7 +103,7 @@ export default function HomeMasquerade() {
       </span>
       <div className="home-masquerade-inner" data-editorial-reveal>
         <h2 id="home-masquerade-title" className="panel-title">
-          To see, <em>and not be seen.</em>
+          To see, and not be seen.
         </h2>
       </div>
 

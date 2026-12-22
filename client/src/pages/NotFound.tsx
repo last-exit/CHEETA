@@ -22,7 +22,7 @@ export default function NotFound() {
             <Ornament className="page-ornament not-found-ornament" />
             <p className="house-kicker">Page not found</p>
             <h1 id="not-found-title">
-              You were not meant <em>to find this room.</em>
+              You were not meant to find this room.
             </h1>
             <Link href="/" className="house-cartouche" data-tone="gold">
               Return to the house

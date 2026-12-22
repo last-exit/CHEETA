@@ -67,7 +67,6 @@ html:has(.masquerade-cinema) {
 .masquerade-cinema-stage h1 span:first-child {
   margin-bottom: 8px;
   font-size: 0.48em;
-  font-style: italic;
   letter-spacing: -0.025em;
 }
 .masquerade-cinema-frame {
@@ -128,7 +127,6 @@ html:has(.masquerade-cinema) {
 }
 .masquerade-cinema-unseen {
   opacity: var(--unseen);
-  font-style: italic !important;
 }
 .masquerade-cinema-sequence[data-static="true"] {
   --cinema-title: 1 !important;

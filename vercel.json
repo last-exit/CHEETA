@@ -52,14 +52,6 @@
       "destination": "/index.html"
     },
     {
-      "source": "/film",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/house",
-      "destination": "/index.html"
-    },
-    {
       "source": "/shipping",
       "destination": "/index.html"
     },
@@ -86,6 +78,18 @@
     {
       "source": "/accessibility",
       "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/house",
+      "destination": "/philosophy",
+      "permanent": false
+    },
+    {
+      "source": "/film",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }

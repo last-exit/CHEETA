@@ -352,7 +352,7 @@
   padding-bottom: 4px;
   border-bottom: 1px solid currentColor;
   color: var(--panel-ink);
-  font: italic 400 20px / 1.2 var(--font-serif);
+  font: 400 20px / 1.2 var(--font-serif);
   letter-spacing: -0.01em;
   text-decoration: none;
   transition: color 320ms var(--panel-ease), border-color 320ms var(--panel-ease);
@@ -475,9 +475,8 @@
   letter-spacing: -0.04em;
   text-wrap: balance;
 }
-.finale-line em {
-  font-style: italic;
-}
+.finale-line .finale-end {
+  }
 .finale-cheetah {
   --alcove-rise: clamp(150px, 15vw, 230px);
   position: relative;
@@ -863,7 +862,7 @@
   padding-bottom: 3px;
   border-bottom: 1px solid currentColor;
   color: var(--album-maroon);
-  font: italic 400 20px / 1.2 var(--font-serif);
+  font: 400 20px / 1.2 var(--font-serif);
   text-decoration: none;
 }
 .home-cheetahs-bed {
@@ -1042,7 +1041,7 @@
   line-height: 1.02;
   letter-spacing: -0.035em;
 }
-.finale-line em {
+.finale-line .finale-end {
   position: relative;
   color: color-mix(in srgb, var(--album-paper) 10%, var(--album-gold));
 }
@@ -1073,5 +1072,35 @@
 @media (max-width: 767px) {
   .home-art-direction .finale-line {
     font-size: clamp(36px, 10.4vw, 46px);
+  }
+}
+
+/* The four pieces, whole, standing on one line; each at a width that suits it. */
+.home-retail .home-retail-ledge {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(20px, 3vw, 48px);
+  width: 100%;
+  max-width: none;
+}
+.home-retail .home-retail-ledge li {
+  flex: 1 1 0;
+}
+.home-retail .home-retail-ledge li:has([data-piece="savanah"]) {
+  flex-grow: 1.4;
+}
+.home-retail .home-retail-object {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  margin: 0 0 22px;
+}
+@media (max-width: 767px) {
+  .home-retail .home-retail-ledge {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px 22px;
   }
 }

@@ -6,17 +6,22 @@ import "./GunLenses.css";
 /**
  * Maharajah turning once through all four of its sides, made in Google Flow
  * (Veo 3.1, extended with Omni 1.2 Flash) from the launch study's views of
- * its rifle temples. Kept as 150 stills on a white ground, so scroll can turn
- * it forward and back without a stutter.
+ * its rifle temples. Kept as 87 stills on a white ground, front to back;
+ * the other half of the turn is the same stills mirrored, for the frame is
+ * the same on both sides. Scroll turns it either way without a stutter.
  */
 const FILM = {
-  count: 150,
+  count: 87,
   width: 1280,
   height: 720,
   folder: (wide: boolean) => `/gun/frame-film/${wide ? 1280 : 640}`,
   /** The still at each side: front, right rifle, back, left rifle, front. */
-  sides: [0, 30, 78, 118, 149],
+  sides: [0, 30, 86, 142, 172],
+  /** The frame stands left of the middle at the back; mirrored, these shares of
+   *  the width keep it there, then bring it to rest where it began. */
+  drift: [-0.0844, 0.034],
 };
+const last = FILM.count - 1;
 const still = (folder: string, i: number) => `${folder}/${String(i).padStart(3, "0")}.webp`;
 
 /** The words, and the stretch of the turn where each is said. */
@@ -77,7 +82,7 @@ export default function GunLenses() {
       const seen = new Set<number>();
       const out: number[] = [];
       const add = (i: number) => !seen.has(i) && (seen.add(i), out.push(i));
-      FILM.sides.forEach(add);
+      [0, 30, last].forEach(add);
       for (let step = FILM.count; step > 1; step = Math.ceil(step / 2))
         for (let i = 0; i < FILM.count; i += Math.ceil(step / 2)) add(i);
       for (let i = 0; i < FILM.count; i++) add(i);
@@ -138,13 +143,24 @@ export default function GunLenses() {
     /** The one driver: scroll progress → the turn and the words. */
     const render = (p: number) => {
       progress = p;
-      const image = nearest(Math.round(frameAt(p)));
+      const f = Math.round(frameAt(p));
+      const mirrored = f > last;
+      const image = nearest(mirrored ? 2 * last - f : f);
       pen.clearRect(0, 0, W, H);
       if (image) {
         // The film across the page, the frame at its middle, the words clear below.
         const w = phone ? W * 1.08 : Math.min(W * 0.94, (H * 0.92 * FILM.width) / FILM.height);
         const h = (w * FILM.height) / FILM.width;
-        pen.drawImage(image, (W - w) / 2, H * (phone ? 0.44 : 0.47) - h / 2, w, h);
+        const y = H * (phone ? 0.44 : 0.47) - h / 2;
+        if (mirrored) {
+          const t = smooth((f - last) / last);
+          const drift = FILM.drift[0] + (FILM.drift[1] - FILM.drift[0]) * t;
+          pen.save();
+          pen.translate((W + w) / 2 + drift * w, 0);
+          pen.scale(-1, 1);
+          pen.drawImage(image, 0, y, w, h);
+          pen.restore();
+        } else pen.drawImage(image, (W - w) / 2, y, w, h);
       }
       head.style.opacity = String(1 - smooth(clamp((p - 0.04) / 0.08)));
       for (const { line, rise, at } of lines) {
@@ -199,9 +215,10 @@ export default function GunLenses() {
           <canvas className="gun-lenses-film" aria-hidden="true" />
           {/* Before the script, and for a page that keeps still: the four sides as stills. */}
           <div className="gun-lenses-sides">
-            {FILM.sides.slice(0, 4).map((i, k) => (
+            {[0, 30, last, 30].map((i, k) => (
               <img
-                key={i}
+                key={k}
+                style={k === 3 ? { scale: "-1 1" } : undefined}
                 src={still(FILM.folder(true), i)}
                 width={FILM.width}
                 height={FILM.height}

@@ -16,8 +16,6 @@ export const APP_ROUTES = [
   "/founder",
   "/hayrat",
   "/cart",
-  "/film",
-  "/house",
   "/shipping",
   "/returns",
   "/care",

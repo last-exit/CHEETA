@@ -24,15 +24,6 @@
     url("/manus-storage/fonts/GT-Sectra-Fine-Book.woff") format("woff"),
     url("/manus-storage/fonts/GT-Sectra-Fine-Book.ttf") format("truetype");
 }
-@font-face {
-  font-family: "GT Sectra Display";
-  font-style: italic;
-  font-weight: 400 700;
-  font-display: swap;
-  src:
-    url("/manus-storage/fonts/GT-Sectra-Display-Trial-Bold-Italic.woff2") format("woff2"),
-    url("/manus-storage/fonts/GT-Sectra-Display-Trial-Bold-Italic.otf") format("opentype");
-}
 
 /* DM Sans UI sans */
 @font-face {

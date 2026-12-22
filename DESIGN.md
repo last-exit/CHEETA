@@ -10,10 +10,10 @@ The site is maximal Mughal luxury: ornament, gold and painted flowers are the
 brand, not decoration to be trimmed. The house vocabulary:
 
 - gold-flecked ivory paper (zar-afshan),
-- pieces set in cusped arch niches,
+- whole, uncropped pieces lying on the paper,
 - the lace seam with its gold diamond clasp between rooms,
 - painted album flowers,
-- one dark footer that closes every page.
+- one footer, in a full and a short form.
 
 **Each page is its own world.** The homepage alone is the illuminated album:
 its paper sheet laid over the garden painting, with painted margins. That look
@@ -51,8 +51,7 @@ Use `--album-ground` for a room's background, and `--album-paper` when you mean
 the paper colour itself, such as light text on night.
 
 **Exempt from the tokens** (data, not interface): lens and finish swatches in
-`data/collections.ts` and `lib/characterFitting.ts`, the 3D diamond's lighting in
-`lib/philosophyDiamond.ts`, and the private-viewing gate `VIPGatekeeper.tsx`.
+`data/collections.ts` and `lib/characterFitting.ts`, and the private-viewing gate `VIPGatekeeper.tsx`.
 
 Painted images (margins, flowers, paintings, product photography) keep their
 own colours. Tokens govern what the code draws.
@@ -90,10 +89,9 @@ Headings are centred inside rooms. Sentence case everywhere.
 
 ### Heading emphasis
 
-Some headings carry one emphasised word in bold italic ("rough.", "emperors.",
-"disguise.", "dark", "Saidi"). **Pending decision (Phase 4):** either it appears on
-every major heading, in `--album-gold` on night and `--album-maroon` on paper, or
-it appears nowhere. Until decided, do not add new emphasised words.
+Decided December 2026: no slanted type anywhere. Headings are upright and one
+colour. The founder's own phrases, "Kept by emperors" and "made in the rough",
+stay as words.
 
 ## 4. Components: one of each
 
@@ -107,33 +105,40 @@ This covers Add to bag, Book a visit, View the piece and every collection link.
 Not allowed: pills, filled buttons with rounded corners, lowercase labels,
 trailing arrows, "Discover" in maroon, any second CTA style.
 
-### The product frame
+### The product, unframed
 
-One frame for every product, everywhere a product appears: the cusped arch
-niche with its gilt line (`ArchNiche`, becoming `ProductNiche` in Phase 3).
-
-- Three sizes from tokens: `niche-sm` (bag line items), `niche-md` (grids),
-  `niche-lg` (product page hero). One aspect ratio for all three.
-- Images use `object-fit: contain` with the same inner padding, so no product is
-  ever cropped and every piece sits at the same scale and baseline. Per-image
-  scale and offset corrections live in `retailCatalog.ts`.
-- Under every niche, the same label stack: `No. 0X`, name, `AED` price, one CTA.
-
-Not allowed: square cards, drop-shadow cards, rounded cards, cropping by the arch.
+A Treasury piece is shown whole on the paper: no arch, card, number or crop.
+`hung` in `retailCatalog.ts` holds its picture (a transparent cut-out, or its own
+photograph) and size. Pieces in a row stand on one line; on `/retail` each is
+placed for its shape. Under it: name, kind and `AED` price, one CTA.
+`ArchNiche` remains only on the 404.
 
 ### Dividers
 
-- **Inside a room:** the gold flourish (`Ornament`, the rosette with a vine on each side).
-- **Between rooms:** the lace seam with the gold diamond clasp (`Lace`), with a
-  flower bed (`FlowerBed`) planted on the paper side.
+- **Inside a room:** space. The gold flourish (`Ornament`) lives in the footer crest and the 404 only.
+- **Between rooms of the homepage and the shop:** the lace seam with the gold clasp (`Lace`).
+- `FlowerBed` is planted once on the homepage. It is not a stock corner decoration.
 
-No other dividers: no plain rules, no one-off ornaments, no gradients as dividers.
+### The footer
+
+`HouseFooter` closes the campaign pages with the crest. `InformationFooter` is one
+low band (signature beside the links) for the shop, Hayrat and the plain pages. Paper
+pages use `tone="paper"`; only pages that are dark themselves end dark.
+
+### Hayrat, Philosophy and the Gun album
+
+- **Hayrat** is a plain gallery wall. Sizes come from Hayrat's catalogue in
+  centimetres (`--cm`), so everything hangs at true scale; scrolling walks up to
+  ten 7.8 x 6 cm paintings. Never frame, tilt or card these pictures.
+- **Philosophy** is one line beside one rug.
+- **The Gun album** hangs its pieces unframed over the meadow. The meadow and the
+  chase stay.
 
 ### The page shell
 
 There is no shared page background. Each page sets its own world (see
 Direction). What every page shares: the chrome, the tokens, type, the CTA, the
-product frame, the dividers and the one dark footer.
+product treatment, the dividers and the footer.
 
 ### Chrome
 
@@ -163,7 +168,7 @@ decided in Phase 5). The Bag count lives in one place on every page.
 | Collections | "The Gun Collection", "The Masquerade" |
 | The Gun Collection frame | "Maharajah" |
 | The founder | "Eisa Saidi", page title "The Founder" |
-| Hayrat | Official name to confirm with the client (currently both "Hayrat Fine Arts" and "Hayrat, Fine Gems & Arts" appear) |
+| Hayrat | "Hayrat, Fine Gems & Arts" as on its wordmark; its arts site calls itself Hayrat Fine Arts |
 
 Showroom collections (Gun, Masquerade) never show a price, a Bag or an Add to bag.
 
@@ -172,7 +177,7 @@ Showroom collections (Gun, Masquerade) never show a price, a Bag or an Add to ba
 - Minimalism, or removing, shrinking or simplifying ornament, flowers, margins or seams.
 - New fonts. New hex colours. A second token system.
 - Pills, rounded cards, drop-shadow cards, glass panels.
-- European, rococo or baroque frames; arch niches and album frames only.
+- European, rococo or baroque frames.
 - AI-generated imagery.
 - A bar or band behind the floating chrome, or a backing behind the desktop menu.
 - Eyebrow labels above headings that carry no information.

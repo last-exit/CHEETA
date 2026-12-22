@@ -125,13 +125,13 @@ export default function HomeColophon() {
     <section className="home-house" data-home-dark="true" aria-labelledby="home-house-title">
       <h2 id="home-house-title" className="finale-line" data-editorial-reveal>
         Diamonds are made{" "}
-        <em>
+        <span className="finale-end">
           in the rough.
           {/* One diamond catching the light at the end of the line. */}
           <svg className="finale-glint" viewBox="-10 -10 20 20" aria-hidden="true" focusable="false">
             <path d="M0-10 1.6-1.6 10 0 1.6 1.6 0 10-1.6 1.6-10 0-1.6-1.6Z" />
           </svg>
-        </em>
+        </span>
       </h2>
       <figure className="finale-cheetah">
         <Alcove />

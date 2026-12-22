@@ -140,7 +140,7 @@
   bottom: calc(var(--folio-margin) + 150px);
   transform: translateX(-50%) rotate(-90deg);
   transform-origin: center;
-  font: italic 400 14px / 1 var(--font-serif);
+  font: 400 14px / 1 var(--font-serif);
   letter-spacing: 0.03em;
   white-space: nowrap;
 }

@@ -1,348 +1,126 @@
-.philosophy-revival {
+/* Philosophy: one line, one rug. */
+.ph {
+  background: url("/brand/folio/paper.svg"), var(--album-paper);
   color: var(--album-ink);
-  background: transparent;
-  overflow: clip;
 }
-
-.philosophy-cover {
-  position: relative;
-  isolation: isolate;
-}
-
-.philosophy-cover .philosophy-credo {
-  position: absolute;
-  z-index: 2;
-  top: clamp(76px, 9.25vw, 144px);
-  left: max(var(--album-gutter), (100% - var(--album-content)) / 2);
+.ph > :is(header, section) :is(h1, h2, p, figure) {
   margin: 0;
-  font: 400 clamp(38px, 5.15vw, 88px) / 0.94 var(--font-serif);
-  letter-spacing: -0.052em;
-  text-wrap: nowrap;
 }
-
-.philosophy-credo > span {
-  display: block;
-}
-
-.philosophy-credo > span:last-child {
-  margin-inline-start: 0.34em;
-}
-
-.philosophy-credo em {
-  color: var(--album-maroon);
-  font-weight: 400;
-}
-
-.philosophy-room {
-  position: relative;
-  aspect-ratio: 1586 / 992;
-  overflow: hidden;
-  background: var(--album-paper);
-}
-
-.philosophy-salon,
-.philosophy-diamond-control,
-.philosophy-diamond-canvas,
-.philosophy-diamond-canvas canvas,
-.philosophy-diamond-poster {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.philosophy-salon {
-  object-fit: cover;
-  object-position: center;
-  pointer-events: none;
-  user-select: none;
-}
-
-.philosophy-diamond {
-  position: absolute;
-  z-index: 1;
-  top: 23%;
-  left: 56%;
-  width: 36%;
-  height: 49%;
-}
-
-.philosophy-diamond-control {
-  touch-action: pan-y pinch-zoom;
-}
-
-.philosophy-diamond[data-ready="true"] .philosophy-diamond-control {
-  cursor: grab;
-}
-
-.philosophy-diamond[data-ready="true"] .philosophy-diamond-control:active {
-  cursor: grabbing;
-}
-
-.philosophy-diamond-canvas {
-  opacity: 0;
-}
-
-.philosophy-diamond[data-ready="true"] .philosophy-diamond-canvas {
-  opacity: 1;
-}
-
-.philosophy-diamond-poster {
-  object-fit: contain;
-  pointer-events: none;
-}
-
-.philosophy-diamond[data-ready="true"] .philosophy-diamond-poster {
-  visibility: hidden;
-}
-
-.philosophy-diamond-control:focus-visible {
-  outline: 2px solid var(--album-maroon);
-  outline-offset: -7px;
-}
-
-.philosophy-essay {
-  scroll-margin-top: 88px;
-}
-
-.philosophy-spread {
-  padding-block: var(--album-section) clamp(24px, 4vw, 56px);
-}
-
-.philosophy-spread-opening {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-  align-items: end;
-  gap: clamp(18px, 4.75vw, 76px);
-  margin-bottom: clamp(22px, 3.5vw, 48px);
-}
-
-.philosophy-spread h2 {
-  margin: 0;
-  font: 400 var(--album-heading) / 0.98 var(--font-serif);
-  letter-spacing: -0.057em;
-  text-wrap: balance;
-}
-
-.philosophy-lead {
-  margin: 0;
-  max-width: 25ch;
-  font: 400 clamp(23px, 2.55vw, 36px) / 1.14 var(--font-serif);
-  letter-spacing: -0.025em;
+.ph > section p {
+  font: 400 18px / 1.55 var(--font-sans);
   text-wrap: pretty;
 }
-
-.philosophy-lead em {
-  color: var(--album-maroon);
-  font-weight: 400;
+.ph-cover {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: start;
+  gap: 4vw;
+  padding-left: var(--album-gutter);
 }
-
-.philosophy-campaign {
-  margin: 0;
+.ph-cover h1 {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  max-width: 7.2em;
+  font: 400 clamp(56px, 8.6vw, 148px) / 0.94 var(--font-serif);
+  letter-spacing: -0.045em;
 }
-
-.philosophy-credits {
-  padding-block: 12px calc(var(--album-section) / 2);
-  color: var(--album-ink-muted);
-  font-size: var(--album-label);
+.ph-cover figure {
+  padding: 5svh clamp(24px, 5vw, 84px) 0 0;
 }
-
-.philosophy-credits summary {
-  width: fit-content;
-  min-height: 44px;
-  padding-block: 12px;
-  cursor: pointer;
-}
-
-.philosophy-credits p {
-  max-width: 65ch;
-  margin: 0 0 12px;
-  line-height: 1.5;
-}
-
-.philosophy-credits a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.philosophy-revival :is(a, summary):focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 5px;
-}
-
-@media (max-width: 767px) {
-  .philosophy-cover .philosophy-credo {
-    position: relative;
-    inset: auto;
-    width: calc(100% - 2 * var(--album-gutter));
-    margin-inline: auto;
-    padding-block: var(--album-page-top) clamp(22px, 6vw, 44px);
-    font-size: clamp(39px, 9.5vw, 65px);
-  }
-
-  .philosophy-credo > span:last-child {
-    margin-inline-start: 0;
-  }
-
-  .philosophy-room {
-    aspect-ratio: 5 / 4;
-  }
-
-  .philosophy-salon {
-    object-position: 64% center;
-  }
-
-  .philosophy-diamond {
-    left: 47%;
-    width: 49%;
-  }
-
-  .philosophy-spread-opening {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .philosophy-spread h2 {
-    font-size: clamp(36px, 8.6vw, 57px);
-  }
-
-}
-
-/* Ornament for the essay and its close. */
-.philosophy-essay {
-  position: relative;
-}
-/* The vine sits on the heading it crowns, and the lead settles to the
-   heading's line, so the title and its words read as one block. */
-.philosophy-title .house-heading-ornament {
-  margin: 0 0 18px;
-}
-.philosophy-credits p a {
-  display: inline-block;
-  padding-block: 12px;
-  margin-block: -12px;
-}
-.philosophy-end {
-  position: relative;
-}
-.philosophy-end-ornament {
-  position: absolute;
-  top: -14px;
-  left: 50%;
-  translate: -50% 0;
-}
-
-/* ---- The film still in its carved ivory surround ---- */
-.philosophy-campaign {
-  width: min(1120px, 100%);
-  margin: clamp(16px, 3vw, 40px) auto 0;
-}
-.philosophy-surround {
-  position: relative;
-  aspect-ratio: 1536 / 1024;
-  filter: drop-shadow(0 30px 40px color-mix(in srgb, color-mix(in srgb, var(--album-gold-deep) 40%, var(--album-night)) 22%, transparent)) drop-shadow(0 4px 6px color-mix(in srgb, color-mix(in srgb, var(--album-gold-deep) 40%, var(--album-night)) 18%, transparent));
-}
-/* The opening of the surround, measured from the carving, tucked under its edge. */
-.philosophy-surround-opening {
-  position: absolute;
-  inset: 22.6% 9.7% 5.4% 9.7%;
-  overflow: hidden;
-  background: var(--album-ink);
-}
-.philosophy-surround-opening img {
+.ph-cover img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  filter: drop-shadow(0 3px 4px color-mix(in srgb, var(--album-ink) 35%, transparent));
 }
-.philosophy-surround-frame {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.philosophy-campaign figcaption {
-  display: grid;
-  justify-items: center;
-  gap: 18px;
-  margin-top: clamp(28px, 3.5vw, 48px);
-  text-align: center;
-}
-.philosophy-campaign figcaption p {
+.ph-cover figcaption {
   max-width: 40ch;
-  margin: 0;
+  padding: 20px 0 0 4%;
+  font: 400 15px / 1.5 var(--font-sans);
   color: var(--album-ink-muted);
-  font: 400 clamp(19px, 1.6vw, 23px) / 1.45 var(--font-serif);
-  letter-spacing: -0.01em;
-  text-wrap: balance;
 }
-
-/* ---- The close: a cameo in an oval carved frame, and the way on ---- */
-.philosophy-end {
+.ph-cover figcaption a {
+  color: var(--album-ink);
+}
+.ph-revival {
   display: grid;
-  justify-items: center;
-  gap: clamp(28px, 3.5vw, 44px);
-  padding-block: clamp(56px, 6vw, 96px) 24px;
+  grid-template-columns: 1.9fr 1fr;
+  align-items: end;
+  margin-top: clamp(96px, 12vw, 190px);
 }
-.philosophy-end .philosophy-end-ornament {
-  position: static;
-  translate: none;
-}
-.philosophy-cameo {
-  position: relative;
+.ph-revival img {
   display: block;
-  width: clamp(230px, 23vw, 330px);
-  aspect-ratio: 1122 / 1402;
-  filter: drop-shadow(0 22px 30px color-mix(in srgb, color-mix(in srgb, var(--album-gold-deep) 40%, var(--album-night)) 24%, transparent)) drop-shadow(0 3px 5px color-mix(in srgb, color-mix(in srgb, var(--album-gold-deep) 40%, var(--album-night)) 20%, transparent));
-}
-.philosophy-cameo-portrait {
-  position: absolute;
-  inset: 12.4% 15.6% 12.6% 13.8%;
-  overflow: hidden;
-  border-radius: 50%;
-  background: var(--album-night);
-}
-.philosophy-cameo-portrait img {
   width: 100%;
-  height: 100%;
+  height: min(78svh, 50vw);
   object-fit: cover;
   object-position: 50% 30%;
-  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.philosophy-cameo-frame {
-  position: absolute;
-  inset: 0;
+.ph-revival div {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  padding: 0 clamp(24px, 4vw, 64px);
+}
+.ph-revival h2 {
+  font: 400 clamp(34px, 3.8vw, 60px) / 1 var(--font-serif);
+  letter-spacing: -0.03em;
+}
+.ph-on {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: end;
+  padding: clamp(80px, 9vw, 150px) var(--album-gutter);
+}
+.ph-mask {
+  grid-column: 7 / 11;
+  display: grid;
+  gap: 20px;
+  color: inherit;
+  text-decoration: none;
+}
+.ph-mask img {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
 }
-@media (hover: hover) {
-  .philosophy-cameo:hover .philosophy-cameo-portrait img {
-    transform: scale(1.06);
-  }
-}
-.philosophy-end-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px 56px;
-}
-.philosophy-credits {
-  text-align: center;
-}
-.philosophy-credits summary {
-  margin-inline: auto;
-}
-.philosophy-credits p {
-  margin-inline: auto;
+.ph-on > .house-cartouche {
+  grid-column: 1 / 6;
+  grid-row: 1;
+  justify-self: start;
 }
 @media (max-width: 767px) {
-  .philosophy-campaign {
-    width: calc(100% + 24px);
-    margin-inline: -12px;
+  .ph-cover {
+    grid-template-columns: 1fr;
+    padding: 0 24px;
   }
-  .philosophy-end-links {
-    flex-direction: column;
-    align-items: center;
+  .ph-cover h1 {
+    position: static;
+    min-height: 0;
+    padding: 118px 0 36px;
+    font-size: 17vw;
+  }
+  .ph-cover figure {
+    padding: 0;
+  }
+  .ph-revival {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .ph-revival img {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+  .ph-on {
+    gap: 48px 0;
+  }
+  .ph-mask {
+    grid-column: 3 / 13;
+  }
+  .ph-on > .house-cartouche {
+    grid-column: 1 / 13;
+    grid-row: auto;
   }
 }

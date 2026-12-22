@@ -13,7 +13,7 @@ export default function MasqueradeCoda() {
         id="masquerade-coda-title"
         className="masquerade-coda-credit house-container"
       >
-        After <em>dark</em>
+        After dark
       </h2>
       <figure
         className="masquerade-coda-film"

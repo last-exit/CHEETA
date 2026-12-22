@@ -1,13 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import ArcText from "@/components/ArcText";
-import CheetahCrest from "@/components/CheetahCrest";
 import { Link, useSearchParams } from "wouter";
 import Lace from "@/components/Lace";
-import AcquisitionButton from "@/components/AcquisitionButton";
 import CheetahBar from "@/components/CheetahBar";
 import HeaderWordmark from "@/components/HeaderWordmark";
 import { InformationFooter } from "@/components/HouseFooter";
-import RetailGalleryImage from "@/components/RetailGalleryImage";
 import { useCart } from "@/contexts/CartContext";
 import { useBagConfirmation } from "@/hooks/useBagConfirmation";
 import { playVaultAcquisition } from "@/lib/soundEffects";
@@ -20,7 +17,10 @@ const categories = [
   { id: "jewelry", label: "Jewellery" },
 ] as const;
 
-const catalogue = RETAIL_PRODUCTS;
+/** The order of the hanging: the necklace hangs from the top of the page, the
+ *  frame and the ring lie on the paper, the aviator keeps its own photograph. */
+const ORDER = ["atrium", "savanah", "darbar", "zumurrud"];
+const catalogue = [...RETAIL_PRODUCTS].sort((a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug));
 
 export default function Retail() {
   const { addToCart, totalCount } = useCart();
@@ -117,37 +117,23 @@ export default function Retail() {
         <Lace hang="up" />
       <div className="catalogue-shell house-container">
         <div className="retail-preview-banner">
-          <CheetahCrest className="retail-crest" />
           <Link href="/cart" className="retail-contact">
             Bag ({totalCount})
           </Link>
         </div>
-        <section className="retail-gallery" id="retail-pieces" aria-label="Retail pieces">
+        <section className="hanging" data-filter={filter} id="retail-pieces" aria-label="Retail pieces">
           {filtered.map((product, index) => (
-            <article
-              key={product.id}
-              id={`piece-${product.slug}`}
-              className="retail-gallery-piece"
-            >
-              <Link
-                href={`/product/${product.slug}`}
-                state={{ retailSearch: search.toString() }}
-                className="retail-piece-link"
-              >
-                <RetailGalleryImage
-                  src={product.productImage}
-                  loading={index > 1 ? "lazy" : "eager"}
-                />
-                <div className="retail-piece-caption">
-                  <span className="retail-piece-no">No. {String(index + 1).padStart(2, "0")}</span>
-                  <h2>{product.name}</h2>
-                  <p className="retail-piece-price">{product.priceDisplay}</p>
-                  <span className="retail-piece-discover" aria-hidden="true">Discover</span>
-                </div>
+            <article key={product.id} id={`piece-${product.slug}`} className="hang" data-piece={product.slug}>
+              <Link href={`/product/${product.slug}`} state={{ retailSearch: search.toString() }} className="hang-link">
+                <img {...product.hung} alt="" loading={index > 1 ? "lazy" : "eager"} decoding="async" />
+                <h2>{product.name}</h2>
               </Link>
-              <AcquisitionButton onClick={() => acquire(product)}>
-                Add to bag
-              </AcquisitionButton>
+              <p>
+                {product.kind}, {product.priceDisplay}
+              </p>
+              <button type="button" className="house-cartouche" onClick={() => acquire(product)}>
+                Add to bag<span className="sr-only">: {product.name}</span>
+              </button>
             </article>
           ))}
           {filtered.length === 0 && (

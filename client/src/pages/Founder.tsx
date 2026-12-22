@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import Lace from "@/components/Lace";
-import Ornament from "@/components/Ornament";
 import { Volume2, VolumeX } from "lucide-react";
 import { Link } from "wouter";
 import CheetahBar from "@/components/CheetahBar";
@@ -234,7 +233,6 @@ export default function Founder() {
           aria-label="Eisa Saidi’s story"
         >
           <Lace hang="up" />
-          <Ornament className="founder-ornament" />
           <blockquote>
             “Feeling out of place never stopped me from being who I was. And
             neither should it stop anyone.”
@@ -253,7 +251,6 @@ export default function Founder() {
         </section>
 
         <section className="founder-voice house-container" aria-label="Film">
-          <Ornament className="founder-ornament" />
           <FounderFilm />
           <Link href="/philosophy" className="house-cartouche founder-next">
             Philosophy

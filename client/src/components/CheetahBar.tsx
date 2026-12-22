@@ -158,10 +158,6 @@ export default function CheetahBar({ dark = false, tone, veiled = false }: Cheet
       setScrollProgress(1);
       return;
     }
-    if (!isHome && dark && location === "/film") {
-      setScrollProgress(0);
-      return;
-    }
 
     const handleScroll = () => {
       const scrollY = window.scrollY;

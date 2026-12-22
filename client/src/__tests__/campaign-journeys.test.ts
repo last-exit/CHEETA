@@ -54,7 +54,7 @@ describe("Long-form collection campaigns", () => {
         expect(markup).toContain("See Maharajah in person");
         // The frame's room turns Maharajah through its four sides, the
         // temples shown as the rifles they are.
-        for (const side of ["000", "030", "078", "118"]) expect(markup).toContain(`/gun/frame-film/1280/${side}.webp`);
+        for (const side of ["000", "030", "086"]) expect(markup).toContain(`/gun/frame-film/1280/${side}.webp`);
         expect(markup).toContain("Each temple is a rifle");
         expect(markup).not.toContain("gun-frame-angles");
       }

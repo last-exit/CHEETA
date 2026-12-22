@@ -21,8 +21,6 @@ const Philosophy = lazy(() => import("./pages/Philosophy"));
 const Hayrat = lazy(() => import("./pages/Hayrat"));
 const Cart = lazy(() => import("./pages/Cart"));
 const Founder = lazy(() => import("./pages/Founder"));
-const Film = lazy(() => import("./pages/Film"));
-const House = lazy(() => import("./pages/House"));
 const Shipping = lazy(() => import("./pages/Shipping"));
 const Returns = lazy(() => import("./pages/Returns"));
 const Care = lazy(() => import("./pages/Care"));
@@ -98,8 +96,6 @@ function Router() {
         <Route path="/founder" component={Founder} />
         <Route path="/hayrat" component={Hayrat} />
         <Route path="/cart" component={Cart} />
-        <Route path="/film" component={Film} />
-        <Route path="/house" component={House} />
         <Route path="/shipping" component={Shipping} />
         <Route path="/returns" component={Returns} />
         <Route path="/care" component={Care} />

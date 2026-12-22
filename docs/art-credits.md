@@ -37,7 +37,6 @@ Lifted from these CC0 works (The Metropolitan Museum of Art, Open Access) as tra
 | File | Work | Met record | Licence |
 |---|---|---|---|
 | gun/ornament/illumination.webp | The gold birds and flowers painted on the paper of *Rosette Bearing the Names and Titles of Shah Jahan*, folio from the Shah Jahan Album, ca. 1645. 55.121.10.39. Mirrored into a tile | https://www.metmuseum.org/art/collection/search/451286 | CC0 |
-| gun/ornament/shamsa.webp | The rosette (shamsa) of the same folio, cut out in a circle, crowning the album plates | https://www.metmuseum.org/art/collection/search/451286 | CC0 |
 | gun/ornament/palampore.webp | *Bed Cover (Palampore)*, India, 18th century. 17.98. Its flowering tree, as an ink layer | https://www.metmuseum.org/art/collection/search/446893 | CC0 |
 | gun/hunt/hunt-*.webp | *Shah Jahan Hunting Blackbuck with Trained Cheetahs*, Rajasthan, Udaipur, 1710–15. 2019.445.2. The opening of the page; where its two running cheetahs, the leaping blackbuck and two does were lifted out, the ground around them is mirrored in | https://www.metmuseum.org/art/collection/search/38048 | CC0 |
 | gun/hunt/cheetah-a.webp, cheetah-b.webp, buck.webp, does.webp | The same animals, cut from the same painting along its green ground; green showing through flaked paint is retoned to each animal's own colour | as above | CC0 |
@@ -45,7 +44,7 @@ Lifted from these CC0 works (The Metropolitan Museum of Art, Open Access) as tra
 
 ## Hayrat page
 
-Photographs in `client/public/hayrat/` (carpet, folios, glass, silver, carpet piece, ivory wordmark) are Hayrat Fine Arts' own images from https://fine-arts.hayratdubai.com/, used with the family's permission for this tribute. Titles and attributions on the page follow Hayrat's own catalogue text.
+Files in `client/public/hayrat/{leaves,wall,silver}/` and the dhurrie on Philosophy are Hayrat Fine Arts' own catalogue photographs from https://fine-arts.hayratdubai.com/, cropped or cut from their grounds. Titles, dates and sizes follow that catalogue. **To confirm with Eisa Saidi before launch:** that these particular photographs may be used.
 
 ## The Masquerade room (homepage)
 The whole room is dressed from a single object, laid out as its own cover is: corner quarter-medallions, pendants and field. The medallion pieces are colour-graded from the original orange toward antique gold.

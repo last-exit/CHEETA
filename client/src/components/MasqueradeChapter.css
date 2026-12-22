@@ -34,7 +34,6 @@
 .masquerade-unseen {
   right: var(--album-gutter);
   bottom: 6%;
-  font-style: italic;
   color: var(--campaign-accent);
   opacity: var(--unseen-opacity);
 }

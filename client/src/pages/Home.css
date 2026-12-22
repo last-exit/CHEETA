@@ -139,7 +139,7 @@
 .home-object-stage .maharajah-reference-caption h3 {
   margin: 0;
   color: var(--home-ink);
-  font: italic 400 clamp(24px, 2.2vw, 30px) / 1.1 var(--font-serif);
+  font: 400 clamp(24px, 2.2vw, 30px) / 1.1 var(--font-serif);
   letter-spacing: -0.025em;
 }
 

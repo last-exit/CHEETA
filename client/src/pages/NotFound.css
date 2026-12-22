@@ -51,13 +51,12 @@
   letter-spacing: -0.04em;
 }
 .not-found-text h1 em {
-  font-style: italic;
 }
 .not-found-return {
   padding-bottom: 4px;
   border-bottom: 1px solid currentColor;
   color: color-mix(in srgb, var(--album-paper) 86%, transparent);
-  font: italic 400 20px / 1.2 var(--font-serif);
+  font: 400 20px / 1.2 var(--font-serif);
   text-decoration: none;
   transition: color 320ms ease;
 }

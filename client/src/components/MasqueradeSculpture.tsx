@@ -112,7 +112,7 @@ export default function MasqueradeSculpture() {
         data-editorial-reveal
       >
         <h2 id="masquerade-sculpture-title">
-          Anatomy of <em>a disguise.</em>
+          Anatomy of a disguise.
         </h2>
         <button
           type="button"
