@@ -581,51 +581,12 @@
   }
 }
 
-/* ---------- The sheet: one page of album paper over a painted garden ---------- */
-.home-sheet-stage {
-  position: relative;
-  /* The sheet runs straight on from the film above and into the close below. */
-  padding-block: 0;
-  background: var(--album-night) url("/world/1440/050.webp") 50% 0 / cover no-repeat fixed;
-}
-@media (max-width: 767px) {
-  /* On a phone the sheet is the whole width: no garden shows. */
-  .home-sheet-stage {
-    background-image: none;
-  }
-}
-.home-sheet-gutter {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: calc((100% - var(--sheet-w)) / 2);
-}
-.home-sheet-stage {
-  --sheet-w: min(1280px, calc(100% - 2 * clamp(24px, 6vw, 112px)));
-}
-.home-sheet-gutter-left {
-  left: 0;
-}
-.home-sheet-gutter-right {
-  right: 0;
-}
+/* ---------- The sheet: album paper between two paintings ---------- */
 .home-sheet {
   position: relative;
-  width: var(--sheet-w);
-  margin-inline: auto;
   background-color: var(--album-paper);
   background-image: url("/mughal/zar-afshan.svg"), url("/brand/folio/paper.svg");
   background-size: 360px 360px, 240px 240px;
-  box-shadow:
-    0 2px 4px color-mix(in srgb, var(--album-night) 25%, transparent),
-    0 50px 120px -30px color-mix(in srgb, var(--album-night) 75%, transparent);
-}
-@media (max-width: 767px) {
-  .home-sheet-stage {
-    --sheet-w: 100%;
-    padding-block: 0;
-    background-attachment: scroll;
-  }
 }
 
 /* Flowers fallen across the lace, as in an album. */

@@ -13,11 +13,11 @@ brand, not decoration to be trimmed. The house vocabulary:
 - whole, uncropped pieces lying on the paper,
 - the lace seam with its gold diamond clasp between rooms,
 - painted album flowers,
-- the painted garden (below),
+- real Mughal paintings, edge to edge (below),
 - one footer, the same on every page.
 
-**Each page is its own world.** The homepage alone is the walk through the
-painted garden, with the album-paper rooms standing between its stretches. That look
+**Each page is its own world.** The homepage alone sets its
+album-paper rooms between full-screen Mughal paintings. That look
 is unique to the homepage and is not applied to other pages. The shop
 (`/retail`, product pages) keeps its own album margins. The collections, Hayrat,
 Philosophy, the Founder and the rest each have their own setting and
@@ -40,7 +40,7 @@ never with a new hex value.
 | `--album-gold` | `#c9a25e` | Gold on night: text, rules, ornament. Gilt lines on paper. |
 | `--album-gold-deep` | `#7c5f33` | Gold text on paper (labels, numerals); passes AA on paper. |
 | `--album-maroon` | `#6b1a2c` | The house accent on paper: emphasis, hover, the monogram. |
-| `--album-night` | `#0f0a09` | Every dark room and the small cards in the garden. |
+| `--album-night` | `#0f0a09` | Every dark room and the small cards on the paintings. |
 
 Text on night uses `--album-paper`, or `--album-paper` at reduced alpha for
 secondary text (never below 4.5:1).
@@ -127,14 +127,15 @@ placed for its shape. Under it: name, kind and `AED` price, one CTA.
 signature and the links on illuminated paper. It keeps its own ink on pages that swap
 theirs. No picture sits above it: a painting must belong to a scene, never fill a gap.
 
-### The painted garden
+### The homepage paintings
 
-A Mughal garden painted by code (`scripts/painting/`, pictures in `client/public/world/`).
-`HomeWorld` walks a stretch of it with the scroll: the river and the hunt, the
-pavilion at dusk, the marble cheetah. A `WorldCard` is a small night card with the
-album margin down both sides; it says one thing and never covers more than a third of
-the width on a desktop. Reduced motion shows one still per stretch. Change the art by changing the
-scripts, not by retouching the pictures.
+`HomePainting` shows one real Mughal painting edge to edge with one small eight-sided
+night card on it (the Maharajah's lenses are octagons). Between paintings the rooms stand
+on full-width album paper, and the change from one to the other is a clean cut. Only
+real, credited paintings: no 3D scenes, no code-modelled pictures. The painting drifts a
+little with the scroll; the card never moves. Phones get their own tall crop
+(`*-tall.webp`) with the subject above the card. The valley behind the Gun album is the
+one picture still made by `scripts/painting/`.
 
 `AlbumMount` mounts a photograph in the real painted flower margin of a Mughal
 album page. It is the only frame the site uses.
@@ -144,11 +145,15 @@ album page. It is the only frame the site uses.
 - **Hayrat** is a plain gallery wall. Sizes come from Hayrat's catalogue in
   centimetres (`--cm`), so everything hangs at true scale; scrolling walks up to
   ten 7.8 x 6 cm paintings. Never frame, tilt or card these pictures.
-- **Philosophy** is one long night. Every picture is a whole photograph or painting in
-  its own place, graded to the same lamplight and falling softly into the same dark, so no
-  section has an edge. Never cut a figure out and set it on another background, never
-  stack full-screen slides, never use 3D or code-modelled pictures here. A title may pass
-  behind a figure only inside that figure's own photograph. The words never move.
+- **Philosophy** is "turn it over". Mughal jewellers enamelled the hidden back of a jewel
+  as richly as its front. Idea: the best side is the one nobody sees. Signature: a real
+  object, photographed from both sides, turns over as the page scrolls. Motion verb:
+  turn, and nothing else on the page moves. Screenshot: the emerald bracelet across the
+  whole page. Three objects turn: the bracelet, a jade mirror whose glass holds the
+  Masquerade portrait, and Maharajah coming round to its rifle. One sheet of ivory paper
+  from top to footer: no dark sections, no section edges, much empty space, one object
+  at a time. Museum pieces are always captioned as the museum's. With reduced motion both
+  sides show at once.
 - **The Gun album** hangs the museum pieces unframed and Maharajah in album mounts,
   before a pale painted valley. The meadow and the chase stay.
 

@@ -35,20 +35,13 @@ describe("Campaign-led homepage", () => {
     expect(markup).toContain('href="/privacy"');
     expect(markup).toContain('href="/contact"');
   });
-  it("walks the painted garden in three stretches between the rooms", () => {
+  it("sets the rooms between three real paintings, each with one card", () => {
     const markup = render();
-    expect(markup.match(/class="world"/g)).toHaveLength(3);
-    expect(markup.match(/<canvas\b/g)).toHaveLength(3);
+    for (const name of ["hunt", "palace", "terrace"]) expect(markup).toContain(`/home/paintings/${name}.webp`);
+    expect(markup.match(/class="painting-card"/g)).toHaveLength(3);
+    expect(markup).not.toMatch(/<canvas|\/world\//);
     expect(markup).toContain("Kept by emperors.");
     expect(markup).toContain("Diamonds are made in the rough.");
-    media.reduced = true;
-    try {
-      const still = render();
-      expect(still).toContain("Kept by emperors.");
-      expect(still).not.toContain("<canvas");
-    } finally {
-      media.reduced = false;
-    }
   });
   it("has no fitting controls or purchase actions on the homepage", () => {
     const markup = render();

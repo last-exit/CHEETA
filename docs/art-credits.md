@@ -55,18 +55,25 @@ The whole room is dressed from a single object, laid out as its own cover is: co
 | masquerade-parlour/binding-corner.webp | Same binding: a quarter of its central medallion, cut out along the gold rim | https://www.metmuseum.org/art/collection/search/455074 | CC0 (Met Open Access) |
 | masquerade-parlour/binding-pendant.webp | Same binding: its upper pendant medallion, cut out along the gold rim | https://www.metmuseum.org/art/collection/search/455074 | CC0 (Met Open Access) |
 
-## The painted garden
+## The homepage paintings
 
-Everything in `client/public/world/` is original to this site, painted by the code in `scripts/painting/`. Placed inside it: the house's marble cheetah, the hunt animals and flowers credited above, the album margin and frieze credited above, and Hayrat's cotton dhurrie (same permission to confirm as the Hayrat page).
+Files in `client/public/home/paintings/`; `*-tall.webp` is a phone crop of the same painting.
+
+| File | Source | Link | Licence |
+| --- | --- | --- | --- |
+| hunt | The cheetah hunt credited above (Gun Collection page) | as above | as above |
+| palace | *Women bathing before an architectural panorama*, Lucknow, about 1765, The Cleveland Museum of Art 2013.344 (the palace and gardens only) | https://clevelandart.org/art/2013.344 | CC0 |
+| terrace | *A prince celebrating Holi with palace women on a terrace at night*, Farrukhabad, about 1760, The Cleveland Museum of Art 2013.342.a | https://clevelandart.org/art/2013.342.a | CC0 |
+
+`client/public/world/valley.webp`, behind the end of the Gun album, is original to this site (`scripts/painting/`).
 
 ## Philosophy
 
-Files in `client/public/philosophy/collage/`, each graded to one lamplight with its edges falling to dark.
+Files in `client/public/philosophy/turn/`. The studio ground is removed; the objects are not altered.
 
-| File | Source |
-| --- | --- |
-| garden.webp, garden-front.webp | *Prince and Ladies in a Garden* (credited above); the second is its trees alone, so the title stands behind them |
-| rug.webp | Hayrat's cotton dhurrie (same permission to confirm as the Hayrat page) |
-| king.webp, king-front.webp | The house's courtyard still; the second is the figure alone, in the same place |
-| masquerade.webp | The house's Masquerade still |
-| room.webp | A frame of the founder's identity film |
+| File | Source | Link | Licence |
+| --- | --- | --- | --- |
+| bracelet-front, bracelet-back | *Bracelet*, gold, emeralds, diamonds and enamel, Jaipur, 1700s, The Cleveland Museum of Art 1966.516 | https://clevelandart.org/art/1966.516 | CC0 |
+| mirror-flowers, mirror-glass | *Mirror*, jade with gold and enamel inlay, early 1700s, The Cleveland Museum of Art 1989.350. The reflection in the glass is the house's Masquerade still, added for this site and captioned as ours | https://clevelandart.org/art/1989.350 | CC0 |
+| bracelet-shadow, mirror-shadow | Soft shadows made from the outlines above | | |
+| eisa | A frame of the founder's identity film | | the house's own |

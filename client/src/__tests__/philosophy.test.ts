@@ -29,7 +29,11 @@ describe("Philosophy and Founder", () => {
     expect(html).toContain('href="/collection/masquerade"');
     expect(html).toContain('href="/contact"');
     expect(html).toContain('href="/founder"');
-    expect(html).toContain("/philosophy/collage/rug.webp");
+    // Each jewel is a real photograph of both sides.
+    for (const side of ["bracelet-front", "bracelet-back", "mirror-flowers", "mirror-glass"])
+      expect(html).toContain(`/philosophy/turn/${side}.webp`);
+    expect(html).toContain("The Cleveland Museum of Art");
+    expect(html).toContain('href="/hayrat"');
     expect(html).not.toContain("/philosophy/identity-passage.mp4");
     expect(html).not.toContain("/philosophy/eisa-evening-portrait-v3.webp");
     expect(html).not.toMatch(/add to bag|acquire|checkout|AED|—/);

@@ -1,251 +1,338 @@
-/* Philosophy: one long night. Pictures fall into shadow and into each other. */
+/* Philosophy: turn it over. One long sheet of ivory album paper, and on it
+   three real objects, each met from the front and turned by the scroll. */
+.ph,
+.ph-revival .ph-stage {
+  background-color: var(--album-paper);
+  background-image: url("/mughal/zar-afshan.svg"), url("/brand/folio/paper.svg");
+  background-size: 360px 360px, 240px 240px;
+  color: var(--album-ink);
+}
 .ph {
   position: relative;
-  background: var(--album-paper);
 }
-.ph-night {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  background: var(--album-night);
-  color: var(--album-paper);
-}
-/* One gold-flowered velvet hangs behind everything, from top to bottom. */
-.ph-night::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: url("/mughal/velvet-rows.webp") 50% 0 / 460px auto;
-  opacity: 0.2;
-}
-.ph-night :is(h1, h2, p, blockquote) {
+.ph :is(h1, h2, p, blockquote) {
   margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
 }
-.ph-night :is(h1, h2) {
-  font: 400 clamp(44px, 5.6vw, 96px) / 0.98 var(--font-serif);
+.ph h1 {
+  font-size: clamp(42px, 6.3vw, 118px);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+}
+.ph h1 span {
+  display: block;
+}
+.ph h2 {
+  font-size: clamp(40px, 5.2vw, 92px);
+  line-height: 0.98;
   letter-spacing: -0.04em;
   text-wrap: balance;
 }
-.ph-night img {
-  display: block;
-  height: auto;
-}
 .ph-words {
-  position: relative;
   display: grid;
   justify-items: start;
-  gap: 24px;
+  gap: 22px;
 }
-.ph-words :is(p, blockquote) {
-  max-width: 34ch;
-  font: 400 clamp(18px, 1.45vw, 23px) / 1.45 var(--font-serif);
+.ph-words p {
+  max-width: 30ch;
+  font-size: clamp(19px, 1.6vw, 27px);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
   text-wrap: pretty;
 }
-.ph-night .ph-scene {
+.ph-words small {
+  max-width: 48ch;
+  text-wrap: balance;
+  color: var(--album-ink-muted);
+  font: 400 13px / 1.5 var(--font-sans);
+}
+
+/* ---------- An object that turns over ---------- */
+.ph-turn {
+  --turn: 0;
+  position: relative;
+}
+.ph-stage {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100svh;
+  overflow: clip;
+}
+.ph[data-turning] .ph-turn {
+  height: 260svh;
+}
+.ph[data-turning] .ph-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+.ph-lift {
+  --face: max(cos(var(--turn) * 180deg), -1 * cos(var(--turn) * 180deg));
+  position: relative;
+}
+/* The shadow on the paper narrows with the jewel as it turns. */
+.ph-shadow {
+  position: absolute;
+  top: 0;
+  left: -20%;
+  width: 140%;
+  max-width: none;
+  height: auto;
+  opacity: 0.34;
+  transform: translateY(var(--fall)) var(--narrow);
+}
+.ph-jewel {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: perspective(2400px) var(--spin);
+}
+.ph-face {
+  display: block;
+  width: 100%;
+  height: auto;
+  backface-visibility: hidden;
+  transform: translateZ(calc(var(--depth) * 1px));
+}
+.ph-back {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 0;
+  transform: var(--over) translateZ(calc(var(--depth) * 1px));
 }
-
-/* The line stands in the painting's sky, its feet behind the trees. */
-.ph-garden {
-  position: relative;
-  height: max(118svh, 66.7vw);
-}
-.ph-garden h1 {
+/* The metal between the two faces, seen only as it passes edge-on. */
+.ph-edge {
   position: absolute;
-  top: clamp(84px, 6.4vw, 130px);
+  inset: 0;
+  background: var(--shape) 0 0 / 100% 100% no-repeat;
+  filter: brightness(calc(0.72 - var(--z) * var(--z) * 0.035));
+  opacity: clamp(0, (var(--face) - 0.06) * 100, 1);
+  transform: translateZ(calc(var(--z) * var(--depth) * 0.3px));
+}
+/* And its true side, standing square to both faces. */
+.ph-side {
+  position: absolute;
+  background: var(--shape);
+  filter: brightness(0.8);
+  opacity: clamp(0, (0.075 - var(--face)) * 100, 1);
+}
+.ph-bracelet .ph-side {
+  top: calc(50% - var(--depth) * 1px);
   right: 0;
   left: 0;
-  font-size: 11vw;
-  line-height: 0.86;
-  letter-spacing: -0.05em;
-  text-align: center;
+  height: calc(var(--depth) * 2px);
+  background-position: 50% 50%;
+  background-size: 100% calc(var(--depth) * 12px);
+  transform: rotateX(90deg);
 }
-.ph-garden h1 span {
-  display: block;
+.ph-mirror .ph-side {
+  top: 4%;
+  bottom: 6%;
+  left: calc(50% - var(--depth) * 1px);
+  width: calc(var(--depth) * 2px);
+  background-position: 12% 50%;
+  background-size: 600px 100%;
+  border-radius: 999px;
+  transform: rotateY(90deg);
 }
-
-.ph-hayrat {
-  display: grid;
-  grid-template-columns: 7fr 5fr;
-  align-items: center;
-  margin-top: -17vw;
-}
-.ph-hayrat > img {
-  width: 100%;
-}
-.ph-hayrat .ph-words {
-  margin-left: -5vw;
-  padding-right: var(--album-gutter);
+.ph:not([data-turning]) :is(.ph-side, .ph-edge, .ph-shadow) {
+  display: none;
 }
 
-/* The two words stand between the arches, either side of him. */
-.ph-revival {
-  margin-top: -13vw;
-}
-.ph-court {
-  position: relative;
-  height: 56.25vw;
-}
-.ph-court h2 {
+/* The bracelet lies across the whole page. */
+.ph-bracelet .ph-lift {
+  --depth: 8;
+  --fall: -11%;
+  --narrow: scaleY(calc(0.2 + 0.8 * var(--face)));
+  --spin: rotateX(calc(var(--turn) * 180deg));
+  --over: rotateX(180deg);
   position: absolute;
-  top: 15%;
-  right: 3vw;
-  left: 3vw;
-  display: flex;
-  justify-content: space-between;
-  font-size: 11.4vw;
-  line-height: 0.9;
-  letter-spacing: -0.055em;
+  top: 55%;
+  left: 50%;
+  width: max(min(168vw, 246svh), 104vw);
+  translate: -50% -50%;
 }
-.ph-revival .ph-words {
-  grid-template-columns: 1fr 1fr auto;
-  align-items: start;
-  gap: 5vw;
-  margin-top: -5vw;
+.ph-bracelet h1 {
+  position: absolute;
+  top: clamp(96px, 13svh, 150px);
+  left: var(--album-gutter);
+}
+.ph-bracelet .ph-words {
+  position: absolute;
+  right: var(--album-gutter);
+  bottom: clamp(32px, 6svh, 64px);
+  gap: 12px;
+}
+
+.ph-belief {
+  padding: clamp(120px, 20vh, 220px) var(--album-gutter);
+}
+.ph .ph-belief p {
+  max-width: 25ch;
+  margin-left: 40%;
+  font-size: clamp(30px, 3.7vw, 64px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
+
+/* The mirror turns on its handle. */
+.ph-mirror .ph-stage {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 0.78fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 110px);
   padding-inline: var(--album-gutter);
 }
+.ph-mirror .ph-lift {
+  --depth: 11;
+  --fall: -10%;
+  --narrow: scaleX(calc(0.16 + 0.84 * var(--face)));
+  --spin: rotateY(calc(var(--turn) * 180deg));
+  --over: rotateY(180deg);
+  justify-self: center;
+  width: min(100%, 80svh);
+}
 
-.ph-mask {
+/* The Maharajah comes round to the rifle. */
+.ph-revival .ph-stage {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: clamp(84px, 11svh, 120px) var(--album-gutter) clamp(32px, 6svh, 64px);
+}
+.ph-glasses {
   position: relative;
-  margin-top: 2vw;
+  justify-self: center;
+  aspect-ratio: 1280 / 720;
+  height: 100%;
+  scale: 1.32;
+  mix-blend-mode: multiply;
 }
-.ph-mask > img {
-  width: 80vw;
-  margin-left: auto;
-}
-.ph-mask .ph-words {
+.ph-glasses :is(img, canvas) {
   position: absolute;
-  top: 32%;
-  left: var(--album-gutter);
-  max-width: 36vw;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-.ph-mask h2 {
-  font-size: clamp(48px, 8vw, 140px);
-  line-height: 0.9;
+.ph-glasses canvas {
+  opacity: 0;
+}
+.ph-glasses canvas[data-ready] {
+  opacity: 1;
+}
+.ph-glasses:has(canvas[data-ready]) img,
+.ph[data-turning] .ph-glasses-side {
+  visibility: hidden;
+}
+.ph-revival .ph-words {
+  position: relative;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: clamp(24px, 4vw, 72px);
 }
 
 .ph-eisa {
-  margin-top: -13vw;
-  padding-bottom: clamp(90px, 9vw, 150px);
-}
-.ph-eisa > img {
-  width: 100%;
-}
-.ph-eisa .ph-words {
-  grid-template-columns: 7fr 5fr;
-  gap: 6vw;
-  margin-top: -15vw;
-  padding-inline: var(--album-gutter);
-}
-.ph-eisa .ph-words > div {
   display: grid;
-  align-content: start;
-  justify-items: start;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 112px);
+  padding: clamp(100px, 18vh, 200px) var(--album-gutter);
+}
+.ph-eisa blockquote {
+  max-width: 24ch;
+  font-size: clamp(24px, 2.3vw, 38px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.ph-eisa .ph-words p a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 
-/* The lamp comes up on each picture as it arrives. The words stay put. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .ph-hayrat > img,
-    .ph-court,
-    .ph-mask > img,
-    .ph-eisa > img {
-      animation: ph-lamp linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 85%;
-    }
-  }
+/* Standing still, both sides are shown at once. */
+.ph:not([data-turning]) .ph-back {
+  position: relative;
+  transform: none;
 }
-@keyframes ph-lamp {
-  from {
-    opacity: 0.12;
-  }
+.ph:not([data-turning]) .ph-bracelet .ph-stage {
+  min-height: 0;
+  padding: clamp(96px, 13svh, 150px) var(--album-gutter) 48px;
+}
+.ph:not([data-turning]) .ph-bracelet :is(h1, .ph-lift, .ph-words) {
+  position: relative;
+  inset: auto;
+}
+.ph:not([data-turning]) .ph-bracelet .ph-lift {
+  left: 50%;
+  margin-block: 32px;
+  translate: -50% 0;
+}
+.ph:not([data-turning]) .ph-bracelet .ph-words {
+  justify-content: end;
+}
+.ph:not([data-turning]) .ph-mirror .ph-stage {
+  padding-block: 80px;
+}
+.ph:not([data-turning]) .ph-mirror .ph-lift {
+  width: min(100%, 56svh);
+}
+.ph:not([data-turning]) .ph-glasses {
+  display: grid;
+  height: auto;
+  width: min(100%, 860px);
+  aspect-ratio: auto;
+  scale: 1;
+}
+.ph:not([data-turning]) .ph-glasses img {
+  position: static;
+  height: auto;
+  margin-block: -6%;
+}
+.ph:not([data-turning]) .ph-glasses canvas {
+  display: none;
 }
 
-@media (max-aspect-ratio: 9/10) {
-  .ph-garden {
-    height: 100svh;
+@media (max-width: 767px) {
+  .ph[data-turning] .ph-turn {
+    height: 220svh;
   }
-  .ph-garden .ph-scene {
-    object-position: 24% 0;
+  .ph h1 {
+    font-size: 11.2vw;
   }
-  .ph-garden h1 {
-    top: 11svh;
-    font-size: 15.4vw;
-    line-height: 0.9;
+  .ph-bracelet h1 {
+    top: 104px;
+    right: var(--album-gutter);
   }
-  .ph-hayrat {
+  .ph-bracelet .ph-lift {
+    top: 53%;
+    width: 400vw;
+  }
+  .ph .ph-belief p {
+    margin-left: 0;
+  }
+  .ph-bracelet .ph-words {
+    left: var(--album-gutter);
+  }
+  .ph-mirror .ph-stage {
     grid-template-columns: 1fr;
-    margin-top: -22vw;
+    align-content: center;
+    gap: 40px;
   }
-  .ph-hayrat > img {
-    width: 112%;
+  .ph-mirror .ph-lift {
+    width: min(100%, 44svh);
   }
-  .ph-hayrat .ph-words {
-    margin: -22vw 0 0;
-    padding-inline: 24px;
-  }
-  .ph-revival {
-    margin-top: 8vw;
-  }
-  .ph-court {
-    height: 128vw;
-  }
-  .ph-court h2 {
-    top: auto;
-    right: 24px;
-    bottom: 16vw;
-    left: 24px;
-    z-index: 1;
-    gap: 0.2em;
-    justify-content: flex-start;
-    font-size: 14.4vw;
+  .ph-glasses {
+    align-self: center;
+    width: 100%;
+    height: auto;
+    scale: 1.24;
   }
   .ph-revival .ph-words {
     grid-template-columns: 1fr;
-    gap: 18px;
-    margin-top: -14vw;
-    padding-inline: 24px;
-  }
-  .ph-mask {
-    margin-top: 10vw;
-  }
-  .ph-mask > img {
-    width: 100%;
-    height: 118vw;
-    object-fit: cover;
-    object-position: 58% 0;
-  }
-  .ph-mask .ph-words {
-    position: relative;
-    top: auto;
-    left: auto;
-    max-width: none;
-    margin-top: -20vw;
-    padding-inline: 24px;
-  }
-  .ph-mask h2 {
-    font-size: 15vw;
+    gap: 14px;
   }
   .ph-eisa {
-    margin-top: 6vw;
-  }
-  .ph-eisa > img {
-    height: 118vw;
-    object-fit: cover;
-    object-position: 36% 0;
-  }
-  .ph-eisa .ph-words {
     grid-template-columns: 1fr;
-    gap: 24px;
-    margin-top: -32vw;
-    padding-inline: 24px;
   }
 }
