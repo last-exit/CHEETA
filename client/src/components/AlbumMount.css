@@ -1,0 +1,42 @@
+.album-mount {
+  --mount: clamp(38px, 5vw, 84px);
+  position: relative;
+  padding: var(--mount);
+  filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--album-ink) 34%, transparent));
+}
+.album-mount-margin {
+  position: absolute;
+  background: url("/mughal/album-margin-top.webp") 50% 50% / auto 100% repeat-x;
+}
+.album-mount-margin:is([data-side="top"], [data-side="bottom"]) {
+  right: 0;
+  left: 0;
+  height: var(--mount);
+}
+.album-mount-margin[data-side="top"] {
+  top: 0;
+}
+.album-mount-margin[data-side="bottom"] {
+  bottom: 0;
+}
+.album-mount-margin:is([data-side="left"], [data-side="right"]) {
+  top: calc(var(--mount) - 1px);
+  bottom: calc(var(--mount) - 1px);
+  width: var(--mount);
+  background: url("/mughal/album-margin-side.webp") 0 0 / 100% auto repeat-y;
+}
+.album-mount-margin[data-side="left"] {
+  left: 0;
+}
+.album-mount-margin[data-side="right"] {
+  right: 0;
+  transform: scaleX(-1);
+}
+.album-mount-picture {
+  position: relative;
+}
+.album-mount-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

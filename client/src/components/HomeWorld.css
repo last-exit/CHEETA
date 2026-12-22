@@ -1,0 +1,138 @@
+/* The painted garden. The stage holds still while the walk goes by; the cards
+   are ordinary page content, each held at the middle for the length of its stop. */
+.world {
+  position: relative;
+  background: var(--album-night);
+  color: var(--album-paper);
+}
+.world-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+.world-stage :is(img, canvas) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.world-stage canvas {
+  opacity: 0;
+}
+.world-stage canvas[data-ready] {
+  opacity: 1;
+}
+.world-walk {
+  position: relative;
+  margin-top: -40svh;
+  padding-bottom: 70svh;
+}
+.world-stop {
+  height: 150svh;
+}
+.world-stop + .world-stop {
+  margin-top: 60svh;
+}
+.world-card {
+  --edge: 34px;
+  position: sticky;
+  top: 50svh;
+  translate: 0 -50%;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  box-sizing: border-box;
+  width: min(372px, calc(100vw - 48px));
+  margin-inline: auto;
+  padding: 34px calc(var(--edge) + 22px) 30px;
+  overflow: clip;
+  border-radius: 6px;
+  background: var(--album-night);
+  text-align: center;
+}
+/* The painted margin of an album page, down both sides. */
+.world-card::before,
+.world-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--edge);
+  background: url("/mughal/album-margin-side.webp") 50% 0 / 100% auto repeat-y;
+}
+.world-card::after {
+  right: 0;
+  left: auto;
+  transform: scaleX(-1);
+}
+.world-card :is(h2, p) {
+  margin: 0;
+}
+.world-card h2 {
+  font: 400 clamp(36px, 3vw, 44px) / 0.98 var(--font-serif);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.world-card p {
+  color: color-mix(in srgb, var(--album-paper) 84%, transparent);
+  font: 400 15px / 1.55 var(--font-sans);
+  text-wrap: pretty;
+}
+.world-card-picture {
+  width: calc(100% + 44px);
+  margin-top: -34px;
+}
+.world-card-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.world[data-still] .world-walk {
+  padding-bottom: 50svh;
+}
+.world[data-still] .world-stop {
+  height: 90svh;
+}
+/* With one still per stretch, the small cards stand clear of its subject. */
+.world[data-still] .world-card:not(:has(.world-card-picture)) {
+  top: 22svh;
+}
+@media (max-width: 767px) {
+  .world-card {
+    --edge: 26px;
+    width: min(330px, calc(100vw - 56px));
+    padding: 28px calc(var(--edge) + 18px) 24px;
+  }
+  .world-card-picture {
+    width: calc(100% + 36px);
+    margin-top: -28px;
+  }
+}
+/* The leap itself, from the middle of the Akbarnama page. */
+.world-card-picture {
+  position: relative;
+  overflow: hidden;
+}
+.world-card-picture:has(.home-akbar) {
+  aspect-ratio: 460 / 370;
+}
+.world-card-picture .home-akbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 174.8%;
+  max-width: none;
+  margin: -102.6% 0 0 -37.4%;
+}
+.world-card .world-crest {
+  --crest: 150px;
+}
+.world-card p.world-card-line {
+  color: var(--album-paper);
+  font: 400 22px / 1.3 var(--font-serif);
+  letter-spacing: -0.012em;
+}

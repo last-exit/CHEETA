@@ -297,7 +297,6 @@
   bottom: 0;
   width: var(--margin-w);
   background: url("/mughal/album-margin-side.webp") 50% 0 / cover no-repeat;
-  box-shadow: inset -1px 0 0 color-mix(in srgb, color-mix(in srgb, var(--album-gold) 70%, var(--album-gold-deep)) 60%, transparent);
 }
 .home-retail::before {
   left: 0;
@@ -349,9 +348,7 @@
   font: 400 15px / 1.7 var(--font-sans);
 }
 .home-retail-all {
-  padding-bottom: 4px;
-  border-bottom: 1px solid currentColor;
-  color: var(--panel-ink);
+  color: var(--album-maroon);
   font: 400 20px / 1.2 var(--font-serif);
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -448,139 +445,8 @@
   text-align: center;
 }
 
-/* ---------- The finale: the house's guardian, lit in a velvet room ---------- */
-.home-house {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  justify-items: center;
-  gap: clamp(28px, 3.4vw, 48px);
-  padding: clamp(120px, 12vw, 180px) var(--album-gutter) clamp(110px, 11vw, 160px);
-  color: var(--panel-ivory);
-  text-align: center;
-  /* A single light falls from above onto the sculpture; the velvet walls
-     fall away into shadow around it. */
-  background:
-    radial-gradient(46% 42% at 50% 58%, color-mix(in srgb, color-mix(in srgb, var(--album-paper) 55%, var(--album-gold)) 16%, transparent), transparent 72%),
-    radial-gradient(90% 70% at 50% 40%, transparent 30%, color-mix(in srgb, var(--album-night) 70%, transparent)),
-    linear-gradient(color-mix(in srgb, var(--album-night) 84%, transparent), color-mix(in srgb, var(--album-night) 92%, transparent)),
-    url("/mughal/velvet-rows.webp") 50% 0 / max(100%, 900px) auto repeat-y;
-  background-color: var(--album-night);
-}
-.finale-line {
-  max-width: 16ch;
-  margin: 0;
-  color: var(--album-paper);
-  font: 400 clamp(46px, 5.6vw, 88px) / 1 var(--font-serif);
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
-.finale-line .finale-end {
-  }
-.finale-cheetah {
-  --alcove-rise: clamp(150px, 15vw, 230px);
-  position: relative;
-  width: min(880px, 92%);
-  margin: calc(var(--alcove-rise) + 64px) 0 0;
-}
-/* The alcove sits behind the statue, its foot at the top of the console. */
-.finale-alcove {
-  --alcove-w: 66%;
-  position: absolute;
-  left: 50%;
-  bottom: 37%;
-  width: var(--alcove-w);
-  translate: -50% 0;
-  height: calc(67% + var(--alcove-rise));
-  overflow: visible;
-  pointer-events: none;
-}
-.finale-alcove {
-  z-index: 0;
-  overflow: visible;
-  /* The carved alcove throws a soft shadow onto the velvet around it. */
-  filter: drop-shadow(0 10px 18px color-mix(in srgb, var(--album-night) 55%, transparent));
-}
-.finale-alcove-finial {
-  position: absolute;
-  left: 50%;
-  top: calc(-1 * var(--alcove-rise) - 4% - 9px);
-  z-index: 1;
-  width: 14px;
-  height: 30px;
-  translate: -50% 0;
-  fill: var(--album-gold);
-}
-.finale-statue {
-  position: relative;
-  z-index: 2;
-  display: block;
-  /* The console throws its shadow down the back of the alcove and the wall. */
-  filter: drop-shadow(0 34px 26px color-mix(in srgb, var(--album-night) 62%, transparent)) drop-shadow(0 6px 6px color-mix(in srgb, var(--album-night) 40%, transparent));
-}
-.finale-statue img {
-  display: block;
-  width: 100%;
-  height: auto;
-  /* Warmed and dimmed to the candle-light of the room, not a studio. */
-  filter: brightness(0.86) sepia(0.14) saturate(0.95) contrast(1.06);
-}
-.finale-statue-shade {
-  position: absolute;
-  inset: 0;
-  -webkit-mask: url("/philosophy/ivory-cheetah-v2-1000.webp") 0 0 / 100% 100% no-repeat;
-  mask: url("/philosophy/ivory-cheetah-v2-1000.webp") 0 0 / 100% 100% no-repeat;
-  background:
-    radial-gradient(60% 70% at 52% 18%, transparent 40%, color-mix(in srgb, var(--album-night) 35%, transparent) 100%),
-    linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--album-paper) 30%, var(--album-gold)) 8%, transparent) 0%, transparent 40%, color-mix(in srgb, var(--album-night) 18%, transparent) 62%, color-mix(in srgb, var(--album-night) 55%, transparent) 100%);
-  pointer-events: none;
-}
-@media (max-width: 767px) {
-  .home-house {
-    padding-block: 88px 64px;
-  }
-  .finale-line {
-    font-size: clamp(36px, 10.4vw, 46px);
-  }
-  .finale-cheetah {
-    width: 100%;
-  }
-  .finale-alcove-finial {
-    top: calc(-1 * var(--alcove-rise) - 4% - 20px);
-  }
-}
-
-/* The house seal: the CJ struck in gold foil inside a foil ring. */
-.home-house-seal {
-  position: relative;
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  /* The seal breathes a faint gold light, slowly, like something alive in the dark. */
-  animation: seal-breathe 6s ease-in-out infinite;
-  --foil: linear-gradient(115deg, var(--album-gold-deep), var(--album-gold) 20%, color-mix(in srgb, var(--album-paper) 45%, var(--album-gold)) 34%, var(--album-gold) 50%, color-mix(in srgb, var(--album-paper) 25%, var(--album-gold)) 66%, color-mix(in srgb, var(--album-gold) 30%, var(--album-gold-deep)) 84%, var(--album-gold));
-}
-.home-house-seal::before,
-.home-house-seal::after {
-  content: "";
-  position: absolute;
-  background: var(--foil);
-}
-.home-house-seal::before {
-  inset: 0;
-  border-radius: 50%;
-  -webkit-mask: radial-gradient(circle, transparent 35px, var(--album-night) 35.5px 37.5px, transparent 38px);
-  mask: radial-gradient(circle, transparent 35px, var(--album-night) 35.5px 37.5px, transparent 38px);
-}
-.home-house-seal::after {
-  inset: 13px;
-  -webkit-mask: url("/brand/cheeta-cj-transparent.png") center / contain no-repeat;
-  mask: url("/brand/cheeta-cj-transparent.png") center / contain no-repeat;
-}
-
 @media (hover: hover) {
-  .home-masquerade .panel-button:hover,
-  .home-house .panel-button:hover {
+  .home-masquerade .panel-button:hover {
     background-color: var(--panel-ivory);
     color: var(--album-night);
   }
@@ -594,15 +460,6 @@
   .home-retail-piece:hover .home-retail-discover::after {
     transform: scaleX(1);
   }
-}
-
-@media (max-width: 1023px) {
-  .home-house-inner {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-  }
-
 }
 
 @media (max-width: 767px) {
@@ -707,8 +564,7 @@
   .home-retail-note {
     font-size: 13px;
   }
-  .home-masquerade-after,
-  .home-house-inner {
+  .home-masquerade-after {
     padding-block-end: 80px;
   }
 }
@@ -718,9 +574,6 @@
   50% { box-shadow: 0 0 46px 6px color-mix(in srgb, var(--album-gold) 22%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .home-house-seal {
-    animation: none;
-  }
   .home-art-direction *,
   .home-art-direction *::before,
   .home-art-direction *::after {
@@ -733,20 +586,13 @@
   position: relative;
   /* The sheet runs straight on from the film above and into the close below. */
   padding-block: 0;
-  background: var(--album-night) url("/mughal/garden.webp") 50% 0 / cover no-repeat fixed;
+  background: var(--album-night) url("/world/1440/050.webp") 50% 0 / cover no-repeat fixed;
 }
 @media (max-width: 767px) {
-  /* A phone shows only a sliver of the garden, so it gets the small copy. */
+  /* On a phone the sheet is the whole width: no garden shows. */
   .home-sheet-stage {
-    background-image: url("/mughal/garden-900.webp");
+    background-image: none;
   }
-}
-.home-sheet-stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(color-mix(in srgb, var(--album-night) 50%, transparent), color-mix(in srgb, var(--album-night) 36%, transparent) 30%, color-mix(in srgb, var(--album-night) 55%, transparent));
-  pointer-events: none;
 }
 .home-sheet-gutter {
   position: absolute;
@@ -799,97 +645,6 @@
   }
 }
 
-/* ---------- The cheetah: the house's namesake in the art of the court ---------- */
-.home-cheetahs {
-  position: relative;
-  padding-block: clamp(96px, 10vw, 150px) clamp(120px, 12vw, 180px);
-}
-.home-cheetahs-inner {
-  display: grid;
-  grid-template-columns: auto minmax(0, 30rem);
-  align-items: center;
-  justify-content: center;
-  gap: clamp(48px, 7vw, 112px);
-  width: min(var(--album-content), calc(100% - 2 * var(--album-gutter)));
-  margin-inline: auto;
-}
-.home-cheetahs-folio {
-  margin: 0;
-  padding: 20px;
-}
-.home-cheetahs-folio .folio-mount {
-  display: block;
-}
-.home-cheetahs-folio img {
-  display: block;
-  width: auto;
-  height: min(72svh, 620px);
-  aspect-ratio: 804 / 1262;
-}
-/* A museum label: set in the house serif and centred under the page. */
-.home-cheetahs-folio figcaption {
-  margin-top: clamp(18px, 1.8vw, 26px);
-  color: var(--album-ink-muted);
-  font: 400 clamp(16px, 1.25vw, 18px) / 1.4 var(--font-serif);
-  letter-spacing: -0.01em;
-  text-align: center;
-}
-.home-cheetahs-text {
-  display: grid;
-  justify-items: start;
-  gap: 22px;
-  color: var(--panel-ink);
-}
-.home-cheetahs-ornament {
-  width: min(200px, 52vw);
-  margin: 0 0 4px;
-}
-.home-cheetahs .panel-kicker {
-  color: var(--album-gold-deep);
-}
-.home-cheetahs .panel-title {
-  max-width: 13ch;
-  text-align: left;
-}
-.home-cheetahs-copy {
-  max-width: 40ch;
-  margin: 0;
-  text-wrap: pretty;
-  color: color-mix(in srgb, var(--album-ink) 30%, var(--album-ink-muted));
-  font: 400 16px / 1.75 var(--font-sans);
-}
-.home-cheetahs-link {
-  padding-bottom: 3px;
-  border-bottom: 1px solid currentColor;
-  color: var(--album-maroon);
-  font: 400 20px / 1.2 var(--font-serif);
-  text-decoration: none;
-}
-.home-cheetahs-bed {
-  --bed-inset: 2%;
-}
-@media (max-width: 1023px) {
-  .home-cheetahs-inner {
-    grid-template-columns: 1fr;
-    justify-items: center;
-  }
-  .home-cheetahs-folio img {
-    width: min(100%, 340px);
-    height: auto;
-  }
-}
-@media (max-width: 767px) {
-  .home-cheetahs {
-    padding-block: 72px 112px;
-  }
-  .home-cheetahs-inner {
-    gap: 40px;
-  }
-  .home-cheetahs-folio {
-    padding: 14px;
-  }
-}
-
 /* The rosette vine over each room's name. */
 .room-ornament {
   width: min(200px, 52vw);
@@ -897,11 +652,6 @@
 }
 .room-ornament-dark {
   color: var(--album-gold);
-}
-
-.home-cheetahs-crest {
-  --crest: clamp(140px, 13vw, 190px);
-  margin-bottom: 6px;
 }
 
 /* ---------- The homepage type scale ----------
@@ -912,17 +662,12 @@
   --home-section-head: clamp(30px, 3.1vw, 48px);
 }
 .home-art-direction .home-gun-heading h2,
-.home-art-direction .home-retail-head .panel-title,
-.home-art-direction .home-cheetahs .panel-title,
-.home-art-direction .finale-line {
+.home-art-direction .home-retail-head .panel-title {
   font-size: var(--home-section-head);
   line-height: 1.08;
   letter-spacing: -0.02em;
 }
 .home-art-direction .home-retail-head .panel-title {
-  max-width: 16ch;
-}
-.home-art-direction .home-cheetahs .panel-title {
   max-width: 16ch;
 }
 @media (max-width: 767px) {
@@ -987,11 +732,6 @@
   }
 }
 
-/* The cheetah keeps its embroidered look on its own, without the vine. */
-.home-cheetahs-crest .cheetah-crest-vine {
-  display: none;
-}
-
 /* ---------- Flowers: every album page ends in a bed of painted plants ----------
    The Gun page, the Treasury (between its painted margins) and the cheetah
    folio each close with flowers growing up from their foot, at one size, each
@@ -1001,9 +741,6 @@
   --bed: clamp(58px, 5.4vw, 86px);
 }
 .home-gun-bed {
-  --bed-inset: 2.5%;
-}
-.home-cheetahs-bed {
   --bed-inset: 2.5%;
 }
 .home-retail-bed {
@@ -1028,50 +765,6 @@
   /* No painted side margins on a phone, so the bed reaches the edges. */
   .home-retail-bed {
     --bed-inset: 3%;
-  }
-}
-
-/* ---------- The close: "Diamonds are made in the rough." ----------
-   The second statement of the page, set at the same size as the Masquerade
-   line so the two bookend the house; its turn in gold, and one diamond
-   catching the light at the end of it. */
-.home-art-direction .finale-line {
-  max-width: 13ch;
-  font-size: clamp(42px, 5.6vw, 88px);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-}
-.finale-line .finale-end {
-  position: relative;
-  color: color-mix(in srgb, var(--album-paper) 10%, var(--album-gold));
-}
-.finale-glint {
-  position: absolute;
-  top: -0.12em;
-  right: -0.5em;
-  width: 0.42em;
-  height: 0.42em;
-  fill: color-mix(in srgb, var(--album-paper) 75%, var(--album-gold));
-  filter: drop-shadow(0 0 6px color-mix(in srgb, color-mix(in srgb, var(--album-paper) 75%, var(--album-gold)) 65%, transparent));
-  opacity: 0;
-  transform: scale(0.3) rotate(0deg);
-  animation: finale-glint 7s cubic-bezier(0.22, 1, 0.36, 1) 1.5s infinite;
-}
-@keyframes finale-glint {
-  0%, 78% { opacity: 0; transform: scale(0.3) rotate(0deg); }
-  86% { opacity: 1; transform: scale(1) rotate(45deg); }
-  96%, 100% { opacity: 0; transform: scale(0.4) rotate(90deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .finale-glint {
-    animation: none;
-    opacity: 0.85;
-    transform: scale(0.7);
-  }
-}
-@media (max-width: 767px) {
-  .home-art-direction .finale-line {
-    font-size: clamp(36px, 10.4vw, 46px);
   }
 }
 

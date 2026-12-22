@@ -34,7 +34,21 @@
   position: absolute;
   inset: 0;
   background: url("/gun/ornament/illumination.webp") 0 0 / auto 320px repeat;
-  opacity: 0.3;
+  opacity: 0.45;
+}
+/* The painted valley the album is carried through, pale as a wash. */
+.lin-valley {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  width: auto;
+  max-width: none;
+  height: 74svh;
+  opacity: 0.27;
+  -webkit-mask-image: linear-gradient(transparent, var(--album-ink) 46%);
+  mask-image: linear-gradient(transparent, var(--album-ink) 46%);
+  will-change: transform;
 }
 
 /* ---------- The album, travelling left ---------- */
@@ -185,10 +199,9 @@
   justify-self: center;
   align-self: center;
 }
-.lin-still > img {
-  display: block;
-  width: 100%;
-  height: auto;
+/* Mounted in the painted flower margin of a Mughal album page. */
+.lin-still .album-mount {
+  --mount: calc(var(--h) * 0.052);
 }
 /* ---------- The plate layouts ---------- */
 /* Portrait: the long gun laid across the whole plate, the line, the still life. */
@@ -294,11 +307,10 @@
   gap: 1px;
   min-width: 0;
   margin: 0;
-  padding-top: 9px;
-  border-top: 1px solid var(--rule);
+  padding-top: 4px;
   font: 400 12.5px / 1.45 var(--font-sans);
   /* A shade darker than the house's muted ink: small type on patterned paper. */
-  color: color-mix(in srgb, var(--album-ink-muted) 65%, var(--album-ink));
+  color: var(--album-ink);
 }
 .lin-plaque-title {
   font: 400 15.5px / 1.25 var(--font-serif);
@@ -317,7 +329,7 @@
   align-items: center;
   min-height: 26px;
   font: 400 14px / 1 var(--font-serif);
-  color: var(--album-gold-deep);
+  color: var(--album-maroon);
   text-decoration: none;
   background: linear-gradient(var(--album-gold), var(--album-gold)) 0 calc(100% - 5px) / 0 1px no-repeat;
   transition: background-size 420ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -392,27 +404,6 @@
 .lin-animal-buck { height: 6.4svh; }
 .lin-animal-does { height: 8.6svh; }
 
-/* A thin gold rule draws along the bottom as the album turns. */
-.lin-stage::after,
-.lin-progress {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 5;
-  height: 2px;
-}
-.lin-stage::after {
-  background: color-mix(in srgb, var(--album-gold) 28%, transparent);
-}
-.lin-progress {
-  z-index: 6;
-  background: var(--album-gold);
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-}
-
 /* ---------- Without travel (reduced motion, phones): the plates stack ---------- */
 .lin:not([data-travel]) .lin-stage {
   position: relative;
@@ -425,10 +416,6 @@
   flex-direction: column;
   align-items: center;
   padding-top: 96px;
-}
-.lin:not([data-travel]) .lin-progress,
-.lin:not([data-travel]) .lin-stage::after {
-  display: none;
 }
 .lin:not([data-travel]) .lin-gutter {
   width: 100%;

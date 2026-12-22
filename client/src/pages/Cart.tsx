@@ -1,7 +1,7 @@
 import NumberFlow from "@number-flow/react";
 import { ArrowLeft, Minus, Plus, Trash2 } from "lucide-react";
 import { Link } from "wouter";
-import { InformationFooter } from "@/components/HouseFooter";
+import { HouseFooter } from "@/components/HouseFooter";
 import { collectionHeading } from "@/lib/collectionPresentation";
 import CheetahBar from "@/components/CheetahBar";
 import HeaderWordmark from "@/components/HeaderWordmark";
@@ -183,7 +183,7 @@ export default function Cart() {
           </div>
         )}
       </div>
-      <InformationFooter />
+      <HouseFooter />
     </main>
   );
 }

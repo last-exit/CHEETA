@@ -205,7 +205,6 @@
   z-index: 1;
   isolation: isolate;
   background: url("/brand/folio/paper.svg"), var(--album-paper);
-  border-top: 1px solid color-mix(in srgb, var(--album-gold) 60%, transparent);
 }
 .gun-next::before {
   content: "";

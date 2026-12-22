@@ -3,7 +3,7 @@ import { Link, Redirect, useParams } from "wouter";
 import { useHistoryState } from "wouter/use-browser-location";
 import CheetahBar from "@/components/CheetahBar";
 import HeaderWordmark from "@/components/HeaderWordmark";
-import { InformationFooter } from "@/components/HouseFooter";
+import { HouseFooter } from "@/components/HouseFooter";
 import RetailInspection from "@/components/RetailInspection";
 import { useCart } from "@/contexts/CartContext";
 import { useBagConfirmation } from "@/hooks/useBagConfirmation";
@@ -123,7 +123,7 @@ function RetailProduct({ product }: { product: ProductItem }) {
         )}
       </div>
       </div>
-      <InformationFooter />
+      <HouseFooter />
     </main>
   );
 }

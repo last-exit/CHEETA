@@ -63,19 +63,6 @@
   transition: color 200ms var(--ease-editorial);
 }
 
-.maharajah-reference-choices button::after {
-  content: "";
-  position: absolute;
-  bottom: 4px;
-  left: 50%;
-  width: 14px;
-  height: 1px;
-  background: var(--album-maroon);
-  transform: translateX(-50%) scaleX(0);
-  transition: transform 240ms var(--ease-editorial);
-  pointer-events: none;
-}
-
 .maharajah-reference-choices button:hover {
   color: var(--album-ink);
 }

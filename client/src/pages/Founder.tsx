@@ -4,7 +4,7 @@ import { Volume2, VolumeX } from "lucide-react";
 import { Link } from "wouter";
 import CheetahBar from "@/components/CheetahBar";
 import HeaderWordmark from "@/components/HeaderWordmark";
-import { InformationFooter } from "@/components/HouseFooter";
+import { HouseFooter } from "@/components/HouseFooter";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { readBrandAnchors } from "@/lib/brandChrome";
 import "./Founder.css";
@@ -257,7 +257,7 @@ export default function Founder() {
           </Link>
         </section>
       </article>
-      <InformationFooter />
+      <HouseFooter />
     </main>
   );
 }

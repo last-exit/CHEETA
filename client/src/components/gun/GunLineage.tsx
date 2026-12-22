@@ -3,6 +3,7 @@ import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { CREDIT, CUT, FOLIOS, LINEAGE, MEADOW_ANIMALS, STILL_SIZE, STILLS, labelLine } from "@/lib/gunLineage";
 import { placeholder } from "@/lib/placeholders";
 import { responsiveImage } from "@/lib/responsiveImage";
+import AlbumMount from "@/components/AlbumMount";
 import GoldVine from "./GoldVine";
 import Meadow, { Gutter, meadowItems } from "./Meadow";
 import { breeze, riseLines, SETTLE, useGunMotion } from "./gunMotion";
@@ -37,7 +38,8 @@ function Maharajah({ folio }: { folio: Folio }) {
   if ("still" in folio) {
     const still = STILLS[folio.still];
     return (
-      <span className="lin-maharajah lin-still" data-product>
+      <div className="lin-maharajah lin-still" data-product>
+      <AlbumMount>
         <img
           {...responsiveImage(still.src, "(max-width: 767px) 80vw, 40vh")}
           style={placeholder(still.src)}
@@ -47,14 +49,17 @@ function Maharajah({ folio }: { folio: Folio }) {
           loading="lazy"
           decoding="async"
         />
-      </span>
+      </AlbumMount>
+      </div>
     );
   }
   const image = "film" in folio ? folio.film : folio.portrait;
   return (
-    <span className="lin-maharajah lin-still" data-product>
+    <div className="lin-maharajah lin-still" data-product>
+      <AlbumMount>
       <img {...responsiveImage(image.src, "40vh")} alt={image.alt} width={image.width} height={image.height} style={placeholder(image.src)} loading="lazy" decoding="async" />
-    </span>
+    </AlbumMount>
+      </div>
   );
 }
 
@@ -138,7 +143,7 @@ export default function GunLineage() {
     const track = el.querySelector<HTMLElement>(".lin-track")!;
     const meadowBack = el.querySelector<HTMLElement>(".lin-meadow-back")!;
     const meadowFront = el.querySelector<HTMLElement>(".lin-meadow-front")!;
-    const rule = el.querySelector<HTMLElement>(".lin-progress")!;
+    const valley = el.querySelector<HTMLElement>(".lin-valley")!;
     const animals = Array.from(el.querySelectorAll<HTMLElement>("[data-animal]"));
     const plates = Array.from(el.querySelectorAll<HTMLElement>(".lin-folio")).map(folio => ({
       folio,
@@ -166,7 +171,7 @@ export default function GunLineage() {
       track.style.transform = `translate3d(${-x}px, 0, 0)`;
       meadowBack.style.transform = `translate3d(${-x * 1.12}px, 0, 0)`;
       meadowFront.style.transform = `translate3d(${-x * 1.24}px, 0, 0)`;
-      rule.style.transform = `scaleX(${p})`;
+      valley.style.transform = `translate3d(${-p * Math.max(0, valley.offsetWidth - vw)}px, 0, 0)`;
       // Each plate as it passes: its treasure sits a little forward of the
       // page and Maharajah a little behind it; its line rises from behind its
       // edge as the plate comes to the middle of the screen.
@@ -263,6 +268,7 @@ export default function GunLineage() {
     <section ref={root} className="lin" data-chrome="paper" aria-labelledby="lin-title" data-scroll="pin" data-travel={travel || undefined}>
       <div className="lin-stage">
         <div className="lin-room" aria-hidden="true" />
+        <img className="lin-valley" src="/world/valley.webp" width="3000" height="1000" alt="" loading="lazy" decoding="async" />
         <Meadow items={back} className="lin-meadow-back" />
         <div className="lin-chase" aria-hidden="true">
           {(["cheetah", "buck", "does"] as const).map(name => (
@@ -301,7 +307,6 @@ export default function GunLineage() {
           </div>
         </div>
         <Meadow items={front} className="lin-meadow-front" />
-        <span className="lin-progress" aria-hidden="true" />
       </div>
     </section>
   );

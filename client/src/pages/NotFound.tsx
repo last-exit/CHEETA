@@ -3,7 +3,7 @@ import Ornament from "@/components/Ornament";
 import ArchNiche from "@/components/ArchNiche";
 import CheetahBar from "@/components/CheetahBar";
 import HeaderWordmark from "@/components/HeaderWordmark";
-import { InformationFooter } from "@/components/HouseFooter";
+import { HouseFooter } from "@/components/HouseFooter";
 import "./NotFound.css";
 
 /**
@@ -32,7 +32,7 @@ export default function NotFound() {
         <span className="house-flicker" aria-hidden="true" />
         <span className="house-vignette" aria-hidden="true" />
       </section>
-      <InformationFooter lace={false} />
+      <HouseFooter />
     </main>
   );
 }

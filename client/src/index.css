@@ -106,6 +106,9 @@
   --album-paper: #f7f2e9;
   --album-ink: #2a241d;
   --album-ink-muted: #6a635d;
+  /* The same two inks, for the shared footer on pages that swap their own. */
+  --house-ink: var(--album-ink);
+  --house-ink-muted: var(--album-ink-muted);
   --album-gold: #c9a25e;
   --album-gold-deep: #7c5f33;
   --album-maroon: #6b1a2c;

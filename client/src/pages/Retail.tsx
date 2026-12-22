@@ -4,7 +4,7 @@ import { Link, useSearchParams } from "wouter";
 import Lace from "@/components/Lace";
 import CheetahBar from "@/components/CheetahBar";
 import HeaderWordmark from "@/components/HeaderWordmark";
-import { InformationFooter } from "@/components/HouseFooter";
+import { HouseFooter } from "@/components/HouseFooter";
 import { useCart } from "@/contexts/CartContext";
 import { useBagConfirmation } from "@/hooks/useBagConfirmation";
 import { playVaultAcquisition } from "@/lib/soundEffects";
@@ -142,7 +142,7 @@ export default function Retail() {
         </section>
       </div>
       </div>
-      <InformationFooter />
+      <HouseFooter />
     </main>
   );
 }

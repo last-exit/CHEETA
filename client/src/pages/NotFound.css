@@ -53,8 +53,6 @@
 .not-found-text h1 em {
 }
 .not-found-return {
-  padding-bottom: 4px;
-  border-bottom: 1px solid currentColor;
   color: color-mix(in srgb, var(--album-paper) 86%, transparent);
   font: 400 20px / 1.2 var(--font-serif);
   text-decoration: none;

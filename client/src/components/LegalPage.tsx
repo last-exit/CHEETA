@@ -5,7 +5,7 @@
  */
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { InformationFooter } from "@/components/HouseFooter";
+import { HouseFooter } from "@/components/HouseFooter";
 import { collectionHeading } from "@/lib/collectionPresentation";
 import CheetahBar from "@/components/CheetahBar";
 import HeaderWordmark from "@/components/HeaderWordmark";
@@ -77,7 +77,7 @@ export default function LegalPage({
           </Link>
         </div>
       </article>
-      <InformationFooter />
+      <HouseFooter />
     </main>
   );
 }

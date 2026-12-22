@@ -1,6 +1,4 @@
 import { Link } from "wouter";
-import FlowerBed from "./FlowerBed";
-import Lace from "./Lace";
 import CheetahCrest from "./CheetahCrest";
 import { CHEETA_PHONE_DISPLAY, CHEETA_PHONE_HREF } from "@/lib/cheetaContact";
 
@@ -42,47 +40,25 @@ export function InformationLinks() {
   );
 }
 
-/** The short close of the plain pages: on their own paper, no bed, no crest. */
-export function InformationFooter({ lace = true, tone = lace ? "paper" : undefined }: { lace?: boolean; tone?: "paper" }) {
-  return <HouseFooter compact lace={false} tone={tone} />;
-}
-
 /**
- * The close of every page: the house cheetah on its vine, the signature,
- * the house's rooms in three columns with the showroom beside them, and the
- * legal line, on near-black.
+ * The one close, the same on every page: the painted garden across the full
+ * width, then the house cheetah on its vine, the signature, the house's rooms
+ * and the showroom, on illuminated album paper.
  */
-export function HouseFooter({
-  compact = false,
-  lace = true,
-  tone,
-}: {
-  /** "paper" closes the page in the album's paper instead of near-black. */
-  tone?: "paper";
-  /** The paper's lace edge and a fallen rose over the join; off after a dark room. */
-  lace?: boolean;
-  /** Kept for existing callers; the footer is always the dark close now. */
-  inverse?: boolean;
-  compact?: boolean;
-}) {
+export function HouseFooter({ garden = true }: { /** Off only where the page already ends in the painted garden. */ garden?: boolean }) {
   return (
-    <footer
-      className={compact ? "house-footer information-footer" : "house-footer"}
-      data-lace={lace}
-      data-tone={tone}
-      data-chrome={tone === "paper" ? "paper" : undefined}
-    >
-      {lace && (
-        <>
-          <Lace hang="down" />
-          <FlowerBed place="above" />
-        </>
+    <footer className="house-footer" data-chrome="paper">
+      {garden && (
+        <picture className="house-footer-garden">
+          <source media="(max-width: 767px)" srcSet="/world/meadow-tall.webp" width="900" height="620" />
+          <img src="/world/meadow.webp" width="2400" height="640" alt="" loading="lazy" decoding="async" />
+        </picture>
       )}
       <div className="house-container house-footer-inner">
-        {!compact && <CheetahCrest />}
+        <CheetahCrest />
         <Link href="/" className="house-footer-signature" aria-label="Cheeta Jewels home">
           <img
-            src={tone === "paper" ? "/brand/icon-livin-black.png" : "/brand/icon-livin-white.png"}
+            src="/brand/icon-livin-black.png"
             width="1024"
             height="258"
             alt="Icon livin’."

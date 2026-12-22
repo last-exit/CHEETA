@@ -11,8 +11,6 @@
 .jharokha[data-panel="true"] {
   padding: var(--pad);
   background: var(--palace-marble);
-  outline: 1px solid color-mix(in srgb, var(--palace-gilt) 55%, transparent);
-  outline-offset: -7px;
 }
 .jharokha[data-panel="false"] {
   --pad: 0px;
@@ -89,17 +87,6 @@
   cursor: pointer;
   font: 400 20px / 1 var(--font-serif);
   transition: color 200ms var(--ease-editorial);
-}
-.palace-choices button::after {
-  content: "";
-  position: absolute;
-  bottom: 4px;
-  left: 50%;
-  width: 14px;
-  height: 1px;
-  background: var(--album-maroon);
-  transform: translateX(-50%) scaleX(0);
-  transition: transform 240ms var(--ease-editorial);
 }
 .palace-choices button:hover {
   color: var(--album-ink);

@@ -7,18 +7,12 @@ html:has(.collection-barrel) {
   scroll-behavior: auto;
 }
 
-/* A gilt rule between rooms, with the house's gold clasp at its centre. */
+/* The house's gold clasp, where two rooms meet. */
 .gun-seam {
   position: relative;
   z-index: 6;
   height: 0;
 }
-.gun-seam-rule {
-  position: absolute;
-  inset: 0 0 auto;
-  border-top: 1px solid color-mix(in srgb, var(--album-gold) 55%, transparent);
-}
-
 /* A line set to rise from behind its own edge keeps room for its ascenders and
    descenders, so the edge never cuts a letter. */
 .gm-line-mask {

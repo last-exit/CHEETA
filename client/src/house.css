@@ -66,13 +66,34 @@
 .information-links a:hover {
   opacity: 0.65;
 }
-/* The close of every page: quiet, centred, near-black with a gilt rule. */
-.house-footer,
-.information-footer {
+/* The close of every page: quiet, centred, on the album's paper. */
+.house-footer {
   position: relative;
   padding-block: clamp(64px, 7vw, 104px) clamp(36px, 4vw, 52px);
-  background: var(--album-night);
-  color: var(--album-paper);
+  /* The close never takes on a page's own colours: it is the same everywhere. */
+  --album-ink: var(--house-ink);
+  --album-ink-muted: var(--house-ink-muted);
+  isolation: isolate;
+  background: url("/brand/folio/paper.svg"), var(--album-paper);
+  color: var(--album-ink);
+}
+.house-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/gun/ornament/illumination.webp") 50% 0 / auto 300px repeat;
+  opacity: 0.3;
+}
+/* The painted garden, edge to edge, at the head of the close. */
+.house-footer-garden {
+  display: block;
+  margin: calc(-1 * clamp(64px, 7vw, 104px)) 0 clamp(48px, 5vw, 80px);
+}
+.house-footer-garden img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .house-footer-inner {
   display: grid;
@@ -93,7 +114,7 @@
   height: auto;
 }
 .house-footer .information-links,
-.information-footer .information-links {
+.house-footer .information-links {
   justify-content: center;
   gap: 8px 44px;
   color: color-mix(in srgb, var(--album-paper) 72%, transparent);
@@ -102,7 +123,7 @@
   text-transform: none;
 }
 .house-footer .information-links a:hover,
-.information-footer .information-links a:hover {
+.house-footer .information-links a:hover {
   color: var(--album-gold);
   opacity: 1;
 }
@@ -334,7 +355,7 @@
     margin-top: 56px;
   }
   .house-footer,
-  .information-footer {
+  .house-footer {
     padding-bottom: max(32px, env(safe-area-inset-bottom));
   }
   .house-footer-inner {
@@ -472,7 +493,6 @@ body::after {
   height: 0;
   margin: 0;
   border: 0;
-  border-top: 1px solid color-mix(in srgb, color-mix(in srgb, var(--album-gold) 70%, var(--album-gold-deep)) 45%, transparent);
 }
 /* A page from the album: painted flower margins down each side on wide
    screens, friezes above and below on a phone. */
@@ -528,7 +548,7 @@ body::after {
   display: flex;
   flex-direction: column;
 }
-:is(.cart-page, .legal-page) > .information-footer {
+:is(.cart-page, .legal-page) > .house-footer {
   margin-top: auto;
 }
 
@@ -568,7 +588,7 @@ body::after {
 }
 
 /* Where a paper page meets the close, the clasp sits on the seam. */
-:is(.house-footer, .information-footer)[data-lace="true"] {
+.house-footer[data-lace="true"] {
   border-top: 0;
   padding-top: clamp(96px, 9vw, 136px);
 }
@@ -626,14 +646,14 @@ body::after {
   bottom: calc(100% - 4px);
 }
 /* The page leaves room for the flowers, so they never stand on the text. */
-:is(.house-footer, .information-footer):has(> .flower-bed-above) {
+.house-footer:has(> .flower-bed-above) {
   margin-top: clamp(120px, 11vw, 170px);
 }
 /* Short pages still push the close to the foot of the screen. */
-:is(.cart-page, .legal-page) > .information-footer:has(> .flower-bed-above) {
+:is(.cart-page, .legal-page) > .house-footer:has(> .flower-bed-above) {
   margin-top: auto;
 }
-:is(.cart-page, .legal-page) > :has(+ .information-footer > .flower-bed-above) {
+:is(.cart-page, .legal-page) > :has(+ .house-footer > .flower-bed-above) {
   margin-bottom: clamp(120px, 11vw, 170px);
 }
 .flower-bed-inside {
@@ -661,11 +681,11 @@ body::after {
   }
 }
 /* Album pages keep their beds off the painted margins. */
-:is(.retail-page, .product-page) .information-footer .flower-bed {
+:is(.retail-page, .product-page) .house-footer .flower-bed {
   --bed-inset: calc(clamp(72px, 8.5vw, 140px) + 1.5%);
 }
 @media (max-width: 767px) {
-  :is(.retail-page, .product-page) .information-footer .flower-bed {
+  :is(.retail-page, .product-page) .house-footer .flower-bed {
     --bed-inset: 2%;
   }
 }
@@ -705,11 +725,11 @@ body::after {
   margin-top: -4px;
 }
 .house-footer .cheetah-crest,
-.information-footer .cheetah-crest {
+.house-footer .cheetah-crest {
   margin-bottom: 4px;
 }
-:is(.house-footer, .information-footer) .cheetah-crest-vine {
-  color: color-mix(in srgb, var(--album-gold) 85%, transparent);
+.house-footer .cheetah-crest-vine {
+  color: var(--album-gold-deep);
 }
 
 .retail-crest {
@@ -867,13 +887,12 @@ body::after {
   gap: 32px clamp(24px, 4vw, 64px);
   width: min(100%, 980px);
   margin-top: 12px;
-  padding-top: 40px;
-  border-top: 1px solid color-mix(in srgb, var(--album-gold) 35%, transparent);
+  padding-top: 20px;
   text-align: left;
 }
 .house-footer-columns h2 {
   margin: 0 0 14px;
-  color: var(--album-gold);
+  color: var(--album-gold-deep);
   font: 500 var(--album-label) / 1.3 var(--font-sans);
   letter-spacing: 0.06em;
 }
@@ -883,7 +902,7 @@ body::after {
   margin: 0;
   padding: 0;
   list-style: none;
-  color: color-mix(in srgb, var(--album-paper) 78%, transparent);
+  color: var(--album-ink);
   font: 400 16px / 1.4 var(--font-serif);
 }
 .house-footer-columns li {
@@ -895,13 +914,13 @@ body::after {
   display: inline-flex;
   align-items: center;
   min-height: 32px;
-  color: color-mix(in srgb, var(--album-paper) 90%, transparent);
+  color: var(--album-ink);
   text-decoration: none;
   background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.78em) / 0 1px no-repeat;
   transition: color 180ms ease, background-size 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .house-footer-columns a:hover {
-  color: color-mix(in srgb, var(--album-paper) 30%, var(--album-gold));
+  color: var(--album-maroon);
   background-size: 100% 1px;
 }
 .house-footer-fine {
@@ -912,7 +931,7 @@ body::after {
   gap: 8px 28px;
   width: min(100%, 980px);
   padding-top: 22px;
-  border-top: 1px solid color-mix(in srgb, var(--album-gold) 18%, transparent);
+  color: var(--album-ink-muted);
 }
 .house-footer-fine p {
   margin: 0;
@@ -930,7 +949,7 @@ body::after {
   transition: color 160ms ease;
 }
 .house-footer-fine a:hover {
-  color: color-mix(in srgb, var(--album-paper) 30%, var(--album-gold));
+  color: var(--album-maroon);
 }
 @media (max-width: 860px) {
   .house-footer-columns {
@@ -953,73 +972,9 @@ body::after {
   }
 }
 
-/* The close in the album's paper, for pages that stay light to the end. */
-.house-footer[data-tone="paper"] {
-  isolation: isolate;
-  background: url("/brand/folio/paper.svg"), var(--album-paper);
-  color: var(--album-ink);
-  border-top: 1px solid color-mix(in srgb, var(--album-gold) 55%, transparent);
-}
-.house-footer[data-tone="paper"]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: url("/gun/ornament/illumination.webp") 50% 0 / auto 300px repeat;
-  opacity: 0.22;
-}
-.house-footer[data-tone="paper"] .house-footer-columns {
-  border-top-color: color-mix(in srgb, var(--album-gold) 60%, transparent);
-}
-.house-footer[data-tone="paper"] .house-footer-columns h2 {
-  color: var(--album-gold-deep);
-}
-.house-footer[data-tone="paper"] .house-footer-columns ul,
-.house-footer[data-tone="paper"] .house-footer-columns a {
-  color: var(--album-ink);
-}
-.house-footer[data-tone="paper"] .house-footer-columns a:hover,
-.house-footer[data-tone="paper"] .house-footer-fine a:hover {
-  color: var(--album-maroon);
-}
-.house-footer[data-tone="paper"] .house-footer-fine {
-  color: var(--album-ink-muted);
-  border-top-color: color-mix(in srgb, var(--album-gold) 40%, transparent);
-}
-.house-footer[data-tone="paper"] .cheetah-crest-vine {
-  color: var(--album-gold-deep);
-}
-
 /* The paw steps out of the way while content passes beneath it. */
 .house-navigation[data-veiled]:not(:focus-within) {
   opacity: 0;
   pointer-events: none;
 }
 
-/* The short close: the signature beside the directory, in one low band. */
-.information-footer {
-  padding-block: 44px 24px;
-}
-@media (min-width: 861px) {
-  .information-footer .house-footer-inner {
-    grid-template-columns: 190px minmax(0, 1fr);
-    justify-items: stretch;
-    align-items: start;
-    gap: 22px clamp(32px, 6vw, 110px);
-  }
-  .information-footer :is(.house-footer-columns, .house-footer-fine) {
-    grid-column: 2;
-    width: 100%;
-    margin: 0;
-  }
-  .information-footer .house-footer-columns {
-    padding-top: 0;
-    border-top: 0;
-  }
-  .information-footer .house-footer-columns h2 {
-    margin-bottom: 6px;
-  }
-  .information-footer .house-footer-columns li {
-    min-height: 30px;
-  }
-}

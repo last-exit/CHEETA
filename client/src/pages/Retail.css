@@ -4,11 +4,12 @@
   flex-direction: column;
 }
 
-.catalogue-page .information-footer {
+.catalogue-page .house-footer {
   margin-top: auto;
 }
 
-.catalogue-page :is(h1, h2) {
+.catalogue-page > :not(.house-footer) :is(h1, h2),
+.catalogue-page > :is(h1, h2) {
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 400;

@@ -13,10 +13,11 @@ brand, not decoration to be trimmed. The house vocabulary:
 - whole, uncropped pieces lying on the paper,
 - the lace seam with its gold diamond clasp between rooms,
 - painted album flowers,
-- one footer, in a full and a short form.
+- the painted garden (below),
+- one footer, the same on every page.
 
-**Each page is its own world.** The homepage alone is the illuminated album:
-its paper sheet laid over the garden painting, with painted margins. That look
+**Each page is its own world.** The homepage alone is the walk through the
+painted garden, with the album-paper rooms standing between its stretches. That look
 is unique to the homepage and is not applied to other pages. The shop
 (`/retail`, product pages) keeps its own album margins. The collections, Hayrat,
 Philosophy, the Founder and the rest each have their own setting and
@@ -28,7 +29,7 @@ background, built from the shared tokens, type and components below.
 ## 2. Tokens
 
 One token set, defined in `client/src/index.css`. No other hex values appear in
-CSS or TSX. Tints and hairlines are made from these with `color-mix()` or alpha,
+CSS or TSX. Tints are made from these with `color-mix()` or alpha,
 never with a new hex value.
 
 | Token | Value | Role |
@@ -39,7 +40,7 @@ never with a new hex value.
 | `--album-gold` | `#c9a25e` | Gold on night: text, rules, ornament. Gilt lines on paper. |
 | `--album-gold-deep` | `#7c5f33` | Gold text on paper (labels, numerals); passes AA on paper. |
 | `--album-maroon` | `#6b1a2c` | The house accent on paper: emphasis, hover, the monogram. |
-| `--album-night` | `#0f0a09` | Every dark room and the footer. |
+| `--album-night` | `#0f0a09` | Every dark room and the small cards in the garden. |
 
 Text on night uses `--album-paper`, or `--album-paper` at reduced alpha for
 secondary text (never below 4.5:1).
@@ -115,24 +116,39 @@ placed for its shape. Under it: name, kind and `AED` price, one CTA.
 
 ### Dividers
 
+- **Never a thin rule.** No hairline borders, separators, underlines at rest or progress lines, anywhere.
 - **Inside a room:** space. The gold flourish (`Ornament`) lives in the footer crest and the 404 only.
 - **Between rooms of the homepage and the shop:** the lace seam with the gold clasp (`Lace`).
 - `FlowerBed` is planted once on the homepage. It is not a stock corner decoration.
 
 ### The footer
 
-`HouseFooter` closes the campaign pages with the crest. `InformationFooter` is one
-low band (signature beside the links) for the shop, Hayrat and the plain pages. Paper
-pages use `tone="paper"`; only pages that are dark themselves end dark.
+`HouseFooter` is the one footer, with no variants: the painted garden edge to edge,
+the crest, the signature and the links on illuminated paper. It keeps its own ink on
+pages that swap theirs. `garden={false}` is only for the homepage, which already ends
+in the garden.
+
+### The painted garden
+
+A Mughal garden painted by code (`scripts/painting/`, pictures in `client/public/world/`).
+`HomeWorld` walks a stretch of it with the scroll: the river and the hunt, the
+pavilion at dusk, the marble cheetah. A `WorldCard` is a small night card with the
+album margin down both sides; it says one thing and never covers more than a third of
+the width on a desktop. Reduced motion shows one still per stretch. Change the art by changing the
+scripts, not by retouching the pictures.
+
+`AlbumMount` mounts a photograph in the real painted flower margin of a Mughal
+album page. It is the only frame the site uses.
 
 ### Hayrat, Philosophy and the Gun album
 
 - **Hayrat** is a plain gallery wall. Sizes come from Hayrat's catalogue in
   centimetres (`--cm`), so everything hangs at true scale; scrolling walks up to
   ten 7.8 x 6 cm paintings. Never frame, tilt or card these pictures.
-- **Philosophy** is one line beside one rug.
-- **The Gun album** hangs its pieces unframed over the meadow. The meadow and the
-  chase stay.
+- **Philosophy** opens in the painted hall, its line lettered on the ceiling, then
+  shows the rug, the film still in its album mount, and the Masquerade on lacquer.
+- **The Gun album** hangs the museum pieces unframed and Maharajah in album mounts,
+  before a pale painted valley. The meadow and the chase stay.
 
 ### The page shell
 

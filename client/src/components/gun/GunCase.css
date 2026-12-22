@@ -73,6 +73,7 @@
   width: max(100cqw, calc(100cqh * 16 / 9));
 }
 .gun-case .collector-case-arch {
+  display: none;
   position: absolute;
   z-index: 1;
   left: 50%;
@@ -175,14 +176,6 @@
   }
   .gun-case .collector-case-arch {
     display: none;
-  }
-  .gun-case .collector-case-window::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    border-bottom: 1px solid var(--album-gold);
-    pointer-events: none;
   }
   .gun-case .collector-case-selection {
     position: static;

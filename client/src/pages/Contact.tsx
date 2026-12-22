@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link, useSearchParams } from "wouter";
 import CheetahBar from "@/components/CheetahBar";
 import HeaderWordmark from "@/components/HeaderWordmark";
-import { InformationFooter } from "@/components/HouseFooter";
+import { HouseFooter } from "@/components/HouseFooter";
 import { productForSlug, retiredSlugTarget } from "@/data/retailCatalog";
 import {
   CHEETA_EMAIL,
@@ -102,7 +102,7 @@ export default function Contact() {
           </nav>
         )}
       </div>
-      <InformationFooter />
+      <HouseFooter />
     </main>
   );
 }

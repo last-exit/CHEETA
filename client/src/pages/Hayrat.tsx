@@ -1,7 +1,7 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import CheetahBar from "@/components/CheetahBar";
 import HeaderWordmark from "@/components/HeaderWordmark";
-import { InformationFooter } from "@/components/HouseFooter";
+import { HouseFooter } from "@/components/HouseFooter";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import "./Hayrat.css";
 
@@ -220,7 +220,7 @@ export default function Hayrat() {
         </div>
       </section>
 
-      <InformationFooter lace={false} tone="paper" />
+      <HouseFooter />
     </main>
   );
 }

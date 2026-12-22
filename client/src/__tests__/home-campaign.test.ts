@@ -35,6 +35,21 @@ describe("Campaign-led homepage", () => {
     expect(markup).toContain('href="/privacy"');
     expect(markup).toContain('href="/contact"');
   });
+  it("walks the painted garden in three stretches between the rooms", () => {
+    const markup = render();
+    expect(markup.match(/class="world"/g)).toHaveLength(3);
+    expect(markup.match(/<canvas\b/g)).toHaveLength(3);
+    expect(markup).toContain("Kept by emperors.");
+    expect(markup).toContain("Diamonds are made in the rough.");
+    media.reduced = true;
+    try {
+      const still = render();
+      expect(still).toContain("Kept by emperors.");
+      expect(still).not.toContain("<canvas");
+    } finally {
+      media.reduced = false;
+    }
+  });
   it("has no fitting controls or purchase actions on the homepage", () => {
     const markup = render();
     expect(markup).not.toMatch(

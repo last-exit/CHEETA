@@ -217,7 +217,7 @@ function ActiveCollection({ id }: { id: "barrel" | "masquerade" }) {
         </Link>
       </nav>
       )}
-      <HouseFooter lace={!cinematic && !gun} tone={gun ? "paper" : undefined} />
+      <HouseFooter />
       {activePhotograph !== null && (
         <CampaignImageDialog
           key={`${collection.id}-photographs`}

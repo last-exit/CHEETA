@@ -137,10 +137,6 @@ export default function HomeMasquerade() {
       </div>
 
       <div className="home-masquerade-inner home-masquerade-after" data-editorial-reveal>
-        <p className="panel-copy">
-          In the old palaces, carved stone screens let the women of the court
-          watch without being seen. The Masquerade is worn the same way.
-        </p>
         <Link href="/collection/masquerade" className="house-cartouche" data-tone="gold">
           Enter the collection
         </Link>

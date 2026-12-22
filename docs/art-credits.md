@@ -55,3 +55,6 @@ The whole room is dressed from a single object, laid out as its own cover is: co
 | masquerade-parlour/binding-corner.webp | Same binding: a quarter of its central medallion, cut out along the gold rim | https://www.metmuseum.org/art/collection/search/455074 | CC0 (Met Open Access) |
 | masquerade-parlour/binding-pendant.webp | Same binding: its upper pendant medallion, cut out along the gold rim | https://www.metmuseum.org/art/collection/search/455074 | CC0 (Met Open Access) |
 
+## The painted garden
+
+Everything in `client/public/world/` is original to this site, painted by the code in `scripts/painting/`. Placed inside it: the house's marble cheetah, the hunt animals and flowers credited above, the album margin and frieze credited above, and Hayrat's cotton dhurrie (same permission to confirm as the Hayrat page).
