@@ -29,7 +29,7 @@ describe("Philosophy and Founder", () => {
     expect(html).toContain('href="/collection/masquerade"');
     expect(html).toContain('href="/contact"');
     expect(html).toContain('href="/founder"');
-    expect(html).toContain("/hayrat/wall/cats-dhurrie.webp");
+    expect(html).toContain("/philosophy/collage/rug.webp");
     expect(html).not.toContain("/philosophy/identity-passage.mp4");
     expect(html).not.toContain("/philosophy/eisa-evening-portrait-v3.webp");
     expect(html).not.toMatch(/add to bag|acquire|checkout|AED|—/);

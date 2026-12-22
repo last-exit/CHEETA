@@ -144,10 +144,11 @@ album page. It is the only frame the site uses.
 - **Hayrat** is a plain gallery wall. Sizes come from Hayrat's catalogue in
   centimetres (`--cm`), so everything hangs at true scale; scrolling walks up to
   ten 7.8 x 6 cm paintings. Never frame, tilt or card these pictures.
-- **Philosophy** is a run of posters: one large lettered title each, with a figure cut
-  out and standing in front of the letters, over a real painting, textile or photograph.
-  Never 3D or code-modelled pictures here. The words never move; only figures rise.
-  Titles use Manufacturing Consent (open licence), on this page only.
+- **Philosophy** is one long night. Every picture is a whole photograph or painting in
+  its own place, graded to the same lamplight and falling softly into the same dark, so no
+  section has an edge. Never cut a figure out and set it on another background, never
+  stack full-screen slides, never use 3D or code-modelled pictures here. A title may pass
+  behind a figure only inside that figure's own photograph. The words never move.
 - **The Gun album** hangs the museum pieces unframed and Maharajah in album mounts,
   before a pale painted valley. The meadow and the chase stay.
 
@@ -192,7 +193,7 @@ Showroom collections (Gun, Masquerade) never show a price, a Bag or an Add to ba
 ## 7. Never
 
 - Minimalism, or removing, shrinking or simplifying ornament, flowers, margins or seams.
-- New fonts (Philosophy's poster lettering is the one exception). New hex colours. A second token system.
+- New fonts: the client supplied GT Sectra and it is the only display face, with no exceptions. New hex colours. A second token system.
 - Pills, rounded cards, drop-shadow cards, glass panels.
 - European, rococo or baroque frames.
 - AI-generated imagery.
