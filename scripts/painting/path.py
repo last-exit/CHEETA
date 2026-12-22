@@ -34,9 +34,5 @@ if __name__=="__main__":
     # three stretches, with more paintings where the walk covers more ground
     T=[a+(b-a)*i/(n-1) for a,b,n in [(0,.42,58),(.42,.80,52),(.80,1.0,42)] for i in range(n)]
     out={"wide":[shot("%03d"%i,t) for i,t in enumerate(T)],"tall":[shot("%03d"%i,t,.16) for i,t in enumerate(T)],
-     "hall":[dict(n="hall",ro=W(-.6,1.75,-4.25),ta=W(.6,2.75,4),fov=1.1,day=.1,hall=1)],
-     "hall-tall":[dict(n="hall-tall",ro=W(-1.3,1.7,-4.3),ta=W(-1.15,3.1,4),fov=1.4,day=.1,hall=1)],
-     "meadow":[dict(n="meadow",ro=[rx(14)+4,9.4,14],ta=[rx(60)+9,7.6,62],fov=.50,day=.2)],
-     "meadow-tall":[dict(n="meadow-tall",ro=[rx(14)+5,9.4,14],ta=[rx(60)+11.5,8.2,62],fov=.62,day=.2)],
      "valley":[dict(n="valley",ro=[rx(20)+5,15,16],ta=[rx(70)+9,10.6,80],fov=.62,day=.12)]}
     for k,v in out.items(): json.dump(v,open(k+".json","w"))

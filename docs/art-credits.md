@@ -58,3 +58,17 @@ The whole room is dressed from a single object, laid out as its own cover is: co
 ## The painted garden
 
 Everything in `client/public/world/` is original to this site, painted by the code in `scripts/painting/`. Placed inside it: the house's marble cheetah, the hunt animals and flowers credited above, the album margin and frieze credited above, and Hayrat's cotton dhurrie (same permission to confirm as the Hayrat page).
+
+## Philosophy posters
+
+Files in `client/public/philosophy/collage/`.
+
+| File | Source |
+| --- | --- |
+| garden-front.webp | *Prince and Ladies in a Garden* (credited above) with its sky cut away, so the title stands behind the trees |
+| bouquet.webp | The Davis Album flowers (credited above), gathered into one bouquet |
+| hunt.webp | *Shah Jahan Hunting Blackbuck with Trained Cheetahs* (credited above), cropped inside its border |
+| maharaja.webp, masquerade.webp | The house's campaign stills, figures cut out |
+| eisa.webp, eisa-halftone.webp | The founder's portrait, and the same portrait as a halftone print |
+
+The poster lettering is Manufacturing Consent, SIL Open Font License 1.1 (`client/public/fonts/manufacturing-consent-LICENSE.txt`).

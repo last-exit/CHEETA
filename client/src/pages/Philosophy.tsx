@@ -4,38 +4,46 @@ import CheetahBar from "@/components/CheetahBar";
 import HeaderWordmark from "@/components/HeaderWordmark";
 import { HouseFooter } from "@/components/HouseFooter";
 import { useVeiledMark } from "@/hooks/useVeiledMark";
-import AlbumMount from "@/components/AlbumMount";
 import "./Philosophy.css";
 
+const ART = "/philosophy/collage";
+
 /**
- * The philosophy. A Mughal hall painted in code (scripts/painting), open to its
- * garden, with the marble cheetah and the rug that proves the founder's line
- * hung on its wall; then the rug itself, the vintage revival, the Masquerade.
+ * The philosophy as a run of posters. Each is one large lettered title with a
+ * figure standing in front of the letters. The words never move.
  */
 export default function Philosophy() {
   const page = useRef<HTMLElement>(null);
-  const veiled = useVeiledMark(page, ".ph-rug > *, .ph-revival > *, .ph-mask, .cheetah-crest");
+  const veiled = useVeiledMark(page, ".ph-title, .ph-figure, .ph-words, .cheetah-crest");
+  // The hunt and the footer are light, the rest dark: the mark and the paw follow the ground.
+  const onLight = useVeiledMark(page, ".ph-revival, .house-footer");
   return (
     <main ref={page} className="ph">
-      <CheetahBar tone="dark" />
-      <HeaderWordmark veiled={veiled} />
+      <CheetahBar tone={onLight ? "dark" : "light"} />
+      <HeaderWordmark dark={!onLight} veiled={veiled} />
 
-      <header className="ph-hall">
-        <picture>
-          <source media="(max-aspect-ratio: 9/10)" srcSet="/world/hall-tall.webp" width="900" height="1500" />
-          <img
-            src="/world/hall.webp"
-            width="2000"
-            height="1250"
-            alt="A painted Mughal hall open to a garden, with a marble cheetah at rest on its checkered floor and a yellow rug on the wall"
-            fetchPriority="high"
-          />
-        </picture>
-        <h1 id="philosophy-title">Diamonds are made in the rough.</h1>
+      <header className="ph-poster ph-garden">
+        <img
+          className="ph-scene"
+          src="/mughal/garden.webp"
+          width="1850"
+          height="1480"
+          alt="A Mughal painting of white garden pavilions among dense trees, under a slate blue sky"
+          fetchPriority="high"
+        />
+        <h1 id="philosophy-title">
+          <span className="ph-title">Diamonds</span> <span className="ph-line">are made in the rough.</span>
+        </h1>
+        <img className="ph-scene ph-scene-front" src={`${ART}/garden-front.webp`} width="1850" height="1480" alt="" />
+        <img className="ph-figure" src="/mughal/cheetah.webp" width="625" height="206" alt="A painted cheetah in a red collar, running" />
       </header>
 
-      <section className="ph-rug" aria-label="The rug">
+      <section className="ph-poster ph-hayrat" aria-labelledby="ph-hayrat-title">
+        <h2 id="ph-hayrat-title" className="ph-title">
+          Hayrat
+        </h2>
         <img
+          className="ph-figure"
           src="/hayrat/wall/cats-dhurrie.webp"
           alt="A worn cotton rug with a yellow border and three blocky spotted animals in collars, one above another"
           width={886}
@@ -43,25 +51,32 @@ export default function Philosophy() {
           loading="lazy"
           decoding="async"
         />
-        <p>
-          Cotton dhurrie, India, early 1900s. From <Link href="/hayrat">Hayrat</Link>, the gallery of Eisa Saidi’s
-          father.
-        </p>
+        <img className="ph-bouquet" src={`${ART}/bouquet.webp`} width="2000" height="1150" alt="" loading="lazy" decoding="async" />
+        <div className="ph-words">
+          <p className="ph-lead">means wonder in Urdu.</p>
+          <p>It is the name of the gallery that belongs to Eisa Saidi’s father.</p>
+          <p>Cotton dhurrie, India, early 1900s.</p>
+          <Link href="/hayrat" className="house-cartouche" data-tone="gold">
+            Visit Hayrat
+          </Link>
+        </div>
       </section>
 
-      <section className="ph-revival" aria-labelledby="vintage-revival-title">
-        <AlbumMount>
-          <img
-            src="/home/films/horseback.webp"
-            alt="Maharajah worn on horseback in the Gun Collection film"
-            width={1280}
-            height={714}
-            loading="lazy"
-            decoding="async"
-          />
-        </AlbumMount>
+      <section className="ph-poster ph-revival" aria-labelledby="vintage-revival-title">
+        <img className="ph-scene" src={`${ART}/hunt.webp`} width="1900" height="1240" alt="" loading="lazy" decoding="async" />
+        <h2 id="vintage-revival-title" className="ph-title">
+          Vintage <span>revival</span>
+        </h2>
+        <img
+          className="ph-figure"
+          src={`${ART}/maharaja.webp`}
+          width="648"
+          height="671"
+          alt="A man in a gold turban and shawl wearing the octagonal Maharajah glasses"
+          loading="lazy"
+          decoding="async"
+        />
         <div className="ph-words">
-          <h2 id="vintage-revival-title">Vintage revival</h2>
           <p>Cheeta brings the shapes and details of the seventies and nineties into eyewear and jewellery.</p>
           <p>Maharajah has octagonal lenses, and each of its temples is a rifle.</p>
           <Link href="/collection/barrel" className="house-cartouche">
@@ -70,22 +85,46 @@ export default function Philosophy() {
         </div>
       </section>
 
-      <section className="ph-mask" aria-labelledby="ph-mask-title">
-        <span className="ph-mask-corner" data-corner="tl" aria-hidden="true" />
-        <span className="ph-mask-corner" data-corner="tr" aria-hidden="true" />
+      <section className="ph-poster ph-mask" aria-labelledby="ph-mask-title">
+        <h2 id="ph-mask-title">
+          <span className="ph-title">To see,</span> <span className="ph-line">and not be seen.</span>
+        </h2>
         <img
-          src="/stills/masquerade-still-2.jpg"
-          alt="A woman in dark Masquerade glasses by candlelight"
+          className="ph-figure"
+          src={`${ART}/masquerade.webp`}
+          alt="A woman in dark Masquerade glasses edged with black lace"
           width={864}
-          height={1080}
+          height={1059}
           loading="lazy"
           decoding="async"
         />
         <div className="ph-words">
-          <h2 id="ph-mask-title">To see, and not be seen.</h2>
           <Link href="/collection/masquerade" className="house-cartouche" data-tone="gold">
             The Masquerade
           </Link>
+        </div>
+      </section>
+
+      <section className="ph-poster ph-eisa" aria-labelledby="ph-eisa-title">
+        <div className="ph-print">
+          <img
+            src={`${ART}/eisa-halftone.webp`}
+            width="1440"
+            height="1337"
+            alt="Eisa Saidi, founder of Cheeta Jewels, in a white shirt"
+            loading="lazy"
+            decoding="async"
+          />
+          <img className="ph-lens" src={`${ART}/eisa.webp`} width="545" height="506" alt="" loading="lazy" decoding="async" />
+        </div>
+        <h2 id="ph-eisa-title" className="ph-title">
+          The Cheetah
+        </h2>
+        <div className="ph-words">
+          <p className="ph-lead">was Eisa Saidi’s name in the ring. It gave the house its own.</p>
+          <blockquote>
+            “Feeling out of place never stopped me from being who I was. And neither should it stop anyone.”
+          </blockquote>
           <Link href="/founder" className="house-cartouche" data-tone="gold">
             Meet Eisa Saidi
           </Link>

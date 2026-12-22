@@ -123,10 +123,9 @@ placed for its shape. Under it: name, kind and `AED` price, one CTA.
 
 ### The footer
 
-`HouseFooter` is the one footer, with no variants: the painted garden edge to edge,
-the crest, the signature and the links on illuminated paper. It keeps its own ink on
-pages that swap theirs. `garden={false}` is only for the homepage, which already ends
-in the garden.
+`HouseFooter` is the one footer, with no props and no variants: the crest, the
+signature and the links on illuminated paper. It keeps its own ink on pages that swap
+theirs. No picture sits above it: a painting must belong to a scene, never fill a gap.
 
 ### The painted garden
 
@@ -145,8 +144,10 @@ album page. It is the only frame the site uses.
 - **Hayrat** is a plain gallery wall. Sizes come from Hayrat's catalogue in
   centimetres (`--cm`), so everything hangs at true scale; scrolling walks up to
   ten 7.8 x 6 cm paintings. Never frame, tilt or card these pictures.
-- **Philosophy** opens in the painted hall, its line lettered on the ceiling, then
-  shows the rug, the film still in its album mount, and the Masquerade on lacquer.
+- **Philosophy** is a run of posters: one large lettered title each, with a figure cut
+  out and standing in front of the letters, over a real painting, textile or photograph.
+  Never 3D or code-modelled pictures here. The words never move; only figures rise.
+  Titles use Manufacturing Consent (open licence), on this page only.
 - **The Gun album** hangs the museum pieces unframed and Maharajah in album mounts,
   before a pale painted valley. The meadow and the chase stay.
 
@@ -191,7 +192,7 @@ Showroom collections (Gun, Masquerade) never show a price, a Bag or an Add to ba
 ## 7. Never
 
 - Minimalism, or removing, shrinking or simplifying ornament, flowers, margins or seams.
-- New fonts. New hex colours. A second token system.
+- New fonts (Philosophy's poster lettering is the one exception). New hex colours. A second token system.
 - Pills, rounded cards, drop-shadow cards, glass panels.
 - European, rococo or baroque frames.
 - AI-generated imagery.

@@ -10,9 +10,5 @@ pictures placed inside the scene.
 python3 path.py
 node render.mjs ../../client/public/world/1440 1440 810 wide.json 5.5 .58
 node render.mjs ../../client/public/world/640 640 1136 tall.json 4.5 .5
-node render.mjs ../../client/public/world 2000 1250 hall.json 7 .8
-node render.mjs ../../client/public/world 900 1500 hall-tall.json 5 .75
-node render.mjs ../../client/public/world 2400 640 meadow.json 6 .78
-node render.mjs ../../client/public/world 900 620 meadow-tall.json 5 .75
 node render.mjs ../../client/public/world 3000 1000 valley.json 7 .7
 ```

@@ -1,152 +1,356 @@
-/* Philosophy: a painted hall, the rug on its wall, then two pictures. */
+/* Philosophy: a run of posters. One lettered title each, a figure in front. */
+@font-face {
+  font-family: "Manufacturing Consent";
+  font-display: swap;
+  src: url("/fonts/manufacturing-consent.woff2") format("woff2");
+}
 .ph {
+  --letter: "Manufacturing Consent", var(--font-serif);
   position: relative;
-  isolation: isolate;
-  background: url("/brand/folio/paper.svg"), var(--album-paper);
+  background: var(--album-paper);
   color: var(--album-ink);
 }
-.ph > :is(header, section) :is(h1, h2, p) {
-  margin: 0;
-}
-.ph-hall {
+.ph-poster {
   position: relative;
-  height: max(100svh, 62.5vw);
+  isolation: isolate;
+  height: max(100svh, 58vw);
   overflow: clip;
 }
-.ph-hall img {
-  display: block;
+.ph-poster :is(h1, h2, p, blockquote) {
+  margin: 0;
+}
+.ph-title {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  left: 0;
+  font: 400 24vw / 0.8 var(--letter);
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+}
+.ph-line {
+  position: absolute;
+  z-index: 4;
+  font: 400 clamp(34px, 4vw, 66px) / 1 var(--letter);
+}
+.ph-figure {
+  position: absolute;
+  z-index: 3;
+  height: auto;
+  max-width: none;
+}
+.ph-words {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  max-width: 330px;
+}
+.ph-words p {
+  font: 400 clamp(18px, 1.35vw, 22px) / 1.45 var(--font-serif);
+  text-wrap: pretty;
+}
+
+.ph-words .ph-lead {
+  font: 400 clamp(28px, 2.7vw, 42px) / 1.02 var(--letter);
+}
+.ph-scene {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 0;
 }
-/* The line is lettered on the ceiling. */
-.ph-hall h1 {
-  position: absolute;
-  top: clamp(84px, 7vw, 124px);
-  right: 0;
-  left: 0;
-  font: 400 6.9vw / 0.92 var(--font-serif);
-  letter-spacing: -0.045em;
-  text-align: center;
+
+/* Diamonds: the letters stand in the painting's sky, behind its trees. */
+.ph-garden {
+  color: var(--album-paper);
+  background: var(--album-night);
 }
-.ph-rug {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  align-items: start;
-  gap: 7vw;
-  padding: clamp(80px, 9vw, 150px) var(--album-gutter) clamp(60px, 6vw, 100px);
+.ph-garden .ph-scene {
+  object-position: 50% 42%;
 }
-.ph::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: url("/gun/ornament/illumination.webp") 50% 0 / auto 420px repeat;
-  opacity: 0.42;
+.ph-scene-front {
+  z-index: 2;
 }
-.ph-rug > img {
-  display: block;
-  justify-self: end;
-  width: min(100%, 540px);
-  height: auto;
-  filter: drop-shadow(0 3px 4px color-mix(in srgb, var(--album-ink) 38%, transparent));
+.ph-garden .ph-title {
+  top: 6%;
+  font-size: 24vw;
 }
-.ph-rug > p {
-  position: sticky;
-  top: 34svh;
-  max-width: 15em;
-  font: 400 clamp(28px, 2.9vw, 46px) / 1.14 var(--font-serif);
-  letter-spacing: -0.024em;
-  text-wrap: balance;
+.ph-garden .ph-figure {
+  bottom: 11%;
+  left: 5vw;
+  width: 38vw;
 }
-.ph-rug a {
-  color: var(--album-maroon);
+.ph-garden .ph-line {
+  right: 4vw;
+  bottom: 3.5%;
+  font-size: clamp(34px, 5vw, 84px);
+  line-height: 0.92;
+  text-align: right;
 }
-.ph-words {
-  display: grid;
-  justify-items: start;
-  gap: 20px;
-}
-.ph-words h2 {
-  font: 400 clamp(42px, 5vw, 82px) / 0.95 var(--font-serif);
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
-.ph-words p {
-  max-width: 34ch;
-  font: 400 18px / 1.55 var(--font-sans);
-  text-wrap: pretty;
-}
-.ph-revival {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 4.5vw;
-  padding: clamp(80px, 9vw, 150px) var(--album-gutter) clamp(90px, 10vw, 170px) 4vw;
-}
-/* The Masquerade: gold flowers on oxblood lacquer, in deep shade. */
-.ph-mask {
-  --corner: clamp(96px, 13vw, 210px);
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  align-items: center;
-  gap: 6vw;
-  padding: clamp(80px, 8vw, 130px) var(--album-gutter);
-  overflow: clip;
+
+/* Hayrat: the rug on gold-flowered velvet, among the album's flowers. */
+.ph-hayrat {
+  height: max(100svh, 62vw);
   background:
-    linear-gradient(color-mix(in srgb, var(--album-night) 74%, transparent), color-mix(in srgb, var(--album-night) 74%, transparent)),
+    linear-gradient(color-mix(in srgb, var(--album-night) 72%, transparent), color-mix(in srgb, var(--album-night) 72%, transparent)),
+    url("/mughal/velvet-rows.webp") 50% 0 / 420px auto;
+  color: var(--album-paper);
+}
+.ph-hayrat .ph-title {
+  top: 9%;
+  color: var(--album-gold);
+  font-size: 33vw;
+}
+.ph-hayrat .ph-figure {
+  top: 38%;
+  left: 53%;
+  width: 21vw;
+  rotate: 5deg;
+}
+.ph-bouquet {
+  position: absolute;
+  z-index: 3;
+  bottom: -2%;
+  left: -3%;
+  width: 78%;
+  max-width: none;
+  height: auto;
+}
+.ph-hayrat .ph-words {
+  right: 4vw;
+  bottom: 9%;
+  max-width: 300px;
+}
+
+/* Vintage revival: Maharajah steps out of the 1710 cheetah hunt. */
+.ph-revival .ph-title {
+  top: 8%;
+  left: 4vw;
+  color: var(--album-maroon);
+  font-size: 21vw;
+  text-align: left;
+}
+.ph-revival .ph-title span {
+  display: block;
+  padding-right: 8vw;
+  text-align: right;
+}
+.ph-revival .ph-figure {
+  bottom: 0;
+  left: 21%;
+  width: auto;
+  height: 74%;
+}
+.ph-revival .ph-words {
+  right: 0;
+  bottom: 0;
+  max-width: 400px;
+  padding: 30px 4vw 34px 32px;
+  background: url("/brand/folio/paper.svg"), var(--album-paper);
+}
+
+/* The Masquerade: oxblood lacquer in deep shade. */
+.ph-mask {
+  background:
+    linear-gradient(color-mix(in srgb, var(--album-night) 70%, transparent), color-mix(in srgb, var(--album-night) 70%, transparent)),
     url("/masquerade-parlour/binding-field.webp") 50% 0 / clamp(240px, 24vw, 360px) auto repeat;
   color: var(--album-paper);
 }
-.ph-mask-corner {
+.ph-mask .ph-title {
+  top: 5%;
+  color: var(--album-gold);
+  font-size: 30vw;
+}
+.ph-mask .ph-figure {
+  bottom: 0;
+  left: 50%;
+  width: auto;
+  height: 74%;
+  translate: -50% 0;
+}
+.ph-mask .ph-line {
+  bottom: 9%;
+  left: 5vw;
+  max-width: 5em;
+}
+.ph-mask .ph-words {
+  right: 5vw;
+  bottom: 9%;
+}
+
+/* Eisa: his photograph as a coarse print, clear through one Maharajah lens. */
+.ph-eisa {
+  background: var(--album-night);
+  color: var(--album-paper);
+}
+.ph-print {
   position: absolute;
   top: 0;
-  width: var(--corner);
-  aspect-ratio: 304 / 369;
-  background: url("/masquerade-parlour/binding-corner.webp") 0 0 / 100% 100% no-repeat;
-}
-.ph-mask-corner[data-corner="tl"] {
   left: 0;
+  width: max(76%, calc(100svh * 0.98));
 }
-.ph-mask-corner[data-corner="tr"] {
-  right: 0;
-  transform: scaleX(-1);
-}
-.ph-mask > img {
-  position: relative;
+.ph-print img {
   display: block;
-  justify-self: end;
-  width: min(100%, 520px);
+  width: 100%;
   height: auto;
 }
-@media (max-aspect-ratio: 9/10) {
-  .ph-hall {
-    height: 100svh;
-  }
-  .ph-hall h1 {
-    top: 104px;
-    padding-inline: 24px;
-    font-size: clamp(52px, 15.4vw, 108px);
+/* Printed in shade, so the face and the letters come forward. */
+.ph-print img:first-child {
+  opacity: 0.58;
+}
+.ph-print .ph-lens {
+  position: absolute;
+  inset: 0;
+  filter: brightness(1.75) contrast(1.05);
+  clip-path: polygon(33% 24%, 47% 24%, 56% 33%, 56% 47%, 47% 56%, 33% 56%, 24% 47%, 24% 33%);
+}
+.ph-eisa .ph-title {
+  bottom: 5%;
+  color: var(--album-gold);
+  font-size: 21vw;
+}
+.ph-eisa .ph-words {
+  top: 17%;
+  right: 5vw;
+  max-width: 380px;
+}
+.ph-words blockquote {
+  font: 400 17px / 1.5 var(--font-sans);
+}
+
+/* Only the figures move: each rises into place as its poster arrives. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ph-poster:not(.ph-garden) .ph-figure {
+      animation: ph-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
   }
 }
-@media (max-width: 767px) {
-  .ph-rug,
-  .ph-revival,
-  .ph-mask {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    padding: 72px 24px;
+@keyframes ph-rise {
+  from {
+    transform: translateY(14%);
   }
-  .ph-rug > p {
-    position: static;
+}
+
+@media (max-aspect-ratio: 9/10) {
+  .ph-poster,
+  .ph-hayrat {
+    height: max(100svh, 178vw);
   }
-  .ph-revival {
-    padding-inline: 14px;
+  .ph-garden .ph-scene {
+    height: 118%;
+    object-position: 24% 0;
+  }
+  .ph-garden .ph-title {
+    top: 14%;
+    font-size: 27vw;
+  }
+  .ph-garden .ph-figure {
+    bottom: 17%;
+    left: 6%;
+    width: 88vw;
+  }
+  .ph-garden .ph-line {
+    right: 24px;
+    bottom: 5%;
+    left: 24px;
+    font-size: 12vw;
+    text-align: center;
+  }
+  .ph-hayrat .ph-title {
+    top: 9%;
+    font-size: 40vw;
+  }
+  .ph-hayrat .ph-figure {
+    top: 21%;
+    left: 50%;
+    width: 42vw;
+  }
+  .ph-bouquet {
+    bottom: 29%;
+    left: -32%;
+    width: 165%;
+  }
+  .ph-hayrat .ph-words {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    max-width: none;
+    padding: 20px 24px 24px;
+    gap: 10px;
+    min-height: 31%;
+    background: var(--album-night);
+  }
+  .ph-revival .ph-title {
+    top: 10%;
+    left: 20px;
+    font-size: 30vw;
+  }
+  .ph-revival .ph-title span {
+    padding-right: 20px;
+  }
+  .ph-revival .ph-scene {
+    height: 72%;
+    object-position: 82% 0;
+  }
+  .ph-revival .ph-figure {
+    bottom: 29%;
+    left: 2%;
+    height: 42%;
   }
   .ph-revival .ph-words {
-    padding-inline: 10px;
+    left: 0;
+    max-width: none;
+    min-height: 29.2%;
+    padding: 24px;
+  }
+  .ph-mask .ph-title {
+    top: 11%;
+    font-size: 36vw;
+  }
+  .ph-mask .ph-figure {
+    bottom: 20%;
+    width: 104vw;
+    height: auto;
+  }
+  .ph-mask::after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    inset: 80% 0 0;
+    background: var(--album-night);
+  }
+  .ph-mask .ph-line {
+    bottom: 13.5%;
+    left: 24px;
+    max-width: none;
+  }
+  .ph-mask .ph-words {
+    right: auto;
+    bottom: 5%;
+    left: 24px;
+  }
+  .ph-print {
+    left: -34%;
+    width: 170%;
+  }
+  .ph-eisa .ph-title {
+    bottom: 34%;
+    font-size: 21.5vw;
+  }
+  .ph-eisa .ph-words {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    max-width: none;
+    padding: 20px 24px 28px;
+    background: var(--album-night);
   }
 }

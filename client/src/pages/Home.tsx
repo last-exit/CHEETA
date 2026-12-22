@@ -171,7 +171,7 @@ export default function Home() {
         </WorldCard>
       </HomeWorld>
 
-      <HouseFooter garden={false} />
+      <HouseFooter />
     </main>
   );
 }

@@ -6,9 +6,9 @@ import { describe, expect, it } from "vitest";
 import { HouseFooter } from "../components/HouseFooter";
 
 describe("The one footer", () => {
-  it("closes in the painted garden, the crest and the signature", () => {
+  it("closes in the crest and the signature, with no picture above them", () => {
     const html = renderToStaticMarkup(createElement(Router, { ssrPath: "/contact" }, createElement(HouseFooter)));
-    expect(html).toContain("/world/meadow.webp");
+    expect(html).not.toContain("/world/");
     expect(html).toContain("cheetah-crest");
     expect(html).toContain("/brand/icon-livin-black.png");
   });
@@ -17,6 +17,6 @@ describe("The one footer", () => {
       .toString()
       .trim()
       .split("\n");
-    expect(new Set(used)).toEqual(new Set(["<HouseFooter />", "<HouseFooter garden={false} />"]));
+    expect(new Set(used)).toEqual(new Set(["<HouseFooter />"]));
   });
 });

@@ -41,19 +41,12 @@ export function InformationLinks() {
 }
 
 /**
- * The one close, the same on every page: the painted garden across the full
- * width, then the house cheetah on its vine, the signature, the house's rooms
+ * The one close, the same on every page: the house cheetah on its vine, the signature, the house's rooms
  * and the showroom, on illuminated album paper.
  */
-export function HouseFooter({ garden = true }: { /** Off only where the page already ends in the painted garden. */ garden?: boolean }) {
+export function HouseFooter() {
   return (
     <footer className="house-footer" data-chrome="paper">
-      {garden && (
-        <picture className="house-footer-garden">
-          <source media="(max-width: 767px)" srcSet="/world/meadow-tall.webp" width="900" height="620" />
-          <img src="/world/meadow.webp" width="2400" height="640" alt="" loading="lazy" decoding="async" />
-        </picture>
-      )}
       <div className="house-container house-footer-inner">
         <CheetahCrest />
         <Link href="/" className="house-footer-signature" aria-label="Cheeta Jewels home">
