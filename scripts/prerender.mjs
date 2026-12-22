@@ -33,6 +33,13 @@ const PAGES = [
     description:
       "Maharajah: gold eyewear drawn from the double-barrel guns of the Mughal hunt. Shown only at the Cheeta Jewels showroom.",
   },
+  {
+    path: "/philosophy",
+    module: "src/pages/Philosophy.tsx",
+    title: "Philosophy · Cheeta Jewels",
+    description:
+      "The side nobody sees: Mughal jewellers finished the hidden back of a jewel as richly as its front. The idea behind Cheeta Jewels, Dubai.",
+  },
   // The not-found page, sent for any address the app does not answer.
   { path: "/no-such-page", file: "404.html", module: "src/pages/NotFound.tsx", title: "Page not found · Cheeta Jewels" },
 ];

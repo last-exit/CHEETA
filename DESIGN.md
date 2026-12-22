@@ -133,7 +133,8 @@ theirs. No picture sits above it: a painting must belong to a scene, never fill 
 night card on it (the Maharajah's lenses are octagons). Between paintings the rooms stand
 on full-width album paper, and the change from one to the other is a clean cut. Only
 real, credited paintings: no 3D scenes, no code-modelled pictures. The painting drifts a
-little with the scroll; the card never moves. Phones get their own tall crop
+little with the scroll; the card never moves. Over a painting the menu paw takes a small plaque of the same shape
+and the monogram steps back. Phones get their own tall crop
 (`*-tall.webp`) with the subject above the card. The valley behind the Gun album is the
 one picture still made by `scripts/painting/`.
 

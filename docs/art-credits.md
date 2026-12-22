@@ -69,7 +69,7 @@ Files in `client/public/home/paintings/`; `*-tall.webp` is a phone crop of the s
 
 ## Philosophy
 
-Files in `client/public/philosophy/turn/`. The studio ground is removed; the objects are not altered.
+Files in `client/public/philosophy/turn/`. `*-phone.webp` is a lighter copy for phones. The studio ground is removed; the objects are not altered.
 
 | File | Source | Link | Licence |
 | --- | --- | --- | --- |

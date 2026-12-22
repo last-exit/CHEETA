@@ -62,3 +62,21 @@
     gap: 16px;
   }
 }
+/* The menu paw over a painting: a small plaque of the same shape. */
+.home-page .house-paw-artwork::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  background: var(--album-night);
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.home-page[data-paw-plaque] .house-paw-artwork::before {
+  opacity: 1;
+}
+@media (max-width: 767px) {
+  .home-page .house-paw-artwork::before {
+    inset: 0;
+  }
+}

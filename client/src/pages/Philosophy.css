@@ -10,20 +10,34 @@
 .ph {
   position: relative;
 }
-.ph :is(h1, h2, p, blockquote) {
+.ph-skip {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 100;
+  padding: 10px 18px;
+  background: var(--album-night);
+  color: var(--album-paper);
+  font: 400 15px / 1.2 var(--font-serif);
+  transform: translate(-50%, -160%);
+}
+.ph-skip:focus-visible {
+  transform: translate(-50%, 0);
+}
+.ph-page :is(h1, h2, p, blockquote) {
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 400;
 }
-.ph h1 {
+.ph-page h1 {
   font-size: clamp(42px, 6.3vw, 118px);
   line-height: 0.96;
   letter-spacing: -0.045em;
 }
-.ph h1 span {
+.ph-page h1 span {
   display: block;
 }
-.ph h2 {
+.ph-page h2 {
   font-size: clamp(40px, 5.2vw, 92px);
   line-height: 0.98;
   letter-spacing: -0.04em;
@@ -59,13 +73,26 @@
   min-height: 100svh;
   overflow: clip;
 }
-.ph[data-turning] .ph-turn {
-  height: 260svh;
+@media (prefers-reduced-motion: no-preference) {
+  .ph .ph-turn {
+    height: 260svh;
+  }
+  .ph .ph-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
 }
-.ph[data-turning] .ph-stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
+.ph-lift[data-jewel="bracelet"] {
+  --shape: url("/philosophy/turn/bracelet-front.webp");
+}
+.ph-lift[data-jewel="mirror"] {
+  --shape: url("/philosophy/turn/mirror-flowers.webp");
+}
+/* Jade is one stone: its rim is plain, without the photograph's holes. */
+.ph-lift[data-jewel="mirror"] .ph-edge {
+  background: color-mix(in srgb, var(--album-paper) 82%, var(--album-ink));
+  mask: var(--shape) 0 0 / 100% 100% no-repeat;
 }
 .ph-lift {
   --face: max(cos(var(--turn) * 180deg), -1 * cos(var(--turn) * 180deg));
@@ -79,8 +106,11 @@
   width: 140%;
   max-width: none;
   height: auto;
-  opacity: 0.34;
+  opacity: calc(0.12 + 0.22 * var(--face));
   transform: translateY(var(--fall)) var(--narrow);
+}
+.ph-jewel picture {
+  display: contents;
 }
 .ph-jewel {
   position: relative;
@@ -134,15 +164,12 @@
   border-radius: 999px;
   transform: rotateY(90deg);
 }
-.ph:not([data-turning]) :is(.ph-side, .ph-edge, .ph-shadow) {
-  display: none;
-}
 
 /* The bracelet lies across the whole page. */
 .ph-bracelet .ph-lift {
   --depth: 8;
   --fall: -11%;
-  --narrow: scaleY(calc(0.2 + 0.8 * var(--face)));
+  --narrow: scaleY(calc(0.12 + 0.88 * var(--face)));
   --spin: rotateX(calc(var(--turn) * 180deg));
   --over: rotateX(180deg);
   position: absolute;
@@ -163,10 +190,23 @@
   gap: 12px;
 }
 
+/* The gold flecks stop short of the glasses, so none shows through a lens. */
+.ph-revival .ph-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/mughal/zar-afshan.svg") 0 0 / 360px 360px;
+  mask: radial-gradient(ellipse 48% 36% at 50% 56%, transparent 82%, black);
+}
+.ph-revival h2 {
+  max-width: 15ch;
+}
+
 .ph-belief {
   padding: clamp(120px, 20vh, 220px) var(--album-gutter);
 }
-.ph .ph-belief p {
+.ph-page .ph-belief p {
   max-width: 25ch;
   margin-left: 40%;
   font-size: clamp(30px, 3.7vw, 64px);
@@ -186,7 +226,7 @@
 .ph-mirror .ph-lift {
   --depth: 11;
   --fall: -10%;
-  --narrow: scaleX(calc(0.16 + 0.84 * var(--face)));
+  --narrow: scaleX(calc(0.05 + 0.95 * var(--face)));
   --spin: rotateY(calc(var(--turn) * 180deg));
   --over: rotateY(180deg);
   justify-self: center;
@@ -195,6 +235,9 @@
 
 /* The Maharajah comes round to the rifle. */
 .ph-revival .ph-stage {
+  isolation: isolate;
+  background-image: url("/brand/folio/paper.svg");
+  background-size: 240px 240px;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   padding: clamp(84px, 11svh, 120px) var(--album-gutter) clamp(32px, 6svh, 64px);
@@ -221,7 +264,7 @@
   opacity: 1;
 }
 .ph-glasses:has(canvas[data-ready]) img,
-.ph[data-turning] .ph-glasses-side {
+.ph-glasses-side {
   visibility: hidden;
 }
 .ph-revival .ph-words {
@@ -250,54 +293,14 @@
   text-underline-offset: 0.18em;
 }
 
-/* Standing still, both sides are shown at once. */
-.ph:not([data-turning]) .ph-back {
-  position: relative;
-  transform: none;
-}
-.ph:not([data-turning]) .ph-bracelet .ph-stage {
-  min-height: 0;
-  padding: clamp(96px, 13svh, 150px) var(--album-gutter) 48px;
-}
-.ph:not([data-turning]) .ph-bracelet :is(h1, .ph-lift, .ph-words) {
-  position: relative;
-  inset: auto;
-}
-.ph:not([data-turning]) .ph-bracelet .ph-lift {
-  left: 50%;
-  margin-block: 32px;
-  translate: -50% 0;
-}
-.ph:not([data-turning]) .ph-bracelet .ph-words {
-  justify-content: end;
-}
-.ph:not([data-turning]) .ph-mirror .ph-stage {
-  padding-block: 80px;
-}
-.ph:not([data-turning]) .ph-mirror .ph-lift {
-  width: min(100%, 56svh);
-}
-.ph:not([data-turning]) .ph-glasses {
-  display: grid;
-  height: auto;
-  width: min(100%, 860px);
-  aspect-ratio: auto;
-  scale: 1;
-}
-.ph:not([data-turning]) .ph-glasses img {
-  position: static;
-  height: auto;
-  margin-block: -6%;
-}
-.ph:not([data-turning]) .ph-glasses canvas {
-  display: none;
-}
-
 @media (max-width: 767px) {
-  .ph[data-turning] .ph-turn {
-    height: 220svh;
+  .ph-lift[data-jewel="bracelet"] {
+    --shape: url("/philosophy/turn/bracelet-front-phone.webp");
   }
-  .ph h1 {
+  .ph-lift[data-jewel="mirror"] {
+    --shape: url("/philosophy/turn/mirror-flowers-phone.webp");
+  }
+  .ph-page h1 {
     font-size: 11.2vw;
   }
   .ph-bracelet h1 {
@@ -308,7 +311,7 @@
     top: 53%;
     width: 400vw;
   }
-  .ph .ph-belief p {
+  .ph-page .ph-belief p {
     margin-left: 0;
   }
   .ph-bracelet .ph-words {
@@ -334,5 +337,58 @@
   }
   .ph-eisa {
     grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 767px) {
+  .ph .ph-turn {
+    height: 220svh;
+  }
+}
+
+/* Standing still, both sides are shown at once. */
+@media (prefers-reduced-motion: reduce) {
+  .ph :is(.ph-side, .ph-edge, .ph-shadow) {
+    display: none;
+  }
+  .ph .ph-back {
+    position: relative;
+    transform: none;
+  }
+  .ph .ph-bracelet .ph-stage {
+    min-height: 0;
+    padding: clamp(96px, 13svh, 150px) var(--album-gutter) 48px;
+  }
+  .ph .ph-bracelet :is(h1, .ph-lift, .ph-words) {
+    position: relative;
+    inset: auto;
+  }
+  .ph .ph-bracelet .ph-lift {
+    left: 50%;
+    margin-block: 32px;
+    translate: -50% 0;
+  }
+  .ph .ph-bracelet .ph-words {
+    justify-content: end;
+  }
+  .ph .ph-mirror .ph-stage {
+    padding-block: 80px;
+  }
+  .ph .ph-mirror .ph-lift {
+    width: min(100%, 56svh);
+  }
+  .ph .ph-glasses {
+    display: grid;
+    height: auto;
+    width: min(100%, 860px);
+    aspect-ratio: auto;
+    scale: 1;
+  }
+  .ph .ph-glasses img {
+    visibility: visible;
+    position: static;
+    height: auto;
+  }
+  .ph .ph-glasses canvas {
+    display: none;
   }
 }

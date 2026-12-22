@@ -43,6 +43,14 @@ export default function Home() {
         });
       const { paw, monogram } = readBrandAnchors();
       setLightPaw(dark(paw.x, paw.y));
+      // Over a painting the paw takes a small plaque of its own, like the cards.
+      root?.toggleAttribute(
+        "data-paw-plaque",
+        Array.from(root.querySelectorAll(".painting")).some(item => {
+          const r = item.getBoundingClientRect();
+          return r.top <= paw.y && r.bottom >= paw.y;
+        })
+      );
       setLightMonogram(dark(monogram.x, monogram.y));
       // The floating monogram steps back while a heading or picture passes
       // under it, so it never sits on a word or a face.
@@ -54,7 +62,7 @@ export default function Home() {
         Boolean(mark && mark.width > 0) &&
           Array.from(
             root?.querySelectorAll<HTMLElement>(
-              ".painting-card, .home-sheet :is(h2, p, a, img, figure, .home-masquerade-arcade, .home-masquerade-pendant, .home-retail-ledge)"
+              ".painting, .home-sheet :is(h2, p, a, img, figure, .home-masquerade-arcade, .home-masquerade-pendant, .home-retail-ledge)"
             ) ?? []
           ).some(item => {
             const r = item.getBoundingClientRect();

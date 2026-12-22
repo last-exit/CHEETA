@@ -12,6 +12,10 @@
       "destination": "/collection/barrel.html"
     },
     {
+      "source": "/philosophy",
+      "destination": "/philosophy.html"
+    },
+    {
       "source": "/collection/:id",
       "destination": "/index.html"
     },

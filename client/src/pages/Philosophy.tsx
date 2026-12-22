@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { Link } from "wouter";
 import AlbumMount from "@/components/AlbumMount";
 import CheetahBar from "@/components/CheetahBar";
@@ -15,23 +15,38 @@ const GLASSES = { last: 30, file: (i: number) => `/gun/frame-film/1280/${String(
 /** Both photographs of one object, back to back, with a little depth between. */
 function Jewel({ name, front, back, width, height, eager }: {
   name: "bracelet" | "mirror";
-  front: { src: string; alt: string };
-  back: { src: string; alt: string };
+  front: string;
+  back: string;
   width: number;
   height: number;
   eager?: boolean;
 }) {
-  const load = eager ? {} : ({ loading: "lazy", decoding: "async" } as const);
+  const sides = { bracelet: ["bracelet-front", "bracelet-back"], mirror: ["mirror-flowers", "mirror-glass"] }[name];
+  const face = (side: string, alt: string, back = false) => (
+    <picture>
+      <source media="(max-width: 767px)" srcSet={`${ART}/${side}-phone.webp`} />
+      <img
+        className={back ? "ph-face ph-back" : "ph-face"}
+        src={`${ART}/${side}.webp`}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={eager ? undefined : "lazy"}
+        decoding={eager ? undefined : "async"}
+        fetchPriority={eager && !back ? "high" : undefined}
+      />
+    </picture>
+  );
   return (
-    <div className="ph-lift">
+    <div className="ph-lift" data-jewel={name}>
       <img className="ph-shadow" src={`${ART}/${name}-shadow.webp`} alt="" width={Math.round(width * 1.4)} height={Math.round(height * 1.4)} />
-      <div className="ph-jewel" style={{ "--shape": `url("${front.src}")` } as CSSProperties}>
-      <img className="ph-face" {...front} {...load} width={width} height={height} fetchPriority={eager ? "high" : undefined} />
-      {[-3, -2, -1, 0, 1, 2, 3].map(z => (
-        <span key={z} className="ph-edge" style={{ "--z": z } as CSSProperties} aria-hidden="true" />
-      ))}
-      <span className="ph-side" aria-hidden="true" />
-      <img className="ph-face ph-back" {...back} {...load} width={width} height={height} />
+      <div className="ph-jewel">
+        {face(sides[0], front)}
+        {[-3, -2, -1, 0, 1, 2, 3].map(z => (
+          <span key={z} className="ph-edge" style={{ "--z": z } as CSSProperties} aria-hidden="true" />
+        ))}
+        <span className="ph-side" aria-hidden="true" />
+        {face(sides[1], back, true)}
       </div>
     </div>
   );
@@ -44,10 +59,17 @@ function Jewel({ name, front, back, width, height, eager }: {
  */
 export default function Philosophy() {
   const page = useRef<HTMLElement>(null);
-  const veiled = useVeiledMark(page, ".ph h1, .ph h2, .ph-words, .ph-jewel, .ph-glasses, .cheetah-crest");
+  const veiled = useVeiledMark(page, ".ph-page :is(h1, h2), .ph-belief p, .ph-words, .ph-jewel, .ph-glasses, .cheetah-crest");
+
+  useEffect(() => {
+    const before = document.title;
+    document.title = "Philosophy · Cheeta Jewels";
+    return () => {
+      document.title = before;
+    };
+  }, []);
 
   useGunMotion(page, ({ gsap, ScrollTrigger }, el) => {
-    el.dataset.turning = "";
     el.querySelectorAll<HTMLElement>(".ph-turn").forEach(section => {
       const canvas = section.querySelector("canvas");
       const frames: HTMLImageElement[] = [];
@@ -81,17 +103,20 @@ export default function Philosophy() {
         });
       // It rests on each side for a while, and turns between.
       gsap.timeline({ scrollTrigger: { trigger: section, start: "top top", end: "bottom bottom", scrub: 0.7 } })
-        .to(state, { turn: 1, duration: 0.66, ease: "sine.inOut", onUpdate: draw }, 0.12)
+        .to(state, { turn: 1, duration: 0.66, ease: "power2.inOut", onUpdate: draw }, 0.12)
         .set({}, {}, 1);
     });
-    return () => delete el.dataset.turning;
   });
 
   return (
     <main ref={page} className="ph">
+      <a className="ph-skip" href="#ph-belief">
+        Skip to the text
+      </a>
       <CheetahBar tone="dark" />
       <HeaderWordmark dark={false} veiled={veiled} />
 
+      <div className="ph-page">
       <header className="ph-turn ph-bracelet">
         <div className="ph-stage">
           <h1 id="philosophy-title">
@@ -102,8 +127,8 @@ export default function Philosophy() {
             eager
             width={2800}
             height={680}
-            front={{ src: `${ART}/bracelet-front.webp`, alt: "The front of a Mughal gold bracelet: carved emeralds and diamonds" }}
-            back={{ src: `${ART}/bracelet-back.webp`, alt: "The back of the same bracelet, covered in red and green enamel flowers" }}
+            front="The front of a Mughal gold bracelet: carved emeralds and diamonds"
+            back="The back of the same bracelet, covered in red and green enamel flowers"
           />
           <div className="ph-words">
             <p>The stones face the world. The flowers on the back are for the one who wears it.</p>
@@ -112,7 +137,7 @@ export default function Philosophy() {
         </div>
       </header>
 
-      <section className="ph-belief" aria-label="What the house believes">
+      <section id="ph-belief" className="ph-belief" aria-label="What the house believes">
         <p>
           The jewellers of Mughal India finished the side that lies against the skin as richly as the side that shows.
           Only the wearer knew. That is our idea of luxury.
@@ -125,8 +150,8 @@ export default function Philosophy() {
             name="mirror"
             width={1200}
             height={1150}
-            front={{ src: `${ART}/mirror-flowers.webp`, alt: "The back of a pale jade hand mirror, inlaid with red flowers in gold" }}
-            back={{ src: `${ART}/mirror-glass.webp`, alt: "The glass of the same mirror, holding a woman in the lace-edged Masquerade glasses" }}
+            front="The back of a pale jade hand mirror, inlaid with red flowers in gold"
+            back="The glass of the same mirror, holding a woman in the lace-edged Masquerade glasses"
           />
           <div className="ph-words">
             <h2 id="ph-mask-title">To see, and not be seen.</h2>
@@ -138,9 +163,9 @@ export default function Philosophy() {
         </div>
       </section>
 
-      <section className="ph-turn ph-revival" aria-labelledby="vintage-revival-title">
+      <section className="ph-turn ph-revival" aria-labelledby="ph-rifle-title">
         <div className="ph-stage">
-          <h2 id="vintage-revival-title">Vintage revival</h2>
+          <h2 id="ph-rifle-title">Glasses from the front. Rifles from the side.</h2>
           <div className="ph-glasses">
             <img
               src={GLASSES.file(0)}
@@ -162,8 +187,8 @@ export default function Philosophy() {
             />
           </div>
           <div className="ph-words">
-            <p>Cheeta brings the shapes and details of the seventies and nineties into eyewear and jewellery.</p>
             <p>Maharajah has octagonal lenses, and each of its temples is a rifle.</p>
+            <p>Cheeta brings the shapes and details of the seventies and nineties into eyewear and jewellery.</p>
             <Link href="/collection/barrel" className="house-cartouche">
               The Gun Collection
             </Link>
@@ -197,6 +222,7 @@ export default function Philosophy() {
         </div>
       </section>
 
+      </div>
       <HouseFooter />
     </main>
   );
