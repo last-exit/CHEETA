@@ -147,17 +147,13 @@
   bottom: 0;
   transform: translateX(-50%) scaleY(-1);
 }
-/* The clasp holds the frame at the seam. */
-.home-masquerade > .lace {
-  z-index: 3;
-}
 .home-masquerade-inner {
   display: grid;
   justify-items: center;
   gap: 22px;
   width: min(var(--album-content), calc(100% - 2 * var(--album-gutter)));
   margin-inline: auto;
-  /* Clear of the pendant hanging from the clasp. */
+  /* Clear of the pendant hanging at its head. */
   padding-top: calc(var(--pendant) * 1.08 + clamp(28px, 3.4vw, 52px));
 }
 .home-masquerade-after {

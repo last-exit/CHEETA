@@ -1,4 +1,4 @@
-/* The Gun Collection page: five rooms joined at gilt seams. */
+/* The Gun Collection page: its rooms, one after another. */
 .collection-page.collection-barrel {
   background: var(--album-paper);
   background-image: none;
@@ -7,12 +7,6 @@ html:has(.collection-barrel) {
   scroll-behavior: auto;
 }
 
-/* The house's gold clasp, where two rooms meet. */
-.gun-seam {
-  position: relative;
-  z-index: 6;
-  height: 0;
-}
 /* A line set to rise from behind its own edge keeps room for its ascenders and
    descenders, so the edge never cuts a letter. */
 .gm-line-mask {

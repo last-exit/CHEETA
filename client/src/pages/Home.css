@@ -207,3 +207,23 @@
 .home-skip-link:focus-visible {
   transform: translate(-50%, 0);
 }
+
+/* The album below the hero: one ground, the painted borders and the foot of the page between them. */
+.home-album { background: var(--album-ground); color: var(--album-ink); }
+.home-album :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+.home-album .house-footer { background: var(--album-ground); padding: 70px calc(var(--rim) + 3vw) calc(var(--gold) + 34px); overflow: clip; }
+.home-album .house-footer::before { display: block; opacity: 0.42; }
+/* The menu paw keeps a small paper plaque of its own over the border. */
+.home-album[data-paw-paper] .house-paw-artwork::before {
+  content: ""; position: absolute; inset: -8px; background: var(--album-ground);
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+}
+/* The cheetah comes in from behind the painted border, in long low bounds, and stops on its vine. */
+.home-album .cheetah-crest[data-run="wait"] img { transform: translateX(-60vw); }
+.home-album .cheetah-crest[data-run="in"] img { animation: cheetah-run 1500ms cubic-bezier(0.3, 0.55, 0.35, 1) backwards, cheetah-bound 250ms ease-in-out 6 alternate; }
+@keyframes cheetah-run { from { transform: translateX(-60vw); } }
+@keyframes cheetah-bound { from { translate: 0 0; rotate: 0deg; } to { translate: 0 -9px; rotate: -2deg; } }
+@media (max-width: 767px) { .home-album .house-footer { padding: 56px var(--gold) 60px; } }
+@media (prefers-reduced-motion: reduce) {
+  .home-album .cheetah-crest img { animation: none; transform: none; }
+}

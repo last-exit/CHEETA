@@ -1,0 +1,102 @@
+/* Homepages below the unchanged Icon Livin' hero. GT Sectra and DM Sans only; no drawn ornament, no rules, no fades. */
+.f-words { display: grid; justify-items: start; align-content: start; gap: 24px; }
+.f-words p { max-width: 32ch; margin: 0; font: 400 clamp(20px, 1.75vw, 28px) / 1.35 var(--font-serif); }
+.lab > section > img { max-width: none; }
+
+/* 1. Two Riders ------------------------------------------------------------ */
+.ride { position: relative; overflow: hidden; aspect-ratio: 1342 / 1640; }
+.ride > img { position: absolute; width: 115.28%; height: auto; left: -7.7%; top: -6.2%; }
+.lab > .ride h2 { position: absolute; left: 5vw; top: 25.6%; width: min-content; font-size: 11.6vw; line-height: 0.86; color: var(--album-maroon); }
+.ride-gun { display: grid; grid-template-columns: repeat(12, 1fr); padding: 7vw 0 0; overflow: hidden; }
+.ride-gun .f-story { grid-column: 8 / 13; z-index: 1; }
+.ride-gun > img { grid-column: 1 / 13; width: 94vw; height: auto; margin: -8vw 0 0 3vw; }
+.ride-gun .f-words:last-child { grid-column: 1 / 9; margin-top: 2vw; padding-left: var(--album-gutter); }
+.ride-mask { display: grid; grid-template-columns: 46vw 1fr; column-gap: 6vw; padding: 9vw var(--album-gutter) 0 0; align-items: start; }
+.ride-mask img { display: block; width: 100%; height: auto; }
+.ride-mask > img:first-child { grid-row: 1 / 3; }
+.ride-mask > img:last-child { width: 27vw; margin-top: 7vw; justify-self: end; }
+.ride-treasury { display: grid; grid-template-columns: 5fr 7fr; gap: 5vw; align-items: end; padding: 0 var(--album-gutter) 3vw; }
+.ride-treasury .f-words { align-self: center; }
+.ride-treasury > :last-child { width: 56%; justify-self: center; }
+
+/* 2. The Hunt -------------------------------------------------------------- */
+.hunt { height: 460svh; }
+.hunt-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.hunt-stage img { position: absolute; left: 0; top: 0; max-width: none; width: 2185px; height: 1420px; transform-origin: 0 0; will-change: transform; }
+.hunt-words { display: grid; grid-template-columns: 7fr 5fr; gap: 4vw; align-items: end; padding: 8vw var(--album-gutter) 9vw; }
+.lab > .hunt-words h2 { font-size: 12.6vw; line-height: 0.84; color: var(--album-maroon); }
+.hunt-rooms { display: grid; grid-template-columns: repeat(3, 1fr); padding-bottom: 2vw; }
+.hunt-rooms > div { display: grid; grid-template-rows: 54vw auto auto; justify-items: start; gap: 18px; }
+.hunt-rooms img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.hunt-rooms > div > :not(:first-child) { margin-left: 2.4vw; }
+.hunt-jewel { display: block; width: 100%; height: 100%; overflow: hidden; }
+.hunt-rooms .hunt-jewel img { width: 88%; height: auto; margin-inline: auto; }
+.hunt-rooms .hunt-jewel img + img { width: 50%; margin-top: 2.6vw; }
+.lab > .hunt-rooms h2 { font-size: 3.5vw; margin-top: 12px; }
+
+/* 4. The Names -------------------------------------------------------------- */
+.name { position: relative; display: grid; justify-items: center; text-align: center; }
+.lab > .name h2 { text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.74; white-space: nowrap; color: var(--album-maroon); }
+.name-gun { display: block; justify-items: normal; height: 260svh; }
+.name-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: white; }
+.lab > .name-gun h2 { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -84%; font-size: 21vw; }
+.name-stage img { position: absolute; top: 50%; left: 50%; width: 74vw; max-width: none; height: auto; translate: calc(-50% + (1 - min(1, var(--p, 0) * 1.25)) * 66vw) -30%; }
+/* The red glass colours the letters it passes over. */
+.name-stage .name-lens { mix-blend-mode: multiply; }
+.name-stage .house-cartouche { position: absolute; left: 50%; bottom: 6svh; translate: -50% 0; }
+.name-mask { padding-top: 5vw; }
+.lab > .name-mask h2 { font-size: 13.6vw; }
+.name-mask img { position: relative; width: 50vw; height: auto; margin: 4vw 0 2.4vw; }
+.name-treasury { padding: 13vw 0 9vw; }
+.lab > .name-treasury h2 { font-size: 18vw; }
+.name-treasury img { position: relative; width: 50vw; height: auto; margin: -16vw 0 2vw; }
+.name-emperors img { display: block; width: 100%; height: auto; }
+.name-emperors > div { display: grid; grid-template-columns: 7fr 5fr; gap: 4vw; align-items: end; padding: 6vw var(--album-gutter) 3vw; }
+.lab > .name-emperors h2 { font-size: 9.6vw; line-height: 0.88; }
+
+@media (max-width: 767px) {
+  .f-words { gap: 18px; }
+  .ride { aspect-ratio: auto; height: 100svh; }
+  .ride > img { width: auto; height: 113.2%; top: -6.2%; left: -47vw; }
+  .lab > .ride h2 { left: 22px; top: 23.5%; font-size: 14.4vw; }
+  .ride-gun { display: flex; flex-direction: column; gap: 0; padding-top: 64px; }
+  .ride-gun .f-story { padding: 0 24px; }
+  .ride-gun > img { width: 112vw; margin: 64px 0 28px 5vw; }
+  .ride-gun .f-words:last-child { margin: 0; padding: 0 24px; }
+  .ride-mask { display: block; padding: 88px 0 0; }
+  .ride-mask > img:first-child { width: 86vw; }
+  .ride-mask .f-words { padding: 28px 24px 40px; }
+  .ride-mask > img:last-child { width: 58vw; margin: 0 0 0 auto; }
+  .ride-treasury { display: flex; flex-direction: column; align-items: stretch; gap: 44px; padding: 80px 24px 24px; }
+  .ride-treasury .f-words { align-self: start; }
+  .ride-treasury > :last-child { width: 62%; align-self: center; }
+
+  .hunt { height: 380svh; }
+  .hunt-words { display: block; padding: 64px 24px 80px; }
+  .lab > .hunt-words h2 { font-size: 18.6vw; margin-bottom: 28px; }
+  .hunt-rooms { grid-template-columns: 1fr; gap: 64px; }
+  .hunt-rooms > div { grid-template-rows: 118vw auto auto; gap: 14px; }
+  .hunt-rooms > div:last-child { grid-template-rows: auto; }
+  .hunt-rooms > div > :not(:first-child) { margin-left: 24px; }
+  .lab > .hunt-rooms h2 { font-size: 11vw; }
+  .hunt-rooms .hunt-jewel img + img { margin-top: 24px; }
+
+  .name-gun { height: 230svh; }
+  .lab > .name-gun h2 { white-space: normal; font-size: 41vw; line-height: 0.8; translate: 0 -62%; }
+  .name-stage img { width: 122vw; translate: calc(-50% + (1 - min(1, var(--p, 0) * 1.25)) * 96vw) 34%; }
+  .name-stage .house-cartouche { bottom: 9svh; }
+  .name-mask { padding-top: 40px; }
+  .name-mask img { width: 100vw; margin: 22px 0 24px; }
+  .name-treasury { padding: 110px 0 88px; }
+  .name-treasury img { width: 66vw; margin: -18vw 0 20px; }
+  .name-emperors img { height: 74svh; object-fit: cover; object-position: 40% 50%; }
+  .name-emperors > div { display: block; padding: 48px 24px 24px; }
+  .lab > .name-emperors h2 { font-size: 16vw; margin-bottom: 24px; }
+}
+
+/* Still layouts: the painting is whole, the glasses are simply there. */
+@media (prefers-reduced-motion: reduce) {
+  .hunt { height: 100svh; }
+  .name-gun { height: 100svh; }
+  .name-stage img { translate: -50% -30%; }
+}

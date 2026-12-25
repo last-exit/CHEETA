@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import ArcText from "@/components/ArcText";
 import { Link, useSearchParams } from "wouter";
-import Lace from "@/components/Lace";
 import CheetahBar from "@/components/CheetahBar";
 import HeaderWordmark from "@/components/HeaderWordmark";
 import { HouseFooter } from "@/components/HouseFooter";
@@ -114,7 +113,6 @@ export default function Retail() {
       </header>
 
       <div className="album-page">
-        <Lace hang="up" />
       <div className="catalogue-shell house-container">
         <div className="retail-preview-banner">
           <Link href="/cart" className="retail-contact">

@@ -11,14 +11,12 @@ brand, not decoration to be trimmed. The house vocabulary:
 
 - gold-flecked ivory paper (zar-afshan),
 - whole, uncropped pieces lying on the paper,
-- the lace seam with its gold diamond clasp between rooms,
 - painted album flowers,
 - real Mughal paintings, edge to edge (below),
 - one footer, the same on every page.
 
-**Each page is its own world.** The homepage alone sets its
-album-paper rooms between full-screen Mughal paintings. That look
-is unique to the homepage and is not applied to other pages. The shop
+**Each page is its own world.** The homepage is a Mughal album between two painted
+borders (below). Its borders are not yet applied to other pages. The shop
 (`/retail`, product pages) keeps its own album margins. The collections, Hayrat,
 Philosophy, the Founder and the rest each have their own setting and
 background, built from the shared tokens, type and components below.
@@ -118,7 +116,8 @@ placed for its shape. Under it: name, kind and `AED` price, one CTA.
 
 - **Never a thin rule.** No hairline borders, separators, underlines at rest or progress lines, anywhere.
 - **Inside a room:** space. The gold flourish (`Ornament`) lives in the footer crest and the 404 only.
-- **Between rooms of the homepage and the shop:** the lace seam with the gold clasp (`Lace`).
+- **Between rooms:** nothing drawn. The gold diamond clasp with its dots (`Lace`) was removed from
+  the whole site on 2026-12-23 at the owner's request. Never bring it back.
 - `FlowerBed` is planted once on the homepage. It is not a stock corner decoration.
 
 ### The footer
@@ -127,17 +126,33 @@ placed for its shape. Under it: name, kind and `AED` price, one CTA.
 signature and the links on illuminated paper. It keeps its own ink on pages that swap
 theirs. No picture sits above it: a painting must belong to a scene, never fill a gap.
 
-### The homepage paintings
+### The homepage album
 
-`HomePainting` shows one real Mughal painting edge to edge with one small
-night card on it. The card is a page of its own, inside the painted gold border of a Mughal
-album page (`mughal/album/gold-frame.webp`), and a band of the same border finishes every
-painting above and below, so a painting never meets paper with a bare cut. Only
-real, credited paintings: no 3D scenes, no code-modelled pictures. The painting drifts a
-little with the scroll; the card never moves. Over a painting the menu paw takes a small plaque
-and the monogram steps back; on paper the plaque is paper, so a vine never tangles with it. Phones get their own tall crop
-(`*-tall.webp`) with the subject above the card. The valley behind the Gun album is the
-one picture still made by `scripts/painting/`.
+`Home` opens on the Icon Livin' hero (`HomeCinema`), which never changes. Below it
+`HomeAlbum` is one long sheet of gold paper between the painted borders of `AlbumFrame`. The
+borders stand still at the sides only: never a strip along the top, the bottom or between sections.
+
+**Joins:** nothing slides over anything, and there are no fades. A picture opens out of the paper
+to the borders, then draws back to one side and uncovers its words (`lib/albumPicture.ts`). The
+paper's pattern runs on unbroken from section to section.
+
+Movement belongs to the thing that moves, and uses only real paintings and photographs:
+
+- the eye travels across the hunt painting while its two cheetahs and small buck really run
+  (`HomeHunt`, lifted from the painting itself), behind its trees, to "Kept by emperors."; as the
+  painting settles, a cheetah and the buck run on out of it, as figures in Mughal albums do,
+- the Maharajah turns, from its real film, until its temples are rifles,
+- the Masquerade opens from the mask alone to the whole portrait; its title turns from maroon to
+  white exactly where the picture passes behind it,
+- the Treasury opens on a painted palace, then its pieces pass one at a time while the painting
+  moves to a new corner; the emerald swings on its own ring (`useSwing`),
+- the Gun title rises once from its own line; the footer cheetah runs in along its vine.
+
+Only the shown piece's own photograph goes beside its name: the `savanah-still-*` portraits show a
+different frame, and `retail-jewellery.webp` a different ring.
+
+`useScrollProgress` eases everything that follows the scroll. With reduced motion every
+picture is complete and still, and no link or word is lost.
 
 `AlbumMount` mounts a photograph in the real painted flower margin of a Mughal
 album page. Photographs use it; cards on paintings use the gold border.

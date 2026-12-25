@@ -1,0 +1,147 @@
+/* Four homepages on one white ground. GT Sectra and DM Sans only; no drawn ornament, no rules, no fades. */
+.lab .caps { margin: 0; font: 400 1em / 0.8 var(--font-serif); letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; color: var(--album-maroon); }
+.lab .caps small { display: block; font-size: 0.17em; line-height: 1; letter-spacing: 0.02em; text-transform: none; }
+.lab > section h2 { margin: 0; font: 400 clamp(44px, 6.6vw, 112px) / 0.94 var(--font-serif); letter-spacing: -0.03em; color: var(--album-ink); }
+.lab .house-cartouche { font-size: clamp(20px, 1.6vw, 26px); }
+.lab .house-footer { padding-top: clamp(60px, 7vw, 110px); }
+.h-piece { display: block; color: var(--album-ink); font: 400 clamp(20px, 1.8vw, 28px) / 1 var(--font-serif); text-decoration: none; text-align: center; }
+.h-piece img { display: block; width: 100%; height: auto; margin-bottom: 16px; transition: transform 900ms var(--ease-editorial); }
+.h-piece:hover img { transform: translateY(-6px); }
+.h-piece.hangs:hover img { transform: none; }
+.lab-pick { position: fixed; z-index: 60; right: 14px; bottom: 14px; display: flex; gap: 2px; padding: 4px; background: white; font: 500 14px/1 var(--font-sans); }
+.lab-pick a { padding: 12px 14px; color: var(--album-ink); text-decoration: none; }
+.lab-pick a[aria-current] { background: var(--album-maroon); color: white; }
+
+/* 1. The Rider ------------------------------------------------------------ */
+.rider { position: relative; overflow: hidden; aspect-ratio: 1342 / 1640; }
+.rider > img { position: absolute; max-width: none; width: 115.28%; height: auto; left: -7.7%; top: -6.2%; }
+.rider .caps { position: absolute; left: 5vw; top: 27.4%; font-size: 13.6vw; }
+.rider .caps small { margin: 0.55em 0 0 0.35em; }
+.rider-gun { display: grid; grid-template-columns: 5fr 7fr; align-items: center; gap: 0 4vw; padding: 9vw 0 8vw; }
+.rider-gun .rider-words { padding-left: var(--album-gutter); }
+.rider-frame { width: calc(100% - var(--album-gutter)); height: auto; }
+.rider-film { position: relative; grid-column: 1 / -1; margin-top: 7vw; }
+.rider-film video { display: block; width: 100%; height: min(100svh, 56.25vw); object-fit: cover; object-position: 50% 30%; }
+.rider-words { display: grid; justify-items: start; gap: 24px; }
+.rider-mask { display: grid; grid-template-columns: 58vw 1fr; align-items: center; gap: 6vw; }
+.rider-mask img { display: block; width: 100%; height: auto; }
+.rider-treasury { display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; padding: 0 var(--album-gutter) 4vw; }
+.rider-treasury > :nth-child(1) { grid-column: 7 / 12; grid-row: 1; }
+.rider-treasury > :nth-child(2) { grid-column: 1 / 7; grid-row: 1; align-self: center; }
+.rider-treasury > :nth-child(3) { grid-column: 1 / 7; grid-row: 2; margin-top: 4vw; }
+.rider-treasury > :nth-child(4) { grid-column: 8 / 11; grid-row: 2; }
+
+/* 2. Through the Name ------------------------------------------------------ */
+.palace { height: 330svh; }
+.palace-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: white; }
+.palace-stage :is(img, svg) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.palace-stage img { object-fit: cover; transform: scale(calc(1.14 - 0.14 * var(--in, 0))); transform-origin: 50% 55%; }
+.palace-stage text { font: 700 23.6vw / 1 var(--font-serif); text-anchor: middle; dominant-baseline: central; }
+.palace-stage .tall { display: none; }
+.palace-line { position: absolute; left: 0; right: 0; bottom: 8svh; margin: 0; text-align: center; font: 400 clamp(26px, 3vw, 48px) / 1 var(--font-serif); color: var(--album-maroon); opacity: calc(1 - 9 * var(--in, 0)); }
+.room { display: grid; justify-items: center; padding: 11vw var(--album-gutter) 0; text-align: center; }
+.lab > .room h2 { font-size: 19vw; line-height: 0.8; letter-spacing: -0.04em; color: var(--album-maroon); }
+.room h2 a { color: inherit; text-decoration: none; }
+.room > img { width: 62vw; height: auto; margin: 4.5vw 0 3vw; }
+.room-mask > img { width: 100vw; aspect-ratio: 16 / 8; object-fit: cover; object-position: 50% 40%; margin-inline: calc(var(--album-gutter) * -1); }
+.room-treasury > img { width: 44vw; }
+
+/* 3. The Leaf -------------------------------------------------------------- */
+.leaf { position: relative; height: 100svh; min-height: 62.5vw; overflow: hidden; }
+.leaf > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; }
+.leaf .caps { position: absolute; left: 0; right: 0; bottom: 7.6%; text-align: center; font-size: 10.6vw; text-indent: 0.05em; }
+.leaf .caps small { display: none; }
+.plate { display: grid; justify-items: center; gap: 26px; padding: 11vw var(--album-gutter) 0; text-align: center; }
+.plate > img { width: 66vw; height: auto; margin-bottom: 2vw; }
+.plate-mask > img { width: 52vw; }
+.plate-treasury > div { display: grid; grid-template-columns: 1fr 1.25fr 0.8fr; align-items: end; gap: 5vw; width: 100%; margin-bottom: 3vw; }
+
+.leaf-gallery { display: grid; grid-template-columns: 4fr 3.45fr 4fr; align-items: end; gap: 4vw; padding: 12vw var(--album-gutter) 3vw; }
+.leaf-gallery img { display: block; width: 100%; height: auto; }
+.leaf-gallery p { max-width: 24ch; margin: 24px 0 18px; font: 400 clamp(20px, 1.7vw, 27px) / 1.35 var(--font-serif); }
+
+/* 4. The Maharajah --------------------------------------------------------- */
+.turn { height: 340svh; }
+.turn-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: white; }
+.turn .caps { position: absolute; top: 12svh; left: 0; right: 0; text-align: center; font-size: min(17vw, 30svh); text-indent: 0.05em; }
+.turn .caps small { display: none; }
+.turn canvas { position: absolute; left: 50%; bottom: 1svh; width: min(92vw, 116svh); height: auto; translate: -50% 0; mix-blend-mode: multiply; }
+.turn-stage > p { position: absolute; bottom: 7svh; margin: 0; font: 400 clamp(28px, 3vw, 50px) / 1 var(--font-serif); letter-spacing: -0.02em; color: var(--album-ink); transition: opacity 420ms ease; }
+.turn-front { left: var(--album-gutter); }
+.turn-side { left: var(--album-gutter); opacity: 0; }
+.turn[data-step="side"] .turn-side, .turn[data-step="front"] .turn-front { transition-delay: 260ms; }
+.turn[data-step="side"] .turn-side, .turn[data-step="front"] .turn-front { opacity: 1; }
+.turn[data-step="side"] .turn-front, .turn[data-step="turn"] .turn-front { opacity: 0; }
+.turn-stage .house-cartouche { position: absolute; right: var(--album-gutter); bottom: calc(7svh - 8px); }
+.turn-hunt img { display: block; width: 100%; height: auto; }
+.turn-emperors { display: grid; grid-template-columns: 7fr 5fr; gap: 5vw; align-items: end; padding: 7vw var(--album-gutter) 9vw; }
+.lab > .turn-emperors h2 { font-size: 10vw; }
+.turn-emperors p { max-width: 34ch; margin: 0 0 22px; font: 400 clamp(20px, 1.7vw, 27px) / 1.35 var(--font-serif); }
+.turn-pair { display: grid; grid-template-columns: 1fr 1fr; padding-bottom: 3vw; }
+.turn-pair > div { display: grid; grid-template-rows: 50vw auto auto; justify-items: start; gap: 22px; }
+.turn-pair > div > :not(:first-child) { margin-left: 5vw; }
+.turn-mask img { width: 100%; height: 100%; object-fit: cover; object-position: 56% 50%; }
+.turn-treasury .h-piece { justify-self: center; width: 84%; }
+.turn-treasury .h-piece span { display: none; }
+.lab > .turn-pair h2 { font-size: 5.4vw; }
+
+@media (max-width: 767px) {
+  .rider { aspect-ratio: auto; height: 100svh; }
+  .rider > img { width: auto; height: 113.2%; top: -6.2%; left: -47vw; }
+  .rider .caps { left: 20px; top: 25%; font-size: 17.4vw; letter-spacing: 0.02em; }
+  .rider .caps small { font-size: 0.3em; margin: 0.3em 0 0 0.1em; }
+  .rider-gun { grid-template-columns: 1fr; gap: 28px; padding: 72px 0 0; }
+  .rider-gun .rider-words { padding: 0 24px; }
+  .rider-frame { width: calc(100vw - 32px); justify-self: center; }
+  .rider-film { margin-top: 24px; }
+  .rider-film video { height: auto; aspect-ratio: 4 / 5; object-position: 34% 50%; }
+  .rider-mask { padding-top: 72px; }
+  .rider-mask { display: block; }
+  .rider-mask img { aspect-ratio: 4 / 5; object-fit: cover; }
+  .rider-words { gap: 18px; }
+  .rider-mask .rider-words { padding: 32px 24px 0; }
+  .rider-treasury { display: flex; flex-direction: column; align-items: stretch; gap: 48px; padding: 72px 24px 24px; }
+  .rider-treasury > :nth-child(2) { order: -1; align-self: start; }
+  .rider-treasury > :nth-child(3), .rider-treasury > :nth-child(4) { margin: 0; }
+  .rider-treasury > :nth-child(4) { width: 62%; align-self: center; }
+
+  .palace-stage .wide { display: none; }
+  .palace-stage .tall { display: inline; font-size: 49vw; }
+  .palace-line { font-size: 38px; bottom: 11svh; }
+  .room { padding: 88px 24px 0; }
+  .room > img { width: 92vw; margin: 34px 0 26px; }
+  .room-mask > img { width: 100vw; aspect-ratio: 4 / 5; margin-inline: -24px; }
+  .room-treasury > img { width: 84vw; }
+
+  .leaf { min-height: 640px; display: grid; grid-template-rows: 62svh 1fr; background: white; }
+  .leaf > img { position: static; height: 100%; object-position: 52% 45%; }
+  .leaf .caps { position: static; place-self: center; font-size: 20.5vw; letter-spacing: 0.02em; }
+  .leaf .caps small { display: block; margin-top: 0.4em; font-size: 0.4em; }
+  .plate { padding: 80px 24px 0; gap: 18px; }
+  .plate > img { width: 92vw; }
+  .plate-mask > img { width: 100vw; aspect-ratio: 4 / 5; object-fit: cover; }
+  .plate-treasury > div { grid-template-columns: 1.4fr 1fr; gap: 32px 24px; }
+  .plate-treasury .hangs { grid-column: 1 / -1; grid-row: 1; }
+
+  .leaf-gallery { grid-template-columns: 1.16fr 1fr; gap: 18px; padding: 88px 24px 16px; }
+  .leaf-gallery div { grid-column: 1 / -1; margin-top: 14px; }
+
+  .turn .caps { top: 15svh; font-size: 21vw; letter-spacing: 0.02em; }
+  .turn canvas { width: 118vw; bottom: 30svh; }
+  .turn-stage > p { left: 24px; bottom: 19svh; font-size: 34px; }
+  .turn-stage .house-cartouche { right: auto; left: 24px; bottom: 9svh; }
+  .turn-hunt img { height: 78svh; object-fit: cover; object-position: 40% 50%; }
+  .turn-emperors { display: block; padding: 56px 24px 72px; }
+  .lab > .turn-emperors h2 { font-size: 17vw; margin-bottom: 24px; }
+  .turn-pair { grid-template-columns: 1fr; gap: 72px; }
+  .turn-pair > div { grid-template-rows: auto; gap: 18px; }
+  .turn-pair > div > :not(:first-child) { margin-left: 24px; }
+  .turn-mask img { aspect-ratio: 4 / 5; }
+  .lab > .turn-pair h2 { font-size: 13vw; }
+}
+
+/* Still layouts: the painting and the glasses are simply there. */
+@media (prefers-reduced-motion: reduce) {
+  .palace, .turn { height: 100svh; }
+  .h-piece img { transition: none; }
+}

@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import { Link } from "wouter";
-import Lace from "@/components/Lace";
 import { CHEETA_EMAIL, CHEETA_PHONE_DISPLAY, CHEETA_PHONE_HREF } from "@/lib/cheetaContact";
 import { responsiveImage } from "@/lib/responsiveImage";
 import { arrive, breeze, riseLines, useGunMotion } from "./gunMotion";
@@ -171,8 +170,6 @@ export default function GunInvitation() {
             <img {...still} alt="" width={810} height={1013} loading="lazy" decoding="async" />
           </span>
         </Link>
-        {/* The seam to the close: the house's gold clasp on the gilt rule. */}
-        <Lace hang="down" className="lace-below" />
       </nav>
     </>
   );

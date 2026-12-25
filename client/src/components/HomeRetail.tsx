@@ -1,7 +1,6 @@
 import Garden from "@/components/Garden";
 import { Link } from "wouter";
 import { RETAIL_PRODUCTS } from "@/data/retailCatalog";
-import Lace from "./Lace";
 
 /**
  * Retail as a page from a Mughal album: painted flower margins down each side,
@@ -16,7 +15,6 @@ export default function HomeRetail() {
       className="home-retail"
       aria-labelledby="home-retail-title"
     >
-      <Lace hang="up" />
       <div className="home-retail-frieze" aria-hidden="true" />
       <div className="home-retail-inner">
         <header className="home-retail-head" data-editorial-reveal>

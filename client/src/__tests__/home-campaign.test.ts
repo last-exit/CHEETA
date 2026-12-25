@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Router } from "wouter";
@@ -19,78 +20,52 @@ const render = () =>
     createElement(Router, { ssrPath: "/" }, createElement(Home))
   );
 
-describe("Campaign-led homepage", () => {
-  it("leads from one opening film to Gun, Masquerade and the house philosophy", () => {
+describe("The homepage album", () => {
+  it("keeps the one Icon Livin' film first, then leads through the house", () => {
     const markup = render();
     expect(markup.match(/<video\b/g)).toHaveLength(1);
-    expect(markup).toContain('href="/collection/barrel"');
-    expect(markup).toContain('href="/collection/masquerade"');
-    expect(markup).toContain('href="/philosophy"');
-    expect(markup.indexOf('class="home-opening"')).toBeLessThan(
-      markup.indexOf('id="characters"')
-    );
-    expect(markup.indexOf('id="characters"')).toBeLessThan(
-      markup.indexOf('class="home-masquerade"')
-    );
-    expect(markup).toContain('href="/privacy"');
-    expect(markup).toContain('href="/contact"');
-  });
-  it("sets the rooms between three real paintings, each with one card", () => {
-    const markup = render();
-    for (const name of ["hunt", "palace", "terrace"]) expect(markup).toContain(`/home/paintings/${name}.webp`);
-    expect(markup.match(/class="painting-card"/g)).toHaveLength(3);
-    expect(markup).not.toMatch(/<canvas|\/world\//);
-    expect(markup).toContain("Kept by emperors.");
-    expect(markup).toContain("Diamonds are made in the rough.");
-  });
-  it("has no fitting controls or purchase actions on the homepage", () => {
-    const markup = render();
-    expect(markup).not.toMatch(
-      /acquire|add to bag|15,000|unequip|Edition selection|Choose a character/i
-    );
-    expect(markup).not.toMatch(/\/collection\/(?:maharaja|savanah)/);
-    expect(markup).toContain('id="pieces"');
     expect(markup.match(/<h1\b/g)).toHaveLength(1);
+    const order = ['class="home-opening"', "Kept by emperors.", "The Gun Collection", "The Masquerade", "The Treasury", "house-footer"];
+    const places = order.map(text => markup.indexOf(text));
+    expect(places).not.toContain(-1);
+    expect(places).toEqual([...places].sort((a, b) => a - b));
   });
-  it("shows the three selectable Maharajah cabinet compositions and the collection link", () => {
+  it("links to every room and to the pieces it shows", () => {
     const markup = render();
-    for (const image of [
-      "manani-v1",
-      "cominazzo-mariani-v1",
-      "florentine-v1",
-    ]) {
-      expect(markup).toContain(`/home/still-life/${image}.webp`);
-    }
-    expect(markup).toContain('aria-label="Antique design references"');
-    expect(
-      markup.match(/aria-controls="maharajah-reference-object"/g)
-    ).toHaveLength(3);
-    expect(markup).toMatch(
-      /href="\/collection\/barrel"[^>]*>Explore the Gun Collection/
-    );
+    for (const href of ["/founder", "/collection/barrel", "/collection/masquerade", "/retail", "/product/atrium", "/product/savanah", "/product/zumurrud"])
+      expect(markup).toContain(`href="${href}"`);
+    expect(markup).toContain('href="#collections"');
+    expect(markup).toContain('id="collections"');
   });
-  it("shows the cabinet and campaign links with reduced motion", () => {
-    media.reduced = true;
-    try {
-      const markup = render();
-      expect(markup).not.toContain("<video");
-      expect(markup).toContain('class="home-object-study" data-static="true"');
-      expect(markup).toContain("Maharajah");
-      expect(markup).toContain("The Masquerade");
-    } finally {
-      media.reduced = false;
-    }
+  it("stands between the painted borders and shows the real painting", () => {
+    const markup = render();
+    expect(markup.match(/class="album-frame"/g)).toHaveLength(1);
+    expect(markup).toContain("/home/paintings/hunt.webp");
   });
-  it("keeps the campaign links available in the compact presentation", () => {
-    media.desktop = false;
-    try {
-      const markup = render();
-      expect(markup).toContain('class="home-object-study" data-static="true"');
-      expect(markup).toContain('href="/collection/barrel"');
-      expect(markup).toContain('href="/collection/masquerade"');
-      expect(markup).toContain('id="home-masquerade-title"');
-    } finally {
-      media.desktop = true;
+  it("shows the whole painting on its own until the running animals have arrived", () => {
+    const markup = render();
+    expect(markup.match(/data-runner="/g)).toHaveLength(3);
+    expect(markup).not.toContain("/home/hunt/");
+    expect(markup).not.toContain("data-live");
+    for (const piece of ["buck", "cheetah-a", "cheetah-b", "ground-buck", "ground-cheetah-a", "ground-cheetah-b", "leaves"])
+      expect(existsSync(`client/public/home/hunt/${piece}.webp`)).toBe(true);
+  });
+  it("has no fitting controls, prices or purchase actions", () => {
+    expect(render()).not.toMatch(/acquire|add to bag|15,000|unequip|Edition selection|Choose a character/i);
+  });
+  it("keeps the whole story and every link with reduced motion and on phones", () => {
+    const links = (markup: string) => markup.match(/href="[^"]+"/g);
+    const full = render();
+    for (const change of [{ reduced: true }, { desktop: false }]) {
+      Object.assign(media, change);
+      try {
+        const markup = render();
+        expect(links(markup)).toEqual(links(full));
+        expect(markup).toContain("The Mughal emperors hunted with trained cheetahs.");
+        for (const title of ["Kept by emperors.", "The Gun Collection", "The Masquerade", "The Treasury"]) expect(markup).toContain(title);
+      } finally {
+        Object.assign(media, { reduced: false, desktop: true });
+      }
     }
   });
 });

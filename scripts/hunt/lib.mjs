@@ -1,0 +1,10 @@
+import fs from "node:fs"; import zlib from "node:zlib";
+export const W=2185,H=1420;
+export const read=(n,w,h)=>({w,h,d:new Uint8Array(fs.readFileSync(new URL(n,import.meta.url)))});
+const crcT=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0});
+const crc=b=>{let c=~0>>>0;for(const x of b)c=(crcT[(c^x)&255]^(c>>>8))>>>0;return(~c)>>>0};
+export const png=(file,im)=>{const {w,h,d}=im;const raw=Buffer.alloc((w*4+1)*h);for(let y=0;y<h;y++)Buffer.from(d.buffer,d.byteOffset+y*w*4,w*4).copy(raw,y*(w*4+1)+1);
+ const ch=(t,b)=>{const o=Buffer.alloc(12+b.length);o.writeUInt32BE(b.length);o.write(t,4,"latin1");b.copy(o,8);o.writeUInt32BE(crc(o.subarray(4,8+b.length)),8+b.length);return o};
+ const hd=Buffer.alloc(13);hd.writeUInt32BE(w);hd.writeUInt32BE(h,4);hd[8]=8;hd[9]=6;
+ fs.writeFileSync(file,Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),ch("IHDR",hd),ch("IDAT",zlib.deflateSync(raw)),ch("IEND",Buffer.alloc(0))]))};
+export const crop=(im,x,y,w,h)=>{const d=new Uint8Array(w*h*4);for(let j=0;j<h;j++)d.set(im.d.subarray(((y+j)*im.w+x)*4,((y+j)*im.w+x+w)*4),j*w*4);return{w,h,d}};

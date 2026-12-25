@@ -1,0 +1,63 @@
+/* One shared ground, grid and big word for the three test screens. */
+.lab { --album-paper: white; background: var(--album-paper); color: var(--album-ink); }
+html:has(.lab), body:has(.lab) { background: white; }
+.lab .gun-hunt h1,
+.lab .masquerade-cinema-stage h1 {
+  margin: 0;
+  font: 400 1em / 0.8 var(--font-serif);
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+/* The same footer, on white, and in night colours. */
+.lab .house-footer { background: var(--album-paper); }
+.lab .house-footer::before { display: none; }
+.lab[data-night] .house-footer {
+  --house-ink: white;
+  --house-ink-muted: color-mix(in srgb, white 70%, var(--album-night));
+  --album-maroon: white;
+  --album-gold-deep: var(--album-gold);
+  background: var(--album-night);
+  color: white;
+}
+.lab[data-night] .house-footer-signature img { filter: invert(1); }
+.lab[data-night] .house-footer-fine,
+.lab[data-night] .house-footer-fine a { color: color-mix(in srgb, white 70%, var(--album-night)); }
+
+.lab-temp { position: absolute; z-index: 9; right: 12px; top: 12px; margin: 0; font: 12px var(--font-sans); color: white; }
+
+/* ---------- Gun: the name on white, the hunt edge to edge under it ---------- */
+.lab .gun-hunt { --pw: 108vw; background: var(--album-paper); }
+.lab .gun-hunt-stage::before { display: none; }
+.lab .gun-hunt-words { left: 0; width: 100%; translate: none; top: 0; display: block; }
+.lab .gun-hunt h1 { position: absolute; top: 11.2vw; left: 0; right: 0; text-align: center; font-size: 22vw; }
+.lab .gun-hunt-letters { overflow: visible; }
+.lab .gun-hunt-label { position: absolute; left: var(--album-gutter); top: 118px; font-size: clamp(16px, 1.6vw, 26px); color: var(--album-ink); }
+.lab .gun-hunt-line { position: absolute; right: var(--album-gutter); top: 122px; max-width: none; color: var(--album-ink); }
+.lab .gun-hunt-figure { left: -4vw; translate: none; bottom: auto; top: 29.6vw; }
+.lab .gun-hunt-painting { padding: 0; box-shadow: none; clip-path: inset(5% 3.6%); }
+.lab .gun-hunt-credit { display: none; }
+
+/* ---------- Masquerade: the name under her chin, across the whole night ---------- */
+.lab[data-night], html:has(.lab[data-night]) body { background: var(--album-night); --album-ink: white; }
+.lab .collection-masquerade { --album-ink: white; --album-ground: var(--album-night); }
+.lab .masquerade-cinema-stage h1 { left: 0; right: 0; bottom: 4.6vw; text-align: center; font-size: 20.4vw; color: white; }
+.lab .masquerade-cinema-stage h1 span:first-child {
+  position: absolute; left: var(--album-gutter); bottom: 100%; margin: 0 0 0.12em; font-size: 0.16em; letter-spacing: 0;
+}
+.lab .masquerade-cinema-frame { mask-image: linear-gradient(var(--album-night) 62%, transparent 96%); }
+
+/* ---------- Phones: each screen composed again ---------- */
+@media (max-width: 767px) {
+
+  .lab .gun-hunt h1 { top: 122px; font-size: 22.2vw; }
+  .lab .gun-hunt-label { left: 24px; top: 210px; }
+  .lab .gun-hunt-line { display: none; }
+  .lab .gun-hunt { --pw: calc((100svh - 252px) * 1.13 * 2400 / 1590); }
+  .lab .gun-hunt-figure { top: 218px; left: calc(50vw - var(--pw) * 0.45); }
+
+  .lab .masquerade-cinema-frame { top: 0; height: 100%; }
+  .lab .masquerade-cinema-stage h1 { bottom: 40px; font-size: 19.6vw; }
+  .lab .masquerade-cinema-stage h1 span { display: block; font-size: 1em; }
+  .lab .masquerade-cinema-stage h1 span:first-child { font-size: 0.3em; left: 24px; }
+}

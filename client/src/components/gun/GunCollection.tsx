@@ -1,30 +1,10 @@
-import { useRef } from "react";
-import Lace from "@/components/Lace";
 import GunLenses from "./GunLenses";
 import GunCase from "./GunCase";
 import GunHunt from "./GunHunt";
 import GunInvitation from "./GunInvitation";
 import GunLineage from "./GunLineage";
 import GunWorn from "./GunWorn";
-import { SETTLE, useGunMotion } from "./gunMotion";
 import "./GunCollection.css";
-
-/**
- * The join between two rooms: the house's gold clasp, set down as it comes into view.
- */
-function Seam() {
-  const root = useRef<HTMLDivElement>(null);
-  useGunMotion(root, ({ gsap }, el) => {
-    gsap
-      .timeline({ scrollTrigger: { trigger: el, start: "top 92%", once: true } })
-      .from(el.querySelector(".lace"), { y: -14, scale: 0.6, opacity: 0, duration: 1.3, ease: SETTLE });
-  });
-  return (
-    <div ref={root} className="gun-seam" aria-hidden="true">
-      <Lace hang="down" />
-    </div>
-  );
-}
 
 /**
  * The Gun Collection: one walk through a toshakhana in six rooms. The hunt,
@@ -36,15 +16,10 @@ export default function GunCollection() {
   return (
     <>
       <GunHunt />
-      <Seam />
       <GunWorn />
-      <Seam />
       <GunLenses />
-      <Seam />
       <GunLineage />
-      <Seam />
       <GunCase />
-      <Seam />
       <GunInvitation />
     </>
   );

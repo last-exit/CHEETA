@@ -1,0 +1,4 @@
+.lab-framed { height: 100svh; overflow: hidden; }
+.lab-framed iframe { position: absolute; border: 0; left: calc(var(--rim) - 1px); top: 0; width: calc(100% - 2 * var(--rim) + 2px); height: 100svh; }
+/* The Masquerade's margin is the same album by night: Mughal velvet, gold on black. */
+.lab[data-night] .album-frame i { background: url("/mughal/velvet-rows.webp") 50% 0 / 200% auto; }

@@ -1,0 +1,11 @@
+/* Real borders: the Shah Jahan Album margin and a gilt album border (The Met, CC0). */
+.album-framed { --edge: clamp(60px, 7vw, 150px); --gold: clamp(30px, 2.9vw, 60px); --rim: calc(var(--edge) + var(--gold)); }
+.album-frame { position: sticky; z-index: 5; top: 0; height: 100svh; margin-bottom: -100svh; overflow: hidden; pointer-events: none; }
+.album-frame i { position: absolute; inset: 0 auto 0 0; width: calc(var(--edge) + 1px); background: url("/mughal/album-margin-side.webp") 50% 100% / cover; }
+.album-frame i + i { left: auto; right: 0; scale: -1 1; }
+/* Gold at the sides only: the top and bottom of the border fall outside the screen. */
+.album-frame b { position: absolute; inset: calc(var(--gold) * -1) var(--edge); border: var(--gold) solid; border-image: url("/mughal/album/gold-frame.webp") 66 / var(--gold) round; }
+@media (max-width: 767px) {
+  .album-framed { --edge: 0px; --gold: 22px; }
+  .album-frame i { display: none; }
+}

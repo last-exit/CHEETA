@@ -201,7 +201,6 @@
 /* ---------- Next: the Masquerade ---------- */
 .gun-next {
   position: relative;
-  /* Above the footer, so the clasp on its lower seam shows whole. */
   z-index: 1;
   isolation: isolate;
   background: url("/brand/folio/paper.svg"), var(--album-paper);

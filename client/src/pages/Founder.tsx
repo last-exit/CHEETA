@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import Lace from "@/components/Lace";
 import { Volume2, VolumeX } from "lucide-react";
 import { Link } from "wouter";
 import CheetahBar from "@/components/CheetahBar";
@@ -232,7 +231,6 @@ export default function Founder() {
           className="founder-story house-container"
           aria-label="Eisa Saidi’s story"
         >
-          <Lace hang="up" />
           <blockquote>
             “Feeling out of place never stopped me from being who I was. And
             neither should it stop anyone.”

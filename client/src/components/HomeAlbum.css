@@ -1,0 +1,120 @@
+/* The homepage album: a painting between the borders, then a page of gold paper, and again. */
+.muraqqa { --tile: 300px; position: relative; z-index: 1; padding-inline: calc(var(--rim) - 1px); background: var(--album-ground); }
+.muraqqa h2 { margin: 0; font: 400 8.2vw / 0.9 var(--font-serif); letter-spacing: -0.035em; color: var(--album-maroon); text-wrap: wrap; }
+
+/* A title rises from its own line. The room above and below keeps the tails of its letters whole. */
+.muraqqa h2 > span { display: block; }
+.muraqqa h2[data-rise] { overflow: clip; overflow-clip-margin: 0.06em; padding-bottom: 0.2em; margin-bottom: -0.2em; }
+.muraqqa h2[data-rise="wait"] > span { transform: translateY(118%); }
+.muraqqa h2[data-rise="up"] > span { transition: transform 1300ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* One sheet of gold paper, page after page: the birds and flowers painted on a folio of the Shah
+   Jahan Album. `--page` counts the screens above, so its pattern runs on unbroken. */
+.muraqqa-paper { background: var(--album-ground); isolation: isolate; }
+.muraqqa-paper::after { content: ""; position: absolute; z-index: -1; inset: 0; background: url("/gun/ornament/illumination.webp") 50% calc(var(--page, 0) * -100svh) / auto var(--tile) repeat; opacity: 0.42; }
+.muraqqa-gun { --page: 1; }
+.muraqqa-mask { --page: 2; }
+.muraqqa-palace { --page: 3; }
+
+/* A picture opens to the borders and settles beside its words (lib/albumPicture.ts moves it). */
+.muraqqa-run { position: relative; height: 380svh; }
+.muraqqa-hunt { height: 560svh; }
+.muraqqa-palace { height: 760svh; }
+/* Clipped, not hidden: a hidden box can still be scrolled inside by a keyboard. */
+.muraqqa-stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.muraqqa-pane { position: absolute; inset: 0; pointer-events: none; }
+.muraqqa-camera { position: absolute; top: 0; left: 0; width: 200%; aspect-ratio: 2185 / 1420; transform-origin: 0 0; container-type: inline-size; will-change: transform; }
+.muraqqa-mask .muraqqa-camera { width: 150%; aspect-ratio: 1672 / 941; }
+.muraqqa-palace .muraqqa-camera { aspect-ratio: 2250 / 1540; }
+.muraqqa-camera > * { position: absolute; display: block; max-width: none; }
+.muraqqa-camera > img:not([data-piece]) { inset: 0; width: 100%; height: 100%; }
+/* The runners, over the painting they were lifted from. Shown together, once all have arrived. */
+.muraqqa-camera > :is(canvas, [data-piece]) { visibility: hidden; }
+[data-live="true"] .muraqqa-camera > :is(canvas, [data-piece]) { visibility: visible; }
+.muraqqa-camera canvas { will-change: transform; }
+/* Written on the lake, as the Treasury's name is written in its sky. */
+.muraqqa .muraqqa-camera h2 { left: 79.6%; top: 54.9%; translate: -50% -50%; font-size: 3.55cqw; line-height: 1; white-space: nowrap; color: white; opacity: 0; transition: opacity 700ms var(--ease-editorial); }
+[data-arrived="true"] .muraqqa-camera h2 { opacity: 1; }
+
+/* The words beside a picture. */
+.muraqqa-story { position: absolute; display: flex; flex-direction: column; align-items: start; justify-content: space-between; }
+.muraqqa-story p { margin: 0; font: 400 min(2.35vw, 4svh) / 1.2 var(--font-serif); letter-spacing: -0.015em; text-wrap: pretty; }
+.muraqqa-hunt .muraqqa-story { left: 62.5%; right: 5.5%; top: 10%; bottom: 10%; }
+.muraqqa-name { position: absolute; margin: 0; font: 400 min(6.6vw, 13svh) / 0.92 var(--font-serif); letter-spacing: -0.035em; }
+.muraqqa h2.muraqqa-name { font-size: min(6.6vw, 13svh); line-height: 0.92; }
+.muraqqa-mask .muraqqa-name { left: 5.5%; top: 10%; width: min-content; }
+.muraqqa-pane .muraqqa-name { color: white; }
+.muraqqa-mask .muraqqa-story { left: 5.5%; right: 55%; bottom: 10%; gap: 4svh; }
+/* Beside the palace, one piece to a page. They pass while the painting holds. */
+.muraqqa-jewels { position: absolute; left: 52%; right: 5.5%; top: 0; bottom: 0; }
+.muraqqa-palace .muraqqa-name { left: 0; top: 10%; white-space: nowrap; }
+.muraqqa-window { position: absolute; inset: 0; }
+.muraqqa-track { height: 300%; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); will-change: transform; }
+.muraqqa-track > div { box-sizing: border-box; display: grid; grid-template-columns: 100%; align-content: center; padding-block: 10svh; }
+.muraqqa-track > div:first-child { align-content: end; }
+.muraqqa-track .house-cartouche { justify-self: start; margin-top: 4svh; }
+[data-open] :is(.muraqqa-story, .muraqqa-track) { opacity: 0; }
+[data-open="true"] :is(.muraqqa-story, .muraqqa-track) { opacity: 1; }
+
+/* The glasses turn while the page holds still. */
+.muraqqa-turn { height: 330svh; }
+.muraqqa-turn-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.muraqqa-turn-stage h2 { position: absolute; left: 4.4vw; top: max(5vw, 9svh); }
+.muraqqa-turn-stage canvas { position: absolute; left: 50%; bottom: 3svh; translate: -50% 0; width: min(100%, 128svh); height: auto; mix-blend-mode: multiply; }
+.muraqqa-turn-stage .house-cartouche { position: absolute; left: 4.4vw; bottom: 6svh; }
+
+.muraqqa-jewel { display: grid; justify-items: start; color: var(--album-ink); text-decoration: none; }
+.muraqqa-jewel img { display: block; width: 100%; height: auto; transition: transform 900ms var(--ease-editorial); }
+.muraqqa-jewel span { margin-top: 1.4vw; font: 400 clamp(28px, 2.9vw, 54px) / 1 var(--font-serif); letter-spacing: -0.02em; }
+.muraqqa-jewel small { margin-top: 8px; font: 400 clamp(17px, 1.35vw, 25px) / 1.25 var(--font-serif); }
+.muraqqa-jewel:not(.is-hung):hover img { transform: translateY(-6px); }
+.muraqqa-track .is-hung { width: min(100%, 58svh); }
+.muraqqa-track .is-frame { width: 112%; margin-left: -6%; }
+.muraqqa-track .is-frame :is(span, small) { margin-left: 5.4%; }
+.is-ring img { width: min(100%, 58svh); }
+/* The drop hangs from its own small ring, behind the diamond link it is threaded through. */
+.muraqqa-necklace { position: relative; width: 100%; }
+.muraqqa-necklace .is-drop { position: absolute; inset: 0; transition: none; transform-origin: 50.1% 58.05%; clip-path: polygon(48.61% 57.45%, 49.15% 57.45%, 49.47% 59.86%, 50.96% 59.86%, 51.28% 57.45%, 51.82% 57.45%, 52.19% 58.29%, 52.33% 59.01%, 52.62% 60.10%, 53.10% 61.30%, 53.53% 62.26%, 54.06% 63.70%, 59.83% 72.12%, 59.83% 89.54%, 40.60% 89.54%, 40.60% 72.12%, 46.15% 63.70%, 46.79% 62.14%, 47.33% 61.06%, 47.76% 60.10%, 47.97% 59.01%, 48.24% 58.29%); will-change: transform; }
+.muraqqa-necklace .is-chain { position: relative; clip-path: polygon(evenodd, 0.00% 0.00%, 100.00% 0.00%, 100.00% 100.00%, 0.00% 100.00%, 0.00% 0.00%, 48.61% 57.45%, 49.15% 57.45%, 49.47% 59.86%, 50.96% 59.86%, 51.28% 57.45%, 51.82% 57.45%, 52.19% 58.29%, 52.33% 59.01%, 52.62% 60.10%, 53.10% 61.30%, 53.53% 62.26%, 54.06% 63.70%, 59.83% 72.12%, 59.83% 89.54%, 40.60% 89.54%, 40.60% 72.12%, 46.15% 63.70%, 46.79% 62.14%, 47.33% 61.06%, 47.76% 60.10%, 47.97% 59.01%, 48.24% 58.29%, 48.61% 57.45%); }
+
+/* Upright screens: title, glasses and link stand together in the middle of the page. */
+@media (max-aspect-ratio: 9/10) {
+  .muraqqa-turn-stage { display: grid; align-content: center; justify-items: start; gap: 5svh; }
+  .muraqqa-turn-stage :is(h2, canvas, .house-cartouche) { position: relative; inset: auto; margin-inline: 20px; }
+  .muraqqa-turn-stage canvas { --near: 0; justify-self: center; translate: none; margin-inline: -60px; width: 116%; max-width: none; transform: scale(calc(1 + var(--near) * 0.9)); }
+}
+
+/* Upright screens: the picture opens under its title, and its words come beneath it. */
+@media (max-aspect-ratio: 9/10) {
+  .muraqqa-hunt .muraqqa-story { left: 5.8%; right: 5.8%; top: 67%; bottom: auto; gap: 2.4svh; }
+  .muraqqa-mask .muraqqa-story { left: 5.8%; right: 5.8%; top: 70%; bottom: auto; gap: 2.4svh; }
+  .muraqqa-story p { font-size: min(5.9vw, 3.1svh); }
+  .muraqqa-name, .muraqqa h2.muraqqa-name { font-size: min(15.4vw, 9svh); }
+  .muraqqa-mask .muraqqa-name { left: 5.8%; top: 8%; }
+  .muraqqa-jewels { left: 5.8%; right: 5.8%; }
+  .muraqqa-palace .muraqqa-name { top: 8%; }
+  /* The pieces come up from below and go behind the painting. */
+  .muraqqa-window { top: 45%; overflow: clip; overflow-clip-margin: 0px; }
+  .muraqqa-track > div { padding-block: 2svh 3svh; }
+  .muraqqa-track > div:first-child { align-content: center; }
+  .muraqqa-track > div > a:not(.house-cartouche) { width: min(100%, 36svh); justify-self: center; margin-left: 0; }
+  .muraqqa-track .is-ring { justify-items: start; }
+  .is-ring img { width: 76%; }
+  .muraqqa-track .house-cartouche { margin-top: 1.6svh; }
+}
+
+@media (max-width: 767px) {
+  .muraqqa h2 { font-size: 15.4vw; }
+  .muraqqa-camera { width: 380%; }
+  .muraqqa-mask .muraqqa-camera { width: 420%; }
+  .muraqqa .muraqqa-camera h2 { font-size: 2.85cqw; }
+  .muraqqa-turn { height: 300svh; }
+  .muraqqa-jewel span { margin-top: 10px; }
+}
+
+/* Reduced motion: every picture settled beside its words, nothing held or turned. */
+@media (prefers-reduced-motion: reduce) {
+  .muraqqa-run, .muraqqa-hunt, .muraqqa-turn { height: 100svh; }
+  .muraqqa-palace { height: 300svh; }
+  .muraqqa-jewel img, .muraqqa .muraqqa-camera h2 { transition: none; }
+}

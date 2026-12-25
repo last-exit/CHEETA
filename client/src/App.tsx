@@ -29,6 +29,8 @@ const Privacy = lazy(() => import("./pages/Privacy"));
 const Terms = lazy(() => import("./pages/Terms"));
 const Accessibility = lazy(() => import("./pages/Accessibility"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+// Test screens for docs/PLAN-one-house.md; never part of the production build.
+const Lab = import.meta.env.DEV ? lazy(() => import("./pages/lab/Lab")) : null;
 
 function RouteScroll() {
   const [location] = useLocation();
@@ -103,6 +105,7 @@ function Router() {
         <Route path="/privacy" component={Privacy} />
         <Route path="/terms" component={Terms} />
         <Route path="/accessibility" component={Accessibility} />
+        {Lab && <Route path={"/lab/:screen?"} component={Lab} />}
         {/* Fallback route */}
         <Route component={NotFound} />
       </Switch>

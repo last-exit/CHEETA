@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 import { cuspedArchPath, PORTRAIT_ARCH } from "@/lib/palaceGeometry";
 import { responsiveImage } from "@/lib/responsiveImage";
-import Lace from "./Lace";
 
 /** Placeholder campaign portraits until the commissioned photographs arrive. */
 const FIGURES = [
@@ -87,7 +86,6 @@ export default function HomeMasquerade() {
           <path d={ARCH} />
         </clipPath>
       </svg>
-      <Lace hang="down" />
       {/* The room is laid out like the cover of a Persian lacquer binding:
           quarter medallions in the corners and a pendant at the head and
           foot, all cut from one binding. */}
